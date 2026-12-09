@@ -1,12 +1,18 @@
 "use client";
 
-import React from "react";
+import React, { lazy } from "react";
 import Link from "next/link";
 import { Star, CheckCircle2, MapPin } from "lucide-react";
 import SplitPaneBookingBuilder from "@/components/SplitPaneBookingBuilder";
 import StoreStatusText from "@/components/StoreStatusText";
 import { openBookingDrawer } from "@/components/InteractiveBookingModal";
 import { BUSINESS_INFO } from "@/lib/businessInfo";
+import { PhoneHeroShowcase } from "@/components/three/PhoneHeroShowcase";
+import { HowItWorks3D } from "@/components/three/HowItWorks3D";
+import { WhyChooseFamous3D } from "@/components/three/WhyChooseFamous3D";
+import { Lazy3DWrapper } from "@/components/three/Lazy3DWrapper";
+
+const ExplodedRepair3D = lazy(() => import("@/components/three/ExplodedRepair3D"));
 
 export default function HomePage() {
   const handleOpenReviews = () => {
@@ -72,41 +78,58 @@ export default function HomePage() {
 
       <div className="space-y-10 pb-20">
         {/* ================================================================= */}
-        {/* 1. CLEAN HERO + SPLIT-PANE BOOKING BUILDER                        */}
+        {/* 1. 3D HERO SHOWCASE + SPLIT-PANE BOOKING BUILDER                  */}
         {/* ================================================================= */}
         <section className="bg-white border-b border-[#EBEBEB] pt-5 pb-8 sm:py-8">
-          <div className="max-w-6xl mx-auto px-4 sm:px-6 space-y-5">
-            {/* Compact Hero Header */}
-            <div className="space-y-1.5">
-              <h1 className="text-2xl sm:text-4xl leading-tight font-extrabold tracking-tight text-slate-950">
-                Doorstep Mobile Repair{" "}
-                <span className="text-[#F97316]">in Manikonda, Shaikpet &amp; Gachibowli</span>
-              </h1>
-              <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs sm:text-sm text-slate-500 font-medium">
-                <button
-                  type="button"
-                  onClick={handleOpenReviews}
-                  className="inline-flex items-center gap-1 font-semibold text-slate-900 hover:text-[#F97316] cursor-pointer"
-                >
-                  <Star className="w-3.5 h-3.5 fill-amber-400 text-amber-400" />
-                  <span>4.9 (1k+ Reviews)</span>
-                </button>
-                <span>•</span>
-                <StoreStatusText />
-                <span>•</span>
-                <span>₹0 First Visit</span>
-                <span className="hidden sm:inline">•</span>
-                <span className="hidden sm:inline">Zero Passcode</span>
+          <div className="max-w-6xl mx-auto px-4 sm:px-6 space-y-6">
+            {/* Hero Header + Interactive 3D Phone */}
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-6 items-center">
+              <div className="lg:col-span-7 space-y-3">
+                <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-[#F97316] bg-orange-50 border border-orange-200 px-3 py-1 rounded-full">
+                  Doorstep Repair • 6 km Around Shaikpet Hub
+                </span>
+
+                <h1 className="text-2xl sm:text-4xl leading-tight font-extrabold tracking-tight text-slate-950">
+                  Doorstep Mobile Repair{" "}
+                  <span className="text-[#F97316]">in Manikonda, Shaikpet &amp; Gachibowli</span>
+                </h1>
+
+                <p className="text-xs sm:text-sm text-slate-600 max-w-xl leading-relaxed">
+                  Cracked OLED display, weak battery, or charging port issue? Pick your device below and our certified technician arrives in 15–45 mins — watch live at your doorstep with zero passcode sharing.
+                </p>
+
+                <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs sm:text-sm text-slate-500 font-medium pt-0.5">
+                  <button
+                    type="button"
+                    onClick={handleOpenReviews}
+                    className="inline-flex items-center gap-1 font-semibold text-slate-900 hover:text-[#F97316] cursor-pointer"
+                  >
+                    <Star className="w-3.5 h-3.5 fill-amber-400 text-amber-400" />
+                    <span>4.9 (1k+ Reviews)</span>
+                  </button>
+                  <span>•</span>
+                  <StoreStatusText />
+                  <span>•</span>
+                  <span>₹0 First Visit</span>
+                  <span className="hidden sm:inline">•</span>
+                  <span className="hidden sm:inline">Zero Passcode</span>
+                </div>
+              </div>
+
+              <div className="lg:col-span-5 flex justify-center">
+                <PhoneHeroShowcase />
               </div>
             </div>
 
             {/* Interactive Split-Pane Booking Builder */}
-            <SplitPaneBookingBuilder />
+            <div id="booking-builder">
+              <SplitPaneBookingBuilder />
+            </div>
           </div>
         </section>
 
         {/* ================================================================= */}
-        {/* 2. HOW IT WORKS                                                   */}
+        {/* 2. HOW IT WORKS (4-STEP 3D TIMELINE)                              */}
         {/* ================================================================= */}
         <section className="max-w-6xl mx-auto px-4 sm:px-6 space-y-5">
           <div className="space-y-1">
@@ -118,36 +141,27 @@ export default function HomePage() {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-            {[
-              {
-                step: "01",
-                title: "Pick Model & Issue",
-                desc: "Choose your phone model, part grade, and repair service. Book with just your mobile number.",
-              },
-              {
-                step: "02",
-                title: "15–45 Min Doorstep Arrival",
-                desc: "Our technician arrives at your home, office, or society gate with MyGate/NoBroker details ready.",
-              },
-              {
-                step: "03",
-                title: "Live Repair & Pay After Check",
-                desc: "Watch the repair happen in front of you without sharing your passcode. Pay via UPI or cash after testing.",
-              },
-            ].map((item) => (
-              <div
-                key={item.step}
-                className="bg-white border border-slate-200/80 rounded-2xl p-5 space-y-2 shadow-card"
-              >
-                <span className="text-[11px] font-bold text-[#F97316] bg-orange-50 border border-orange-200 inline-block px-2 py-0.5 rounded-md">
-                  Step {item.step}
-                </span>
-                <h3 className="text-sm sm:text-base font-bold text-slate-950">{item.title}</h3>
-                <p className="text-xs text-slate-500 leading-relaxed">{item.desc}</p>
-              </div>
-            ))}
+          <Lazy3DWrapper heightClass="min-h-[520px]" label="Loading Interactive Repair Explorer...">
+            <ExplodedRepair3D />
+          </Lazy3DWrapper>
+
+          <HowItWorks3D />
+        </section>
+
+        {/* ================================================================= */}
+        {/* 3. WHY CHOOSE FAMOUS MOBILES (3D TRUST BADGES)                    */}
+        {/* ================================================================= */}
+        <section className="max-w-6xl mx-auto px-4 sm:px-6 space-y-5">
+          <div className="space-y-1">
+            <h2 className="text-lg sm:text-2xl font-bold tracking-tight text-slate-950">
+              Why Choose Famous Mobiles
+            </h2>
+            <p className="text-xs sm:text-sm text-slate-500">
+              Transparent doorstep craftsmanship backed by 10,000+ successful repairs across West Hyderabad.
+            </p>
           </div>
+
+          <WhyChooseFamous3D />
         </section>
 
         {/* ================================================================= */}

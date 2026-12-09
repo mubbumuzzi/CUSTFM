@@ -2,6 +2,7 @@ import React from "react";
 import Link from "next/link";
 import { Metadata } from "next";
 import { ShieldCheck, MapPin, Clock, Phone, Award, Users, Star } from "lucide-react";
+import { WhyChooseFamous3D } from "@/components/three/WhyChooseFamous3D";
 
 export const metadata: Metadata = {
   title: "About Us — Famous Mobiles Manikonda, Hyderabad",
@@ -41,6 +42,14 @@ export default function AboutPage() {
           <div className="text-2xl sm:text-3xl font-bold text-[#F97316]">₹0</div>
           <div className="text-[11px] sm:text-xs text-[#767676] font-medium mt-1">First Home Visit Free</div>
         </div>
+      </div>
+
+      {/* Why Choose Famous Mobiles (3D Trust Badges) */}
+      <div className="space-y-4">
+        <h2 className="text-lg sm:text-xl font-bold text-[#121212]">
+          Why Choose Famous Mobiles
+        </h2>
+        <WhyChooseFamous3D />
       </div>
 
       {/* Physical Store Details */}

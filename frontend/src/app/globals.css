@@ -33,6 +33,12 @@ body {
     -ms-overflow-style: none;
     scrollbar-width: none;
   }
+  .perspective-1000 {
+    perspective: 1000px;
+  }
+  .preserve-3d {
+    transform-style: preserve-3d;
+  }
 }
 
 @keyframes pulse-subtle {
@@ -48,6 +54,19 @@ body {
   animation: pulse-subtle 3.5s ease-in-out infinite;
 }
 
+@keyframes float-slow {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+.animate-float-slow {
+  animation: float-slow 4.5s ease-in-out infinite;
+}
+
 @keyframes dash-flow {
   to {
     stroke-dashoffset: -24;
@@ -57,4 +76,12 @@ body {
 .route-dash {
   stroke-dasharray: 6 6;
   animation: dash-flow 1.2s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-pulse-subtle,
+  .animate-float-slow,
+  .route-dash {
+    animation: none !important;
+  }
 }

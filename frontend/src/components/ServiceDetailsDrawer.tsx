@@ -13,6 +13,7 @@ import {
 } from "lucide-react";
 import { ServiceItem } from "@/data/servicesData";
 import { BUSINESS_INFO } from "@/lib/businessInfo";
+import { Service3DIcon } from "./three/Service3DIcon";
 
 interface ServiceDetailsDrawerProps {
   service: ServiceItem | null;
@@ -79,9 +80,7 @@ export default function ServiceDetailsDrawer({
         {/* Body */}
         <div className="p-5 overflow-y-auto space-y-5 flex-1 text-xs sm:text-sm">
           <div className="rounded-xl border border-[#EBEBEB] bg-[#F8F9FA] p-4 flex items-center gap-3.5">
-            <span className="text-3xl w-14 h-14 rounded-xl bg-white border border-[#EBEBEB] flex items-center justify-center shrink-0">
-              {service.icon}
-            </span>
+            <Service3DIcon slug={service.slug} size="lg" className="shrink-0" />
             <p className="text-xs text-[#555555] leading-relaxed">
               {service.fullDesc}
             </p>

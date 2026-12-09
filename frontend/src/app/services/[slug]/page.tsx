@@ -5,6 +5,7 @@ import { Metadata } from "next";
 import { Clock, ShieldCheck, ArrowRight, CheckCircle2, AlertTriangle, ArrowLeft, Star, MessageSquare, MapPin } from "lucide-react";
 import { SERVICES_DATA } from "@/data/servicesData";
 import { BUSINESS_INFO, NEIGHBORHOOD_LINKS } from "@/lib/businessInfo";
+import { Service3DIcon } from "@/components/three/Service3DIcon";
 
 interface PageProps {
   params: Promise<{ slug: string }>;
@@ -105,9 +106,7 @@ export default async function ServiceDetailPage({ params }: PageProps) {
       {/* Main Detail Header Card */}
       <div className="bg-white rounded-2xl border border-[#EBEBEB] p-6 sm:p-8 space-y-4 shadow-card">
         <div className="flex items-center gap-4">
-          <div className="w-14 h-14 rounded-2xl bg-[#F7F7F8] border border-[#EBEBEB] flex items-center justify-center text-3xl shrink-0">
-            {service.icon}
-          </div>
+          <Service3DIcon slug={service.slug} size="lg" className="shrink-0" />
           <div>
             <span className="text-[10px] font-bold text-emerald-800 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-[6px]">
               {service.tag}

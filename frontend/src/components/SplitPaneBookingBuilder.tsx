@@ -28,6 +28,9 @@ import { getStoredLocation } from "@/lib/gps";
 import ModelPickerModal from "./ModelPickerModal";
 import ServiceDetailsDrawer from "./ServiceDetailsDrawer";
 import CheckoutSheetModal from "./CheckoutSheetModal";
+import { Service3DIcon } from "./three/Service3DIcon";
+import { useExpressBooking } from "@/hooks/useExpressBooking";
+import { ExpressCheckoutFields } from "./ExpressCheckoutFields";
 
 const CATEGORY_TABS = [
   { id: "all", label: "All" },
@@ -40,28 +43,24 @@ const CATEGORY_TABS = [
 ] as const;
 
 export default function SplitPaneBookingBuilder() {
-  const [brand, setBrand] = useState<BrandKey>("apple");
-  const [model, setModel] = useState<string>("iPhone 16 Pro Max");
-  const [isCustomModel, setIsCustomModel] = useState(false);
+  const [modelInput, setModelInput] = useState<string>("");
   const [partGrade, setPartGrade] = useState<PartGrade>("OEM Service Pack");
 
   const [category, setCategory] = useState<string>("all");
   const [searchQuery, setSearchQuery] = useState<string>("");
   const [cartSlugs, setCartSlugs] = useState<string[]>(["display-replacement"]);
 
-  const [isModelPickerOpen, setIsModelPickerOpen] = useState(false);
   const [activeDetailsService, setActiveDetailsService] = useState<ServiceItem | null>(null);
   const [isCheckoutOpen, setIsCheckoutOpen] = useState(false);
+  const express = useExpressBooking();
 
   useEffect(() => {
     try {
       const pending = sessionStorage.getItem("fm_pending_device");
       if (pending) {
         const parsed = JSON.parse(pending) as { brandKey?: BrandKey; model?: string };
-        if (parsed.brandKey && DEVICE_CATALOG[parsed.brandKey] && parsed.model) {
-          setBrand(parsed.brandKey);
-          setModel(parsed.model);
-          setIsCustomModel(false);
+        if (parsed.model) {
+          setModelInput(parsed.model);
         }
         sessionStorage.removeItem("fm_pending_device");
       }
@@ -80,18 +79,16 @@ export default function SplitPaneBookingBuilder() {
     };
     const handleSelectDevice = (e: Event) => {
       const detail = (e as CustomEvent<{ brandKey: BrandKey; model: string }>).detail;
-      if (detail?.brandKey && DEVICE_CATALOG[detail.brandKey] && detail?.model) {
-        setBrand(detail.brandKey);
-        setModel(detail.model);
-        setIsCustomModel(false);
+      if (detail?.model) {
+        setModelInput(detail.model);
         setSearchQuery("");
         sessionStorage.removeItem("fm_pending_device");
       }
     };
     const handleSelectCategory = (e: Event) => {
       const detail = (e as CustomEvent<string>).detail;
-      if (typeof detail === "string") {
-        setCategory(detail);
+      if (typeof detail === "string" && detail !== "all") {
+        setCartSlugs((prev) => (prev.includes(detail) ? prev : [...prev, detail]));
         setSearchQuery("");
       }
     };
@@ -108,11 +105,24 @@ export default function SplitPaneBookingBuilder() {
     };
   }, []);
 
-  const deviceLabel = formatDeviceLabel(brand, model, isCustomModel);
+  const deviceLabel = modelInput.trim() || "Phone Model Not Specified";
 
   const selectedServices = cartSlugs
     .map((slug) => SERVICES_DATA.find((s) => s.slug === slug))
     .filter((s): s is ServiceItem => Boolean(s));
+
+  const servicesSummary =
+    selectedServices.length > 0
+      ? selectedServices.map((s) => s.title).join(", ")
+      : "Free Doorstep Inspection";
+
+  const handleInlineConfirm = () => {
+    void express.submitBooking({
+      brandModel: `${deviceLabel} (${partGrade})`,
+      repairCategory: servicesSummary,
+      partGrade,
+    });
+  };
 
   useEffect(() => {
     const titles = cartSlugs
@@ -148,11 +158,6 @@ export default function SplitPaneBookingBuilder() {
     return haystack.includes(q);
   });
 
-  const handleSelectBrand = (bKey: BrandKey) => {
-    setBrand(bKey);
-    setIsCustomModel(false);
-    setModel(DEVICE_CATALOG[bKey].series[0].models[0]);
-  };
 
   const handleToggleService = (slug: string) => {
     setCartSlugs((prev) =>
@@ -183,242 +188,90 @@ export default function SplitPaneBookingBuilder() {
   return (
     <>
       {/* ================================================================= */}
-      {/* COMPACT 2-ROW DEVICE SELECTOR                                     */}
-      {/* ================================================================= */}
-      <div className="bg-[#F8F9FA] border border-slate-200/80 rounded-2xl p-3 sm:p-4 space-y-3">
-        {/* Row 1: 7 Brand Pills */}
-        <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
-          {(Object.entries(DEVICE_CATALOG) as [BrandKey, (typeof DEVICE_CATALOG)[BrandKey]][]).map(
-            ([bKey, bObj]) => {
-              const active = brand === bKey && !isCustomModel;
-              return (
-                <button
-                  key={bKey}
-                  type="button"
-                  onClick={() => handleSelectBrand(bKey)}
-                  className={`shrink-0 h-9 px-3 rounded-lg text-xs font-semibold border transition cursor-pointer ${
-                    active
-                      ? "bg-slate-950 text-white border-slate-950"
-                      : "bg-white text-slate-700 border-slate-200 hover:border-slate-300"
-                  }`}
-                >
-                  {bObj.label}
-                </button>
-              );
-            }
-          )}
-        </div>
-
-        {/* Row 2: Model Picker + Part Grade Toggle */}
-        <div className="grid grid-cols-1 sm:grid-cols-12 gap-2.5">
-          <button
-            type="button"
-            onClick={() => setIsModelPickerOpen(true)}
-            aria-label="Select your phone model"
-            className="sm:col-span-7 h-11 bg-white border border-slate-200 hover:border-slate-900 rounded-xl px-3.5 flex items-center justify-between gap-2 text-left transition cursor-pointer"
-          >
-            <div className="min-w-0 flex items-center gap-2">
-              <Smartphone className="w-4 h-4 text-[#F97316] shrink-0" />
-              <span className="text-xs sm:text-sm font-bold text-slate-950 truncate">
-                {deviceLabel}
-              </span>
-            </div>
-            <span className="text-[11px] font-semibold text-slate-500 inline-flex items-center gap-1 shrink-0">
-              <span>Change</span>
-              <ChevronDown className="w-3.5 h-3.5" />
-            </span>
-          </button>
-
-          <div className="sm:col-span-5 grid grid-cols-2 p-1 bg-white border border-slate-200 rounded-xl h-11">
-            {PART_GRADES.map((grade) => {
-              const active = partGrade === grade;
-              const shortLabel = grade === "OEM Service Pack" ? "OEM Pack" : "Premium Grade";
-              return (
-                <button
-                  key={grade}
-                  type="button"
-                  onClick={() => setPartGrade(grade)}
-                  className={`rounded-lg text-xs font-bold transition cursor-pointer ${
-                    active
-                      ? "bg-slate-950 text-white"
-                      : "text-slate-600 hover:text-slate-950"
-                  }`}
-                >
-                  <span className="sm:hidden">{shortLabel}</span>
-                  <span className="hidden sm:inline">{grade}</span>
-                </button>
-              );
-            })}
-          </div>
-        </div>
-      </div>
-
-      {/* ================================================================= */}
-      {/* 12-COLUMN SPLIT-PANE CATALOG & SUMMARY SIDEBAR                    */}
+      {/* 12-COLUMN SPLIT-PANE: URBAN COMPANY-STYLE ICON GRID + CART        */}
       {/* ================================================================= */}
       <div id="services-section" className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start scroll-mt-20">
-        {/* LEFT 7 COLUMNS: CLEAN REPAIR CATALOG */}
+        {/* LEFT 7 COLUMNS: COMPACT 3x2 ICON TILE GRID */}
         <section className="lg:col-span-7 bg-white rounded-2xl border border-slate-200/80 shadow-card overflow-hidden">
-          {/* Header + Inline Filter Tabs */}
-          <div className="px-4 sm:px-5 pt-4 pb-3 border-b border-slate-100 space-y-3">
+          <div className="p-4 sm:p-5 space-y-4">
             <div className="flex items-center justify-between gap-2">
-              <h2 className="text-sm sm:text-base font-bold text-slate-950 truncate">
-                Repairs for {deviceLabel}
-              </h2>
-
-              <div className="relative hidden sm:block shrink-0">
-                <Search className="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
-                <input
-                  type="text"
-                  value={searchQuery}
-                  onChange={(e) => setSearchQuery(e.target.value)}
-                  placeholder="Search model or repair..."
-                  aria-label="Search phone model or repair package"
-                  className="h-8 pl-8 pr-7 rounded-lg border border-slate-200 bg-slate-50 focus:bg-white focus:border-[#F97316] text-xs font-medium text-slate-900 outline-none w-44 transition"
-                />
-                {searchQuery && (
-                  <button
-                    type="button"
-                    onClick={() => setSearchQuery("")}
-                    aria-label="Clear filter"
-                    className="absolute right-2 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700 cursor-pointer"
-                  >
-                    <XCircle className="w-3.5 h-3.5" />
-                  </button>
-                )}
+              <div>
+                <h2 className="text-base sm:text-lg font-extrabold text-slate-950">
+                  What needs fixing?
+                </h2>
+                <p className="text-xs text-slate-500">
+                  Tap one or more issues · ₹0 doorstep inspection
+                </p>
               </div>
+              <span className="shrink-0 text-[11px] font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded-full">
+                30–45 min fix
+              </span>
             </div>
 
-            {/* Clean Category Pill Bar */}
-            <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
-              {CATEGORY_TABS.map((tab) => {
-                const active = category === tab.id;
+            <div className="grid grid-cols-3 gap-2.5 sm:gap-3">
+              {SERVICES_DATA.map((service) => {
+                const isAdded = cartSlugs.includes(service.slug);
+                const shortLabel = service.title
+                  .replace(" Replacement", "")
+                  .replace(" Repair", "")
+                  .replace(" & Unlocking", "")
+                  .replace(" Diagnosis", "");
                 return (
                   <button
-                    key={tab.id}
+                    key={service.slug}
                     type="button"
-                    onClick={() => setCategory(tab.id)}
-                    className={`shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold transition cursor-pointer ${
-                      active
-                        ? "bg-[#FFF7ED] text-[#F97316] border border-[#FFEDD5] font-bold"
-                        : "bg-slate-50 text-slate-600 border border-transparent hover:bg-slate-100"
+                    onClick={() => handleToggleService(service.slug)}
+                    className={`relative flex flex-col items-center justify-center text-center p-3 sm:p-4 rounded-2xl border transition cursor-pointer ${
+                      isAdded
+                        ? "border-[#F97316] bg-[#FFF7ED]/70 ring-1 ring-[#F97316]/30"
+                        : "border-slate-200 bg-slate-50/60 hover:bg-white hover:border-slate-300"
                     }`}
                   >
-                    {tab.label}
+                    {isAdded && (
+                      <span className="absolute top-2 right-2 w-4 h-4 rounded-full bg-[#F97316] text-white flex items-center justify-center">
+                        <Check className="w-2.5 h-2.5" />
+                      </span>
+                    )}
+                    <div className="w-12 h-12 rounded-xl bg-white border border-slate-100 shadow-sm flex items-center justify-center mb-2">
+                      <Service3DIcon slug={service.slug} size="sm" />
+                    </div>
+                    <span className="text-xs font-bold text-slate-900 leading-tight line-clamp-2">
+                      {shortLabel}
+                    </span>
+                    <span className="text-[10px] text-slate-500 mt-0.5">
+                      {service.turnaround}
+                    </span>
                   </button>
                 );
               })}
             </div>
+
+            {/* Compact 1-line details strip for selected service */}
+            {selectedServices.length > 0 && (
+              <div className="flex items-center justify-between gap-2 rounded-xl bg-slate-50 border border-slate-200/70 px-3.5 py-2.5 text-xs">
+                <div className="min-w-0">
+                  <span className="font-bold text-slate-900">
+                    {selectedServices[selectedServices.length - 1].title}
+                  </span>
+                  <span className="text-slate-500 mx-1.5">·</span>
+                  <span className="text-emerald-700 font-semibold">
+                    {selectedServices[selectedServices.length - 1].warranty}
+                  </span>
+                </div>
+                <button
+                  type="button"
+                  onClick={() =>
+                    setActiveDetailsService(selectedServices[selectedServices.length - 1])
+                  }
+                  className="shrink-0 font-bold text-[#F97316] hover:underline cursor-pointer"
+                >
+                  View details
+                </button>
+              </div>
+            )}
           </div>
 
-          {modelMatches.length > 0 && (
-            <div className="px-4 py-2.5 bg-orange-50/60 border-b border-orange-100 flex flex-wrap items-center gap-1.5">
-              <span className="text-[11px] font-bold text-slate-600 mr-1">
-                Switch device:
-              </span>
-              {modelMatches.map((hit) => (
-                <button
-                  key={`${hit.brandKey}-${hit.model}`}
-                  type="button"
-                  onClick={() => {
-                    setBrand(hit.brandKey);
-                    setModel(hit.model);
-                    setIsCustomModel(false);
-                    setSearchQuery("");
-                  }}
-                  className="px-2.5 py-1 rounded-lg bg-white border border-orange-200 hover:border-[#F97316] text-[11px] font-bold text-slate-900 transition cursor-pointer"
-                >
-                  {formatDeviceLabel(hit.brandKey, hit.model, false)}
-                </button>
-              ))}
-            </div>
-          )}
-
-          {filteredServices.length === 0 ? (
-            <div className="p-8 text-center space-y-3">
-              <p className="font-bold text-sm text-slate-900">
-                {modelMatches.length > 0
-                  ? `Tap a device chip above or show all repairs for ${deviceLabel}`
-                  : `No repair packages match "${searchQuery}"`}
-              </p>
-              <button
-                type="button"
-                onClick={() => {
-                  setCategory("all");
-                  setSearchQuery("");
-                }}
-                className="h-9 px-4 rounded-lg border border-slate-200 text-xs font-semibold text-slate-800 hover:bg-slate-50 cursor-pointer"
-              >
-                Show All Services
-              </button>
-            </div>
-          ) : (
-            <div className="divide-y divide-slate-100">
-              {filteredServices.map((service) => {
-                const isAdded = cartSlugs.includes(service.slug);
-                return (
-                  <div
-                    key={service.slug}
-                    className="p-4 flex items-center justify-between gap-3.5 hover:bg-slate-50/60 transition"
-                  >
-                    <div className="flex items-start gap-3 min-w-0 flex-1">
-                      <div className="w-11 h-11 rounded-xl bg-slate-50 border border-slate-200/80 flex items-center justify-center text-xl shrink-0 mt-0.5">
-                        {service.icon}
-                      </div>
-
-                      <div className="min-w-0 space-y-1">
-                        <h3 className="font-bold text-sm text-slate-950 leading-snug">
-                          {service.title}
-                        </h3>
-                        <p className="text-[11.5px] text-slate-500 flex flex-wrap items-center gap-1.5">
-                          <span className="inline-flex items-center gap-1 font-medium">
-                            <Clock className="w-3 h-3 text-slate-400" />
-                            {service.turnaround}
-                          </span>
-                          <span>·</span>
-                          <span className="text-emerald-700 font-semibold">{service.warranty}</span>
-                        </p>
-                        <p className="text-xs text-slate-600 line-clamp-1">
-                          {service.shortDesc}
-                        </p>
-                        <button
-                          type="button"
-                          onClick={() => setActiveDetailsService(service)}
-                          className="text-[11.5px] font-bold text-[#F97316] hover:underline cursor-pointer"
-                        >
-                          View details
-                        </button>
-                      </div>
-                    </div>
-
-                    <button
-                      type="button"
-                      onClick={() => handleToggleService(service.slug)}
-                      className={`min-h-[40px] px-3.5 rounded-xl text-xs font-bold transition shrink-0 inline-flex items-center gap-1 cursor-pointer ${
-                        isAdded
-                          ? "bg-emerald-600 hover:bg-emerald-700 text-white"
-                          : "bg-white hover:bg-[#FFF7ED] text-[#F97316] border border-[#FFEDD5]"
-                      }`}
-                    >
-                      {isAdded ? (
-                        <>
-                          <Check className="w-3.5 h-3.5" />
-                          <span>Added</span>
-                        </>
-                      ) : (
-                        <>
-                          <Plus className="w-3.5 h-3.5" />
-                          <span>Add</span>
-                        </>
-                      )}
-                    </button>
-                  </div>
-                );
-              })}
-            </div>
-          )}
-
-          {/* Mobile Inline Summary Trigger (Inside Catalog Bottom — No Double Sticky Bar!) */}
+          {/* Mobile Inline Summary Trigger (Opens 1-Step Bottom Sheet) */}
           <div className="lg:hidden p-4 bg-slate-50 border-t border-slate-200/80 flex items-center justify-between gap-3">
             <div className="min-w-0">
               <p className="text-xs font-bold text-slate-950 truncate">
@@ -426,112 +279,143 @@ export default function SplitPaneBookingBuilder() {
                   ? `${selectedServices.length} selected · ₹0 First Visit`
                   : "₹0 Free Doorstep Inspection"}
               </p>
-              <p className="text-[11px] text-slate-500 truncate">{deviceLabel}</p>
+              <p className="text-[11px] text-slate-500 truncate">
+                {modelInput.trim() || "Doorstep Service"}
+              </p>
             </div>
             <button
               type="button"
               onClick={() => setIsCheckoutOpen(true)}
               className="shrink-0 min-h-[42px] px-4 rounded-xl bg-[#F97316] hover:bg-[#EA580C] text-white text-xs font-bold transition inline-flex items-center gap-1.5 cursor-pointer"
             >
-              <span>Book Slot</span>
+              <span>Book Free Visit</span>
               <ArrowRight className="w-3.5 h-3.5" />
             </button>
           </div>
         </section>
 
-        {/* RIGHT 5 COLUMNS: UNIFIED STICKY SUMMARY CARD */}
-        <aside className="lg:col-span-5 lg:sticky lg:top-24">
-          <div className="bg-white rounded-2xl border border-slate-200/80 shadow-card p-5 space-y-4">
-            <div className="flex items-center justify-between border-b border-slate-100 pb-3">
+        {/* RIGHT 5 COLUMNS: INLINE 1-SCREEN EXPRESS BOOKING CARD (DESKTOP) */}
+        <aside className="hidden lg:block lg:col-span-5 lg:sticky lg:top-24">
+          <div className="bg-white rounded-2xl border border-slate-200/80 shadow-card p-5 space-y-3.5">
+            <div className="flex items-start justify-between gap-2 border-b border-slate-100 pb-3">
               <div className="min-w-0">
                 <h2 className="font-bold text-base text-slate-950">
-                  Repair Summary
+                  Instant Doorstep Booking
                 </h2>
                 <p className="text-xs text-slate-500 mt-0.5 truncate">
-                  {deviceLabel} · {partGrade}
+                  {modelInput.trim() || "Doorstep Service · Pay after inspection"}
                 </p>
               </div>
-              <span className="text-xs font-bold text-[#F97316] bg-[#FFF7ED] border border-[#FFEDD5] px-2.5 py-1 rounded-lg shrink-0">
-                {selectedServices.length} added
+              <span className="text-[11px] font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 rounded-full shrink-0">
+                ₹0 Visit
               </span>
             </div>
 
-            {selectedServices.length === 0 ? (
-              <div className="rounded-xl border border-dashed border-slate-200 p-3.5 text-center">
-                <p className="text-xs text-slate-600">
-                  Select services on the left or book a <strong>₹0 Doorstep Inspection</strong>.
-                </p>
-              </div>
-            ) : (
-              <div className="space-y-2">
-                {selectedServices.map((item) => (
-                  <div
-                    key={item.slug}
-                    className="flex items-center justify-between gap-3 py-2 px-3 rounded-xl bg-slate-50 border border-slate-200/70"
-                  >
-                    <div className="min-w-0">
-                      <p className="text-xs font-bold text-slate-900 truncate">
-                        {item.title}
-                      </p>
-                      <p className="text-[11px] text-slate-500">
-                        {item.turnaround} · {item.warranty}
-                      </p>
-                    </div>
-                    <button
-                      type="button"
-                      onClick={() => handleToggleService(item.slug)}
-                      className="text-xs font-semibold text-rose-600 hover:underline shrink-0 cursor-pointer"
+            {/* Selected Services + Compact Part Grade Switch */}
+            <div className="space-y-2">
+              {selectedServices.length === 0 ? (
+                <div className="rounded-xl border border-dashed border-slate-200 px-3 py-2 text-xs text-slate-600">
+                  Booking <strong>₹0 Doorstep Inspection</strong> (or add an issue on the left).
+                </div>
+              ) : (
+                <div className="flex flex-wrap gap-1.5">
+                  {selectedServices.map((item) => (
+                    <span
+                      key={item.slug}
+                      className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-100 text-xs font-bold text-slate-900"
                     >
-                      Remove
-                    </button>
-                  </div>
-                ))}
-              </div>
-            )}
+                      <span className="truncate max-w-[165px]">{item.title}</span>
+                      <button
+                        type="button"
+                        onClick={() => handleToggleService(item.slug)}
+                        aria-label={`Remove ${item.title}`}
+                        className="text-slate-400 hover:text-rose-600 cursor-pointer"
+                      >
+                        ×
+                      </button>
+                    </span>
+                  ))}
+                </div>
+              )}
 
-            <div className="rounded-xl bg-[#F0FDF4] border border-[#DCFCE7] px-3.5 py-2.5 text-[11.5px] text-emerald-900 space-y-0.5">
-              <p className="font-bold flex items-center justify-between">
-                <span>First Home Visit</span>
-                <span className="text-emerald-700">₹0 FREE</span>
-              </p>
-              <p className="text-emerald-900/80">
-                Upfront quote after check (subsequent visits ₹69, adjusted in bill).
-              </p>
+              {/* Subtle inline Part Grade selector */}
+              <div className="flex items-center justify-between gap-2 rounded-lg bg-slate-50 border border-slate-200/70 px-2.5 py-1.5 text-[11px]">
+                <span className="font-semibold text-slate-600">Part quality:</span>
+                <div className="inline-flex items-center gap-1">
+                  {PART_GRADES.map((grade) => {
+                    const active = partGrade === grade;
+                    const label = grade === "OEM Service Pack" ? "OEM Pack" : "Premium Grade";
+                    return (
+                      <button
+                        key={grade}
+                        type="button"
+                        onClick={() => setPartGrade(grade)}
+                        className={`px-2 py-0.5 rounded font-bold transition cursor-pointer ${
+                          active
+                            ? "bg-slate-950 text-white"
+                            : "text-slate-600 hover:text-slate-950"
+                        }`}
+                      >
+                        {label}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
             </div>
 
-            <div className="space-y-2">
-              <button
-                type="button"
-                onClick={() => setIsCheckoutOpen(true)}
-                className="w-full min-h-[46px] bg-[#F97316] hover:bg-[#EA580C] active:scale-[0.99] transition text-white font-bold text-sm rounded-xl px-4 flex items-center justify-center gap-2 shadow-xs cursor-pointer"
-              >
-                <span>Select Slot &amp; Address</span>
-                <ArrowRight className="w-4 h-4" />
-              </button>
+            {/* Inline Optional Phone Model Input */}
+            <div className="relative">
+              <Smartphone className="w-3.5 h-3.5 text-[#F97316] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+              <input
+                type="text"
+                value={modelInput}
+                onChange={(e) => setModelInput(e.target.value)}
+                placeholder="Phone model (optional, e.g. iPhone 15)"
+                aria-label="Phone model (optional)"
+                className="w-full h-10 pl-8 pr-3 rounded-xl border border-slate-200 bg-slate-50/70 text-xs text-slate-900 placeholder:text-slate-400 focus:outline-none focus:bg-white focus:border-[#F97316] transition"
+              />
+            </div>
 
+            {/* Inline Mobile-First Express Checkout (Zero Checkout Modals!) */}
+            <ExpressCheckoutFields
+              compact
+              phoneInputId="desktopInlinePhone"
+              addressInputId="desktopInlineAddress"
+              mobileNumber={express.mobileNumber}
+              onMobileChange={express.setMobileNumber}
+              address={express.address}
+              onAddressChange={express.setAddress}
+              detectingGps={express.detectingGps}
+              onDetectGps={express.handleUseGps}
+              slots={express.slots}
+              selectedSlot={express.selectedSlot}
+              onSelectSlot={express.setSelectedSlot}
+              mygateRequested={express.mygateRequested}
+              onToggleMygate={express.setMygateRequested}
+              errorMsg={express.errorMsg}
+              submitting={express.submitting}
+              onSubmit={handleInlineConfirm}
+              submitLabel="Book ₹0 Doorstep Visit"
+            />
+
+            <div className="pt-2 border-t border-slate-100 flex items-center justify-between gap-2 text-[11px] text-slate-500">
               <button
                 type="button"
                 onClick={handleOpenWhatsApp}
-                className="w-full min-h-[42px] bg-white hover:bg-slate-50 border border-slate-200 transition text-slate-900 font-bold text-xs rounded-xl px-4 flex items-center justify-center gap-2 cursor-pointer"
+                className="inline-flex items-center gap-1 font-bold text-[#15803D] hover:underline cursor-pointer"
               >
-                <MessageSquare className="w-4 h-4 text-[#15803D]" />
-                <span>WhatsApp Quote ({BUSINESS_INFO.phoneDisplay})</span>
+                <MessageSquare className="w-3.5 h-3.5" />
+                <span>WhatsApp Quote</span>
               </button>
-            </div>
-
-            <div className="pt-3 border-t border-slate-100 flex items-center justify-between gap-2 text-[11px] text-slate-500">
-              <span className="inline-flex items-center gap-1 truncate">
-                <ShieldCheck className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
-                <span>Zero Passcode • Famous Cover</span>
-              </span>
               <a
                 href={BUSINESS_INFO.mapsUrl}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center gap-1 font-semibold text-slate-700 hover:text-[#F97316] shrink-0"
+                className="inline-flex items-center gap-1 font-semibold text-slate-600 hover:text-[#F97316]"
               >
-                <MapPin className="w-3 h-3" />
-                <span>Shaikpet Hub</span>
+                <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" />
+                <span>Zero Passcode · Shaikpet Hub</span>
               </a>
             </div>
           </div>
@@ -539,18 +423,6 @@ export default function SplitPaneBookingBuilder() {
       </div>
 
       {/* Modals & Drawers */}
-      <ModelPickerModal
-        isOpen={isModelPickerOpen}
-        onClose={() => setIsModelPickerOpen(false)}
-        activeBrand={brand}
-        selectedModel={model}
-        isCustomModel={isCustomModel}
-        onSelectModel={(chosenModel, chosenBrand, custom) => {
-          setBrand(chosenBrand);
-          setModel(chosenModel);
-          setIsCustomModel(custom);
-        }}
-      />
 
       <ServiceDetailsDrawer
         service={activeDetailsService}

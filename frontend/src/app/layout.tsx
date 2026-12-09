@@ -8,6 +8,7 @@ import ToastBanner from "@/components/ToastBanner";
 import InteractiveBookingModal from "@/components/InteractiveBookingModal";
 import TrackOrderModal from "@/components/TrackOrderModal";
 import FloatingWhatsAppButton from "@/components/FloatingWhatsAppButton";
+import FloatingAIAssistant from "@/components/FloatingAIAssistant";
 import { BUSINESS_INFO, buildLocalBusinessJsonLd } from "@/lib/businessInfo";
 
 export const metadata: Metadata = {
@@ -86,6 +87,7 @@ export default function RootLayout({
         <main className="flex-1">{children}</main>
         <Footer />
         <FloatingWhatsAppButton />
+        <FloatingAIAssistant />
         <MobileBottomNav />
         <GoogleReviewsModal />
         <InteractiveBookingModal />

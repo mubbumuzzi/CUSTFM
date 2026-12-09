@@ -3,6 +3,8 @@ import Link from "next/link";
 import { Metadata } from "next";
 import { Clock, ShieldCheck, ArrowRight, CheckCircle2 } from "lucide-react";
 import { SERVICES_DATA } from "@/data/servicesData";
+import { Service3DIcon } from "@/components/three/Service3DIcon";
+import { Tilt3DCard } from "@/components/three/Tilt3DCard";
 
 export const metadata: Metadata = {
   title: "Doorstep Repair Services Overview — Manikonda, Hyderabad",
@@ -32,19 +34,15 @@ export default function ServicesPage() {
       {/* Services List Grid */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         {SERVICES_DATA.map((service) => (
-          <div
-            key={service.slug}
-            className="bg-white rounded-2xl border border-[#EBEBEB] p-6 flex flex-col justify-between shadow-card hover:shadow-card-hover transition group"
-          >
-            <div className="space-y-4">
-              <div className="flex items-center justify-between">
-                <span className="text-3xl p-2 rounded-[12px] bg-[#F7F7F8] border border-[#EBEBEB]">
-                  {service.icon}
-                </span>
-                <span className="text-[10px] font-bold text-emerald-800 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-[6px]">
-                  {service.tag}
-                </span>
-              </div>
+          <Tilt3DCard key={service.slug} maxTiltDeg={5} className="h-full">
+            <div className="h-full bg-white rounded-2xl border border-[#EBEBEB] p-6 flex flex-col justify-between shadow-card hover:shadow-card-hover transition group">
+              <div className="space-y-4">
+                <div className="flex items-center justify-between">
+                  <Service3DIcon slug={service.slug} size="lg" />
+                  <span className="text-[10px] font-bold text-emerald-800 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-[6px]">
+                    {service.tag}
+                  </span>
+                </div>
 
               <div>
                 <h2 className="text-lg font-bold text-[#121212] group-hover:text-[#F97316] transition">
@@ -97,6 +95,7 @@ export default function ServicesPage() {
               </Link>
             </div>
           </div>
+          </Tilt3DCard>
         ))}
       </div>
     </div>

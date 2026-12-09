@@ -425,17 +425,18 @@ export default function Header({ onSearch }: HeaderProps) {
               )}
             </div>
 
-            {isSearchOpen && searchVal.trim().length > 0 && (() => {
+            {isSearchOpen && (() => {
               const q = searchVal.trim().toLowerCase();
-              const modelHits = searchDeviceModels(q, 5);
-              const serviceHits = SERVICES_DATA.filter(
-                (s) =>
-                  s.title.toLowerCase().includes(q) ||
-                  s.shortDesc.toLowerCase().includes(q) ||
-                  s.symptoms.some((sym) => sym.toLowerCase().includes(q))
-              ).slice(0, 4);
-
-              if (modelHits.length === 0 && serviceHits.length === 0) return null;
+              const modelHits = q.length > 0 ? searchDeviceModels(q, 5) : [];
+              const serviceHits =
+                q.length > 0
+                  ? SERVICES_DATA.filter(
+                      (s) =>
+                        s.title.toLowerCase().includes(q) ||
+                        s.shortDesc.toLowerCase().includes(q) ||
+                        s.symptoms.some((sym) => sym.toLowerCase().includes(q))
+                    ).slice(0, 4)
+                  : SERVICES_DATA.slice(0, 4);
 
               const handlePickDevice = (brandKey: BrandKey, modelName: string) => {
                 setIsSearchOpen(false);
@@ -496,7 +497,7 @@ export default function Header({ onSearch }: HeaderProps) {
                   {serviceHits.length > 0 && (
                     <div className="p-2 space-y-1">
                       <p className="px-2 text-[10px] font-bold uppercase tracking-wider text-slate-400">
-                        Repair Services
+                        {q.length > 0 ? "Repair Services" : "Popular Repairs"}
                       </p>
                       {serviceHits.map((srv) => (
                         <button
@@ -512,6 +513,21 @@ export default function Header({ onSearch }: HeaderProps) {
                           <span className="text-[10.5px] font-medium text-slate-500">{srv.turnaround}</span>
                         </button>
                       ))}
+                    </div>
+                  )}
+
+                  {q.length > 0 && modelHits.length === 0 && serviceHits.length === 0 && (
+                    <div className="p-3 text-center">
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setIsSearchOpen(false);
+                          document.getElementById("services-section")?.scrollIntoView({ behavior: "smooth" });
+                        }}
+                        className="text-xs font-bold text-[#F97316] hover:underline cursor-pointer"
+                      >
+                        No exact match — Book ₹0 Doorstep Inspection →
+                      </button>
                     </div>
                   )}
                 </div>
