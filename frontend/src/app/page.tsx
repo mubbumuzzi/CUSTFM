@@ -1,8 +1,8 @@
 "use client";
 
-import React, { lazy } from "react";
+import React, { lazy, useState } from "react";
 import Link from "next/link";
-import { Star, CheckCircle2, MapPin } from "lucide-react";
+import { Star, CheckCircle2, MapPin, ChevronDown } from "lucide-react";
 import SplitPaneBookingBuilder from "@/components/SplitPaneBookingBuilder";
 import StoreStatusText from "@/components/StoreStatusText";
 import { openBookingDrawer } from "@/components/InteractiveBookingModal";
@@ -15,6 +15,7 @@ import { Lazy3DWrapper } from "@/components/three/Lazy3DWrapper";
 const ExplodedRepair3D = lazy(() => import("@/components/three/ExplodedRepair3D"));
 
 export default function HomePage() {
+  const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(0);
   const handleOpenReviews = () => {
     if (typeof window !== "undefined") {
       window.dispatchEvent(new CustomEvent("fm_open_reviews_modal"));
@@ -141,12 +142,15 @@ export default function HomePage() {
             </p>
           </div>
 
-          <Lazy3DWrapper heightClass="min-h-[520px]" label="Loading Interactive Repair Explorer...">
-            <ExplodedRepair3D />
-          </Lazy3DWrapper>
-
           <HowItWorks3D />
         </section>
+
+        {/* ================================================================= */}
+        {/* 2B. INTERACTIVE REPAIR EXPLODED VIEW                              */}
+        {/* ================================================================= */}
+        <Lazy3DWrapper heightClass="min-h-[520px]" label="Loading Interactive Repair Explorer...">
+          <ExplodedRepair3D />
+        </Lazy3DWrapper>
 
         {/* ================================================================= */}
         {/* 3. WHY CHOOSE FAMOUS MOBILES (3D TRUST BADGES)                    */}
@@ -271,7 +275,7 @@ export default function HomePage() {
               },
               {
                 q: "How fast can my phone be repaired?",
-                a: "Most screen, battery, and charging port replacements take 30 to 60 minutes for walk-in customers and 2 to 3 hours round-trip for 6 km doorstep pickup orders.",
+                a: "Most screen, battery, and charging port replacements take 30 to 60 minutes (both walk-in and doorstep); complex motherboard or pickup jobs take 2 to 3 hours round-trip.",
               },
               {
                 q: "Do you offer original screens and batteries?",
@@ -281,15 +285,34 @@ export default function HomePage() {
                 q: "How does doorstep pickup work for gated communities like Lanco Hills or Alkapur Township?",
                 a: "Upon slot confirmation via website or WhatsApp (+91 90637 86751), we share our rider's details immediately for MyGate, NoBrokerHood, or security gate approval.",
               },
-            ].map((faq, i) => (
-              <div
-                key={i}
-                className="bg-white rounded-xl border border-slate-200/80 p-4 space-y-1 shadow-card"
-              >
-                <h3 className="text-xs sm:text-sm font-bold text-slate-900">{faq.q}</h3>
-                <p className="text-xs text-slate-500 leading-relaxed">{faq.a}</p>
-              </div>
-            ))}
+            ].map((faq, i) => {
+              const isOpen = openFaqIndex === i;
+              return (
+                <div
+                  key={i}
+                  className="bg-white rounded-xl border border-slate-200/80 shadow-card overflow-hidden"
+                >
+                  <button
+                    type="button"
+                    onClick={() => setOpenFaqIndex(isOpen ? null : i)}
+                    aria-expanded={isOpen}
+                    className="w-full p-4 flex items-center justify-between gap-3 text-left cursor-pointer hover:bg-slate-50/70 transition"
+                  >
+                    <h3 className="text-xs sm:text-sm font-bold text-slate-900">{faq.q}</h3>
+                    <ChevronDown
+                      className={`w-4 h-4 text-slate-400 shrink-0 transition-transform duration-200 ${
+                        isOpen ? "rotate-180 text-[#F97316]" : ""
+                      }`}
+                    />
+                  </button>
+                  {isOpen && (
+                    <div className="px-4 pb-4 pt-0 text-xs text-slate-500 leading-relaxed border-t border-slate-100/80">
+                      <p className="pt-2.5">{faq.a}</p>
+                    </div>
+                  )}
+                </div>
+              );
+            })}
           </div>
         </section>
       </div>

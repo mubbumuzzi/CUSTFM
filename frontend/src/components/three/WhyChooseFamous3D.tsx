@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { Award, BadgeCheck, Cpu, Home, Star } from "lucide-react";
+import { Award, Cpu, Home, Star } from "lucide-react";
 import { Tilt3DCard } from "./Tilt3DCard";
 
 interface TrustBadgeItem {
@@ -28,23 +28,16 @@ const TRUST_BADGES: TrustBadgeItem[] = [
     badgeTone: "from-amber-500 to-yellow-500",
   },
   {
-    title: "Experienced Technicians",
-    metric: "In-House",
-    sublabel: "Verified repair specialists only",
-    icon: BadgeCheck,
-    badgeTone: "from-slate-800 to-slate-950",
-  },
-  {
-    title: "Quality Replacement Parts",
-    metric: "OEM Grade",
-    sublabel: "Pre-tested displays & batteries",
+    title: "OEM-Grade Parts & Warranty",
+    metric: "Up to 1 Yr",
+    sublabel: "Pre-tested displays & certified batteries",
     icon: Cpu,
     badgeTone: "from-sky-600 to-blue-700",
   },
   {
-    title: "Convenient Doorstep Service",
-    metric: "15–45 Min",
-    sublabel: "Live repair at your home or office",
+    title: "15–45 Min Doorstep Fix",
+    metric: "Zero Passcode",
+    sublabel: "Live repair by verified in-house technicians",
     icon: Home,
     badgeTone: "from-emerald-600 to-emerald-700",
   },
@@ -55,7 +48,7 @@ const TRUST_BADGES: TrustBadgeItem[] = [
  */
 export function WhyChooseFamous3D() {
   return (
-    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3.5">
+    <div className="grid grid-cols-2 lg:grid-cols-4 gap-3.5">
       {TRUST_BADGES.map((badge, index) => {
         const Icon = badge.icon;
         return (

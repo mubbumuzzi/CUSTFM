@@ -18,8 +18,8 @@ const PROCESS_STEPS: ProcessStep[] = [
   {
     step: "01",
     title: "Book Online",
-    subtitle: "Model & Issue in 30s",
-    desc: "Pick your phone model, part grade, and issue. Confirm your booking with just your mobile number.",
+    subtitle: "Tap Issue in 10s",
+    desc: "Tap what needs fixing—phone model is optional. Confirm your doorstep visit with just your mobile number.",
     icon: CalendarCheck2,
     accentBg: "bg-orange-50 border-orange-200",
     accentText: "text-[#F97316]",

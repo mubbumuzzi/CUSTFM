@@ -208,12 +208,12 @@ export default function FloatingAIAssistant() {
         onClick={() => setIsOpen((prev) => !prev)}
         aria-label={isOpen ? "Close AI Repair Assistant" : "Open AI Repair Assistant"}
         title="AI Repair Assistant"
-        className="fixed bottom-[78px] right-3.5 md:bottom-6 md:right-6 z-40 h-12 px-3.5 rounded-full bg-[#0F172A] hover:bg-slate-800 active:scale-95 text-white shadow-xl shadow-slate-950/30 border-2 border-[#F97316] flex items-center gap-2 transition cursor-pointer"
+        className="fixed bottom-[78px] right-3.5 md:bottom-6 md:right-6 z-40 w-12 h-12 sm:w-auto sm:px-3.5 rounded-full bg-[#0F172A] hover:bg-slate-800 active:scale-95 text-white shadow-xl shadow-slate-950/30 border-2 border-[#F97316] flex items-center justify-center gap-2 transition cursor-pointer"
       >
         <span className="relative flex h-5 w-5 items-center justify-center">
           <Sparkles className="w-4 h-4 text-[#F97316]" />
         </span>
-        <span className="text-xs font-bold tracking-tight">AI Help</span>
+        <span className="hidden sm:inline text-xs font-bold tracking-tight">AI Help</span>
       </button>
 
       {/* Interactive Chat Popover */}
