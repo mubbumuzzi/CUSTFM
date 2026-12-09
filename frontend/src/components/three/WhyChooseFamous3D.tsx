@@ -18,28 +18,28 @@ const TRUST_BADGES: TrustBadgeItem[] = [
     metric: "10,000+",
     sublabel: "Doorstep & walk-in devices fixed",
     icon: Award,
-    badgeTone: "from-orange-500 to-amber-500",
+    badgeTone: "bg-[#0F172A] text-[#F97316]",
   },
   {
     title: "4.9★ Google Rating",
     metric: "4.9 ★",
     sublabel: "1,000+ verified customer reviews",
     icon: Star,
-    badgeTone: "from-amber-500 to-yellow-500",
+    badgeTone: "bg-[#F97316] text-white",
   },
   {
     title: "OEM-Grade Parts & Warranty",
     metric: "Up to 1 Yr",
     sublabel: "Pre-tested displays & certified batteries",
     icon: Cpu,
-    badgeTone: "from-sky-600 to-blue-700",
+    badgeTone: "bg-[#0F172A] text-[#F97316]",
   },
   {
     title: "15–45 Min Doorstep Fix",
     metric: "Zero Passcode",
     sublabel: "Live repair by verified in-house technicians",
     icon: Home,
-    badgeTone: "from-emerald-600 to-emerald-700",
+    badgeTone: "bg-[#F97316] text-white",
   },
 ];
 
@@ -56,7 +56,7 @@ export function WhyChooseFamous3D() {
             <div className="h-full bg-white rounded-2xl border border-slate-200/85 p-4 shadow-card hover:shadow-card-hover transition-shadow flex flex-col justify-between gap-3">
               <div className="flex items-center justify-between gap-2">
                 <div
-                  className={`w-10 h-10 rounded-xl bg-gradient-to-br ${badge.badgeTone} text-white flex items-center justify-center shadow-md`}
+                  className={`w-10 h-10 rounded-xl ${badge.badgeTone} flex items-center justify-center shadow-md`}
                   style={{
                     animationDelay: `${index * 0.35}s`,
                   }}

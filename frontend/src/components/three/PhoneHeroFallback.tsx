@@ -59,8 +59,8 @@ export function PhoneHeroFallback({
               aria-hidden="true"
               className={`absolute inset-0 transition-opacity duration-500 ${
                 isCracked
-                  ? "bg-gradient-to-br from-slate-900 via-orange-950/80 to-slate-950 opacity-100"
-                  : "bg-gradient-to-br from-orange-500 via-amber-500 to-emerald-600 opacity-95"
+                  ? "bg-gradient-to-br from-slate-900 via-[#0F172A] to-slate-950 opacity-100"
+                  : "bg-gradient-to-br from-[#0F172A] via-slate-800 to-[#0F172A] opacity-95"
               }`}
             />
 

@@ -30,8 +30,8 @@ const PROCESS_STEPS: ProcessStep[] = [
     subtitle: "15–45 Min Arrival",
     desc: "Our in-house technician reaches your home, office, or society gate with MyGate & NoBroker details ready.",
     icon: MapPin,
-    accentBg: "bg-amber-50 border-amber-200",
-    accentText: "text-amber-700",
+    accentBg: "bg-slate-100 border-slate-200",
+    accentText: "text-[#0F172A]",
   },
   {
     step: "03",
@@ -39,8 +39,8 @@ const PROCESS_STEPS: ProcessStep[] = [
     subtitle: "Zero Passcode Required",
     desc: "Watch the precision repair live at your doorstep without ever handing over your device password.",
     icon: Wrench,
-    accentBg: "bg-sky-50 border-sky-200",
-    accentText: "text-sky-700",
+    accentBg: "bg-orange-50 border-orange-200",
+    accentText: "text-[#F97316]",
   },
   {
     step: "04",
@@ -48,8 +48,8 @@ const PROCESS_STEPS: ProcessStep[] = [
     subtitle: "Test & Pay Later",
     desc: "Verify touch, display & Face ID first, then pay via UPI or cash with your up to 1-year digital warranty.",
     icon: Smartphone,
-    accentBg: "bg-emerald-50 border-emerald-200",
-    accentText: "text-emerald-700",
+    accentBg: "bg-slate-100 border-slate-200",
+    accentText: "text-[#0F172A]",
   },
 ];
 
@@ -90,7 +90,7 @@ export function HowItWorks3D() {
       {/* Desktop horizontal 3D connector beam */}
       <div
         aria-hidden="true"
-        className="hidden lg:block absolute top-11 left-[12%] right-[12%] h-0.5 bg-gradient-to-r from-[#F97316]/35 via-amber-400/40 to-emerald-500/45 pointer-events-none"
+        className="hidden lg:block absolute top-11 left-[12%] right-[12%] h-0.5 bg-gradient-to-r from-[#F97316]/40 via-slate-300 to-[#F97316]/40 pointer-events-none"
       />
 
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 relative z-10">

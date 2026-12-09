@@ -57,7 +57,7 @@ export default function GpsPromptBanner() {
 
   return (
     <>
-      <div className="bg-gradient-to-r from-orange-600 via-accent-500 to-amber-500 text-white shadow-lg border-b border-orange-700/30 transition-all animate-fade-in">
+      <div className="bg-[#0F172A] text-white shadow-lg border-b border-slate-800 transition-all animate-fade-in">
         <div className="max-w-7xl mx-auto px-4 py-3 sm:px-6">
           {successData ? (
             /* Success State upon Customer Approval */

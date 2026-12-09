@@ -229,7 +229,7 @@ export default function Header({ onSearch }: HeaderProps) {
           </div>
 
           {/* Clean Navigation Links */}
-          <nav className="flex items-center gap-6 text-[13px] font-medium text-[#555555]">
+          <nav className="flex items-center gap-5 text-[13px] font-medium text-[#555555]">
             {navLinks.map((item) => {
               const active = pathname === item.href;
               return (
@@ -248,6 +248,83 @@ export default function Header({ onSearch }: HeaderProps) {
               );
             })}
           </nav>
+
+          {/* Desktop Quick Search */}
+          <div className="relative hidden lg:block w-52">
+            <div className="flex items-center gap-1.5 bg-[#F7F7F8] rounded-[10px] border border-[#EBEBEB] px-2.5 py-1.5 focus-within:border-[#F97316] focus-within:bg-white transition">
+              <Search className="w-3.5 h-3.5 text-[#767676] shrink-0" />
+              <input
+                type="text"
+                value={searchVal}
+                onFocus={() => setIsSearchOpen(true)}
+                onChange={(e) => {
+                  const val = e.target.value;
+                  setSearchVal(val);
+                  setIsSearchOpen(true);
+                  if (onSearch) onSearch(val);
+                  if (typeof window !== "undefined") {
+                    window.dispatchEvent(new CustomEvent("fm_search_query", { detail: val }));
+                  }
+                }}
+                placeholder='Search "screen", "iPhone"...'
+                aria-label="Search repair services or phone models"
+                className="w-full bg-transparent text-xs text-[#121212] placeholder-[#767676] focus:outline-none"
+              />
+              {searchVal && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setSearchVal("");
+                    setIsSearchOpen(false);
+                    if (onSearch) onSearch("");
+                    if (typeof window !== "undefined") {
+                      window.dispatchEvent(new CustomEvent("fm_search_query", { detail: "" }));
+                    }
+                  }}
+                  className="text-slate-400 hover:text-slate-600 cursor-pointer"
+                  aria-label="Clear search"
+                >
+                  <XCircle className="w-3.5 h-3.5" />
+                </button>
+              )}
+            </div>
+            {isSearchOpen && (
+              <div className="absolute left-0 right-0 mt-1.5 bg-white border border-[#EBEBEB] rounded-xl shadow-xl z-50 max-h-64 overflow-y-auto divide-y divide-slate-100">
+                <div className="p-2 space-y-1">
+                  <p className="px-2 text-[10px] font-bold uppercase tracking-wider text-slate-400">
+                    {searchVal.trim() ? "Matching Repairs" : "Popular Repairs"}
+                  </p>
+                  {(searchVal.trim()
+                    ? SERVICES_DATA.filter(
+                        (s) =>
+                          s.title.toLowerCase().includes(searchVal.trim().toLowerCase()) ||
+                          s.shortDesc.toLowerCase().includes(searchVal.trim().toLowerCase())
+                      ).slice(0, 4)
+                    : SERVICES_DATA.slice(0, 4)
+                  ).map((srv) => (
+                    <button
+                      key={srv.slug}
+                      type="button"
+                      onClick={() => {
+                        setIsSearchOpen(false);
+                        setSearchVal("");
+                        if (pathname === "/") {
+                          window.dispatchEvent(new CustomEvent("fm_select_category", { detail: srv.slug }));
+                          document.getElementById("services-section")?.scrollIntoView({ behavior: "smooth" });
+                        } else {
+                          router.push(`/services/${srv.slug}`);
+                        }
+                      }}
+                      className="w-full px-2 py-1.5 rounded-lg hover:bg-orange-50 flex items-center justify-between text-left text-xs font-semibold text-slate-900 cursor-pointer"
+                    >
+                      <span className="truncate">{srv.title}</span>
+                      <span className="text-[10px] text-[#F97316] shrink-0 ml-2">Select</span>
+                    </button>
+                  ))}
+                </div>
+              </div>
+            )}
+          </div>
 
           {/* Right Action CTAs */}
           <div className="flex items-center gap-2.5">
