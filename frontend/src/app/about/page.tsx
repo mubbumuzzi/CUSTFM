@@ -6,7 +6,7 @@ import { ShieldCheck, MapPin, Clock, Phone, Award, Users, Star } from "lucide-re
 import { WhyChooseFamous3D } from "@/components/three/WhyChooseFamous3D";
 
 export const metadata: Metadata = {
-  title: "About Us — Famous Mobiles Manikonda, Hyderabad",
+  title: { absolute: "About Famous Mobiles | Hyderabad Repair Hub" },
   description: "Learn about Famous Mobiles, West Hyderabad's premier doorstep mobile repair center in Shaikpet / Manikonda. Over 10,000 devices repaired with genuine parts and 4.9★ rating.",
   alternates: {
     canonical: "https://famousmobiles.com/about",

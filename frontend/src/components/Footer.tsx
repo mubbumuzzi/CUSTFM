@@ -61,6 +61,21 @@ export default function Footer() {
                   Water Damage Diagnosis
                 </Link>
               </li>
+              <li>
+                <Link href="/services/iphone-repair-hyderabad" className="hover:text-[#F97316] transition">
+                  iPhone Repair Hyderabad
+                </Link>
+              </li>
+              <li>
+                <Link href="/services/samsung-repair-hyderabad" className="hover:text-[#F97316] transition">
+                  Samsung Repair Hyderabad
+                </Link>
+              </li>
+              <li>
+                <Link href="/doorstep-mobile-repair-hyderabad" className="hover:text-[#F97316] transition">
+                  Doorstep Repair &amp; Pickup
+                </Link>
+              </li>
             </ul>
           </div>
 

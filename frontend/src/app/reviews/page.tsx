@@ -4,7 +4,7 @@ import { Metadata } from "next";
 import { Star, ShieldCheck, ExternalLink, ArrowRight } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "Customer Reviews & Ratings — Famous Mobiles Manikonda",
+  title: { absolute: "Customer Reviews (4.9★) | Famous Mobiles Manikonda" },
   description: "Read verified customer stories for Famous Mobiles Manikonda. Rated 4.9/5 across Lanco Hills, Puppalaguda, Shaikpet, Gachibowli, and Alkapoor Township.",
   alternates: {
     canonical: "https://famousmobiles.com/reviews",

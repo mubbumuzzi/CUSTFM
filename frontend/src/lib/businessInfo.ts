@@ -119,6 +119,8 @@ export function buildLocalBusinessJsonLd() {
     name: BUSINESS_INFO.name,
     alternateName: BUSINESS_INFO.alternateName,
     url: BUSINESS_INFO.url,
+    image: `${BUSINESS_INFO.url}/images/famoumobiles.webp`,
+    sameAs: [BUSINESS_INFO.mapsUrl],
     telephone: BUSINESS_INFO.phoneE164,
     email: BUSINESS_INFO.email,
     priceRange: BUSINESS_INFO.priceRange,
@@ -211,5 +213,43 @@ export function buildLocalBusinessJsonLd() {
       },
     ],
     hasMap: BUSINESS_INFO.mapsUrl,
+  };
+}
+
+export function buildOrganizationJsonLd() {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "@id": `${BUSINESS_INFO.url}/#organization`,
+    name: BUSINESS_INFO.name,
+    alternateName: BUSINESS_INFO.alternateName,
+    url: BUSINESS_INFO.url,
+    logo: `${BUSINESS_INFO.url}/images/famoumobiles.webp`,
+    sameAs: [BUSINESS_INFO.mapsUrl],
+    contactPoint: {
+      "@type": "ContactPoint",
+      telephone: BUSINESS_INFO.phoneE164,
+      contactType: "customer service",
+      areaServed: "IN",
+      availableLanguage: ["en", "hi", "te"],
+    },
+  };
+}
+
+export function buildWebSiteJsonLd() {
+  return {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": `${BUSINESS_INFO.url}/#website`,
+    url: BUSINESS_INFO.url,
+    name: BUSINESS_INFO.name,
+    publisher: {
+      "@id": BUSINESS_INFO.orgId,
+    },
+    potentialAction: {
+      "@type": "SearchAction",
+      target: `${BUSINESS_INFO.url}/services?q={search_term_string}`,
+      "query-input": "required name=search_term_string",
+    },
   };
 }

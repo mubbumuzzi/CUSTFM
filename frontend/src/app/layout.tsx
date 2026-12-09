@@ -9,7 +9,13 @@ import InteractiveBookingModal from "@/components/InteractiveBookingModal";
 import TrackOrderModal from "@/components/TrackOrderModal";
 import FloatingWhatsAppButton from "@/components/FloatingWhatsAppButton";
 import FloatingAIAssistant from "@/components/FloatingAIAssistant";
-import { BUSINESS_INFO, buildLocalBusinessJsonLd } from "@/lib/businessInfo";
+import Script from "next/script";
+import {
+  BUSINESS_INFO,
+  buildLocalBusinessJsonLd,
+  buildOrganizationJsonLd,
+  buildWebSiteJsonLd,
+} from "@/lib/businessInfo";
 
 export const metadata: Metadata = {
   metadataBase: new URL(BUSINESS_INFO.url),
@@ -50,7 +56,25 @@ export const metadata: Metadata = {
     siteName: BUSINESS_INFO.name,
     locale: "en_IN",
     type: "website",
+    images: [
+      {
+        url: "/images/famoumobiles.webp",
+        width: 1200,
+        height: 900,
+        alt: "Famous Mobiles Service Centre & Doorstep Repair Hub in Manikonda, Hyderabad",
+      },
+    ],
   },
+  twitter: {
+    card: "summary_large_image",
+    title: "Mobile Repair Open Till 1 AM in Manikonda | Famous Mobiles",
+    description:
+      "60-min doorstep screen & battery repair in Manikonda, Shaikpet & Gachibowli (10 AM – 1 AM). Call +91 9063786751.",
+    images: ["/images/famoumobiles.webp"],
+  },
+  verification: process.env.NEXT_PUBLIC_GSC_VERIFICATION
+    ? { google: process.env.NEXT_PUBLIC_GSC_VERIFICATION }
+    : undefined,
   robots: {
     index: true,
     follow: true,
@@ -63,6 +87,9 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   const jsonLd = buildLocalBusinessJsonLd();
+  const orgJsonLd = buildOrganizationJsonLd();
+  const websiteJsonLd = buildWebSiteJsonLd();
+  const gaId = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID;
 
   return (
     <html lang="en" suppressHydrationWarning>
@@ -76,6 +103,14 @@ export default function RootLayout({
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(orgJsonLd) }}
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteJsonLd) }}
         />
       </head>
       <body
@@ -92,6 +127,17 @@ export default function RootLayout({
         <GoogleReviewsModal />
         <InteractiveBookingModal />
         <TrackOrderModal />
+        {gaId && (
+          <>
+            <Script
+              src={`https://www.googletagmanager.com/gtag/js?id=${gaId}`}
+              strategy="afterInteractive"
+            />
+            <Script id="ga4-init" strategy="afterInteractive">
+              {`window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date()); gtag('config', '${gaId}');`}
+            </Script>
+          </>
+        )}
       </body>
     </html>
   );

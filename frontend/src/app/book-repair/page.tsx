@@ -344,7 +344,16 @@ function BookRepairForm() {
 
 export default function BookRepairPage() {
   return (
-    <Suspense fallback={<div className="p-8 text-center text-xs text-[#767676]">Loading booking form...</div>}>
+    <Suspense
+      fallback={
+        <div className="max-w-2xl mx-auto px-4 py-8 sm:py-12 space-y-4 text-center">
+          <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#121212]">
+            Book Doorstep Mobile Repair
+          </h1>
+          <p className="text-xs text-[#767676]">Loading booking form...</p>
+        </div>
+      }
+    >
       <BookRepairForm />
     </Suspense>
   );

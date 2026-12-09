@@ -7,7 +7,7 @@ import { Service3DIcon } from "@/components/three/Service3DIcon";
 import { Tilt3DCard } from "@/components/three/Tilt3DCard";
 
 export const metadata: Metadata = {
-  title: "Doorstep Repair Services Overview — Manikonda, Hyderabad",
+  title: { absolute: "Mobile Repair Services in Hyderabad | Famous Mobiles" },
   description:
     "Explore our complete range of smartphone repair services in Manikonda, Shaikpet & Gachibowli. Screen replacement, battery fixes, charging ports, software flashing, and water damage recovery.",
   alternates: {
@@ -97,6 +97,33 @@ export default function ServicesPage() {
           </div>
           </Tilt3DCard>
         ))}
+      </div>
+
+      {/* Specialized Brand & Doorstep Hubs */}
+      <div className="bg-[#F8F9FA] rounded-2xl border border-[#EBEBEB] p-6 space-y-3">
+        <h2 className="text-base sm:text-lg font-bold text-[#121212]">
+          Brand &amp; Doorstep Repair Guides in Hyderabad
+        </h2>
+        <div className="flex flex-wrap gap-2.5">
+          <Link
+            href="/services/iphone-repair-hyderabad"
+            className="text-xs font-semibold bg-white border border-[#EBEBEB] hover:border-[#F97316] text-[#121212] px-3.5 py-2 rounded-xl transition"
+          >
+            iPhone Repair Hyderabad →
+          </Link>
+          <Link
+            href="/services/samsung-repair-hyderabad"
+            className="text-xs font-semibold bg-white border border-[#EBEBEB] hover:border-[#F97316] text-[#121212] px-3.5 py-2 rounded-xl transition"
+          >
+            Samsung Mobile Repair Hyderabad →
+          </Link>
+          <Link
+            href="/doorstep-mobile-repair-hyderabad"
+            className="text-xs font-semibold bg-white border border-[#EBEBEB] hover:border-[#F97316] text-[#121212] px-3.5 py-2 rounded-xl transition"
+          >
+            Doorstep Mobile Repair &amp; 6 km Pickup →
+          </Link>
+        </div>
       </div>
     </div>
   );

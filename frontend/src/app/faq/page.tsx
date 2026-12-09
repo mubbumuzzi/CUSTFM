@@ -4,7 +4,7 @@ import { Metadata } from "next";
 import { ArrowRight, HelpCircle } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "Frequently Asked Questions — Famous Mobiles",
+  title: { absolute: "Mobile Repair FAQs | Famous Mobiles Hyderabad" },
   description: "Common questions about doorstep mobile repair in Manikonda, Shaikpet & Gachibowli, Hyderabad. Pricing, warranty, parts quality, and turnaround times.",
   alternates: {
     canonical: "https://famousmobiles.com/faq",
@@ -47,8 +47,25 @@ const FAQS = [
 ];
 
 export default function FaqPage() {
+  const faqJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: FAQS.map((faq) => ({
+      "@type": "Question",
+      name: faq.q,
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: faq.a,
+      },
+    })),
+  };
+
   return (
     <div className="max-w-3xl mx-auto px-4 sm:px-6 py-8 sm:py-14 space-y-8">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
+      />
       <div className="text-center space-y-1.5">
         <span className="text-xs font-bold uppercase tracking-wider text-[#F97316] bg-[#FFF7ED] px-3 py-1 rounded-full border border-[#FFEDD5]">
           Clear Answers

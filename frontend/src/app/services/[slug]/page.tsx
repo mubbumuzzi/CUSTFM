@@ -2,7 +2,7 @@ import React from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Metadata } from "next";
-import { Clock, ShieldCheck, ArrowRight, CheckCircle2, AlertTriangle, ArrowLeft, Star, MessageSquare, MapPin } from "lucide-react";
+import { Clock, ShieldCheck, ArrowRight, CheckCircle2, AlertTriangle, Star, MessageSquare, MapPin } from "lucide-react";
 import { SERVICES_DATA } from "@/data/servicesData";
 import { BUSINESS_INFO, NEIGHBORHOOD_LINKS } from "@/lib/businessInfo";
 import { Service3DIcon } from "@/components/three/Service3DIcon";
@@ -25,7 +25,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   }
 
   return {
-    title: `${service.title} in Manikonda, Shaikpet & Gachibowli — Doorstep Repair`,
+    title: { absolute: `${service.title} Hyderabad | Famous Mobiles` },
     description: `${service.shortDesc} Fast 30–60 min doorstep repair across Manikonda, Shaikpet, Puppalaguda & Gachibowli. Open 10 AM – 1 AM.`,
     alternates: {
       canonical: `https://famousmobiles.com/services/${service.slug}`,
@@ -82,6 +82,31 @@ export default async function ServiceDetailPage({ params }: PageProps) {
     })),
   };
 
+  const breadcrumbJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      {
+        "@type": "ListItem",
+        position: 1,
+        name: "Home",
+        item: BUSINESS_INFO.url,
+      },
+      {
+        "@type": "ListItem",
+        position: 2,
+        name: "Services",
+        item: `${BUSINESS_INFO.url}/services`,
+      },
+      {
+        "@type": "ListItem",
+        position: 3,
+        name: service.title,
+        item: `${BUSINESS_INFO.url}/services/${service.slug}`,
+      },
+    ],
+  };
+
   return (
     <div className="max-w-4xl mx-auto px-4 sm:px-6 py-8 sm:py-14 space-y-8">
       <script
@@ -92,16 +117,22 @@ export default async function ServiceDetailPage({ params }: PageProps) {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
       />
-      {/* Back navigation */}
-      <div>
-        <Link
-          href="/services"
-          className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#767676] hover:text-[#121212] transition"
-        >
-          <ArrowLeft className="w-3.5 h-3.5" />
-          <span>Back to All Services</span>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+      />
+      {/* Breadcrumb navigation */}
+      <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-xs text-[#767676]">
+        <Link href="/" className="hover:text-[#121212] transition">
+          Home
         </Link>
-      </div>
+        <span>/</span>
+        <Link href="/services" className="hover:text-[#121212] transition">
+          Services
+        </Link>
+        <span>/</span>
+        <span className="font-semibold text-[#121212]">{service.title}</span>
+      </nav>
 
       {/* Main Detail Header Card */}
       <div className="bg-white rounded-2xl border border-[#EBEBEB] p-6 sm:p-8 space-y-4 shadow-card">

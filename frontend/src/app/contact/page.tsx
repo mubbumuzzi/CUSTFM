@@ -5,7 +5,7 @@ import { MapPin, Phone, Clock, MessageSquare, Mail } from "lucide-react";
 import { BUSINESS_INFO, NEIGHBORHOOD_LINKS } from "@/lib/businessInfo";
 
 export const metadata: Metadata = {
-  title: "Contact & Store Location — Famous Mobiles Manikonda",
+  title: { absolute: "Contact & Store Location | Famous Mobiles Manikonda" },
   description: "Find Famous Mobiles store address, operating hours, phone numbers, Google Maps directions, and WhatsApp contact for doorstep smartphone repair in Manikonda, Shaikpet & Gachibowli.",
   alternates: {
     canonical: "https://famousmobiles.com/contact",

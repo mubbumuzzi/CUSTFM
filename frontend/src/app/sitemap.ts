@@ -28,18 +28,22 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "software-repair",
     "hardware-repair",
     "water-damage-diagnosis",
+    "iphone-repair-hyderabad",
+    "samsung-repair-hyderabad",
   ];
 
-  const now = new Date();
+  const extraLandingRoutes = ["/doorstep-mobile-repair-hyderabad"];
 
-  const routes: MetadataRoute.Sitemap = staticRoutes.map((route) => {
+  const lastModified = new Date("2026-12-10T00:00:00.000Z");
+
+  const routes: MetadataRoute.Sitemap = [...staticRoutes, ...extraLandingRoutes].map((route) => {
     let priority = 0.8;
     if (route === "") priority = 1.0;
     else if (route.startsWith("/mobile-repair") || route.startsWith("/doorstep") || route === "/book-repair") priority = 0.9;
 
     return {
       url: `${baseUrl}${route}`,
-      lastModified: now,
+      lastModified,
       changeFrequency: route === "" ? "daily" : "weekly",
       priority,
     };
@@ -47,7 +51,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const serviceRoutes: MetadataRoute.Sitemap = serviceSlugs.map((slug) => ({
     url: `${baseUrl}/services/${slug}`,
-    lastModified: now,
+    lastModified,
     changeFrequency: "weekly",
     priority: 0.85,
   }));
