@@ -2,7 +2,8 @@
 
 import React, { lazy, useState } from "react";
 import Link from "next/link";
-import { Star, CheckCircle2, MapPin, ChevronDown } from "lucide-react";
+import Image from "next/image";
+import { Star, CheckCircle2, MapPin, ChevronDown, Clock, ShieldCheck } from "lucide-react";
 import SplitPaneBookingBuilder from "@/components/SplitPaneBookingBuilder";
 import StoreStatusText from "@/components/StoreStatusText";
 import { openBookingDrawer } from "@/components/InteractiveBookingModal";
@@ -166,6 +167,72 @@ export default function HomePage() {
           </div>
 
           <WhyChooseFamous3D />
+        </section>
+
+        {/* ================================================================= */}
+        {/* 3B. FLAGSHIP STOREFRONT & WALK-IN HUB                             */}
+        {/* ================================================================= */}
+        <section className="max-w-6xl mx-auto px-4 sm:px-6">
+          <div className="bg-white border border-slate-200/80 rounded-2xl p-4 sm:p-6 shadow-card grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+            <div className="lg:col-span-6 relative aspect-[4/3] w-full overflow-hidden rounded-xl border border-slate-200 bg-[#0F172A]">
+              <Image
+                src="/images/famoumobiles.webp"
+                alt="Famous Mobiles Service Centre and Accessories storefront at Shaikpet Main Road, Manikonda"
+                fill
+                className="object-cover"
+                sizes="(max-width: 1024px) 100vw, 50vw"
+              />
+              <div className="absolute bottom-3 left-3 inline-flex items-center gap-1.5 rounded-full bg-[#0F172A]/90 border border-slate-700 px-3 py-1 text-[11px] font-semibold text-white backdrop-blur-md">
+                <span className="h-2 w-2 rounded-full bg-[#F97316]" />
+                <span>Shaikpet Main Road • Open 10 AM – 1 AM</span>
+              </div>
+            </div>
+
+            <div className="lg:col-span-6 space-y-4">
+              <span className="inline-block rounded-full border border-[#F97316]/30 bg-orange-50 px-3 py-1 text-[11px] font-bold tracking-wide text-[#F97316] uppercase">
+                Flagship Service Centre &amp; Accessories
+              </span>
+              <h2 className="text-xl sm:text-2xl font-extrabold tracking-tight text-[#0F172A]">
+                Walk-In Express Store &amp; Doorstep Dispatch Hub
+              </h2>
+              <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                Visit our physical workshop at{" "}
+                <strong className="text-[#0F172A]">
+                  Opp Friends Colony Bus Stop, Shaikpet Main Road, Puppalaguda
+                </strong>{" "}
+                for 30-minute walk-in repairs &amp; genuine accessories—or book our 6 km free doorstep pickup.
+              </p>
+
+              <div className="grid grid-cols-2 gap-2.5 text-xs">
+                <div className="flex items-center gap-2 rounded-xl bg-slate-50 border border-slate-200/70 px-3 py-2 font-semibold text-[#0F172A]">
+                  <Clock className="w-4 h-4 text-[#F97316] shrink-0" />
+                  <span>30-Min Walk-In Fix</span>
+                </div>
+                <div className="flex items-center gap-2 rounded-xl bg-slate-50 border border-slate-200/70 px-3 py-2 font-semibold text-[#0F172A]">
+                  <ShieldCheck className="w-4 h-4 text-[#F97316] shrink-0" />
+                  <span>Genuine Accessories</span>
+                </div>
+              </div>
+
+              <div className="flex flex-wrap gap-2.5 pt-1">
+                <button
+                  type="button"
+                  onClick={() => openBookingDrawer("Express Doorstep Visit", "15–45 mins", "₹0 Inspection Fee")}
+                  className="bg-[#F97316] hover:bg-orange-600 text-white font-bold text-xs px-4 py-2.5 rounded-xl transition cursor-pointer"
+                >
+                  Book ₹0 Doorstep Visit →
+                </button>
+                <a
+                  href={BUSINESS_INFO.mapsUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="bg-[#0F172A] hover:bg-slate-800 text-white font-semibold text-xs px-4 py-2.5 rounded-xl transition"
+                >
+                  Get Directions ↗
+                </a>
+              </div>
+            </div>
+          </div>
         </section>
 
         {/* ================================================================= */}

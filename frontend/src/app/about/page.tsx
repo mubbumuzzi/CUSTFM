@@ -1,5 +1,6 @@
 import React from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { Metadata } from "next";
 import { ShieldCheck, MapPin, Clock, Phone, Award, Users, Star } from "lucide-react";
 import { WhyChooseFamous3D } from "@/components/three/WhyChooseFamous3D";
@@ -57,6 +58,15 @@ export default function AboutPage() {
         <h2 className="text-lg sm:text-xl font-bold text-[#121212]">
           Our Physical Workshop in Shaikpet / Puppalaguda
         </h2>
+        <div className="relative aspect-[16/9] w-full overflow-hidden rounded-xl border border-slate-200 bg-[#0F172A]">
+          <Image
+            src="/images/famoumobiles.webp"
+            alt="Famous Mobiles Service Centre and Accessories storefront in Shaikpet, Manikonda"
+            fill
+            className="object-cover"
+            sizes="(max-width: 1024px) 100vw, 800px"
+          />
+        </div>
         <p className="text-xs sm:text-sm text-[#555555] leading-relaxed">
           Unlike online aggregators who outsource your expensive phone to unknown third parties, Famous Mobiles operates an authentic physical store Opp Friends Colony Bus Stop, Shaikpet Main Road, Puppalaguda. Every technician who arrives at your doorstep is an in-house employee backed by our workshop equipment.
         </p>
