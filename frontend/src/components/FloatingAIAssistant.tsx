@@ -202,13 +202,13 @@ export default function FloatingAIAssistant() {
 
   return (
     <>
-      {/* Floating AI Assistant Trigger (Bottom-Right, opposite WhatsApp) */}
+      {/* Floating AI Assistant Trigger (Stacked above WhatsApp on Bottom-Right) */}
       <button
         type="button"
         onClick={() => setIsOpen((prev) => !prev)}
         aria-label={isOpen ? "Close AI Repair Assistant" : "Open AI Repair Assistant"}
         title="AI Repair Assistant"
-        className="fixed bottom-[78px] right-3.5 md:bottom-6 md:right-6 z-40 w-12 h-12 sm:w-auto sm:px-3.5 rounded-full bg-[#0F172A] hover:bg-slate-800 active:scale-95 text-white shadow-xl shadow-slate-950/30 border-2 border-[#F97316] flex items-center justify-center gap-2 transition cursor-pointer"
+        className="fixed bottom-[138px] right-3.5 md:bottom-[84px] md:right-6 z-40 w-12 h-12 sm:w-auto sm:px-3.5 rounded-full bg-[#0F172A] hover:bg-slate-800 active:scale-95 text-white shadow-xl shadow-slate-950/30 border-2 border-[#F97316] flex items-center justify-center gap-2 transition cursor-pointer"
       >
         <span className="relative flex h-5 w-5 items-center justify-center">
           <Sparkles className="w-4 h-4 text-[#F97316]" />
@@ -218,7 +218,7 @@ export default function FloatingAIAssistant() {
 
       {/* Interactive Chat Popover */}
       {isOpen && (
-        <div className="fixed bottom-[136px] right-3.5 md:bottom-20 md:right-6 z-50 w-[calc(100vw-28px)] max-w-[360px] rounded-2xl border border-slate-200 bg-white shadow-2xl overflow-hidden flex flex-col">
+        <div className="fixed bottom-[196px] right-3.5 md:bottom-[142px] md:right-6 z-50 w-[calc(100vw-28px)] max-w-[360px] rounded-2xl border border-slate-200 bg-white shadow-2xl overflow-hidden flex flex-col">
           {/* Header */}
           <div className="bg-[#0F172A] px-4 py-3 text-white flex items-center justify-between">
             <div className="flex items-center gap-2.5">
