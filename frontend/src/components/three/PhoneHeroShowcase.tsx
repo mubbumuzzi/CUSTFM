@@ -85,7 +85,7 @@ export function PhoneHeroShowcase() {
   }, []);
 
   return (
-    <div className="relative flex flex-col items-center justify-center w-full max-w-[340px] mx-auto rounded-2xl bg-[#0F172A] border border-slate-800 p-4 shadow-xl">
+    <div className="relative flex flex-col items-center justify-center w-full max-w-[290px] sm:max-w-[340px] mx-auto rounded-2xl bg-[#0F172A] border border-slate-800 p-3 sm:p-4 shadow-xl">
       {/* Status pill above visual */}
       <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-800/90 border border-slate-700 text-[11px] font-bold text-white mb-2">
         {isCracked ? (

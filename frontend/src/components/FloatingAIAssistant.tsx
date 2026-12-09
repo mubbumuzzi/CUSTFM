@@ -208,7 +208,7 @@ export default function FloatingAIAssistant() {
         onClick={() => setIsOpen((prev) => !prev)}
         aria-label={isOpen ? "Close AI Repair Assistant" : "Open AI Repair Assistant"}
         title="AI Repair Assistant"
-        className="fixed bottom-[138px] right-3.5 md:bottom-[84px] md:right-6 z-40 w-12 h-12 sm:w-auto sm:px-3.5 rounded-full bg-[#0F172A] hover:bg-slate-800 active:scale-95 text-white shadow-xl shadow-slate-950/30 border-2 border-[#F97316] flex items-center justify-center gap-2 transition cursor-pointer"
+        className="fixed bottom-[calc(136px+env(safe-area-inset-bottom))] right-3.5 md:bottom-[84px] md:right-6 z-40 w-12 h-12 sm:w-auto sm:px-3.5 rounded-full bg-[#0F172A] hover:bg-slate-800 active:scale-95 text-white shadow-xl shadow-slate-950/30 border-2 border-[#F97316] flex items-center justify-center gap-2 transition cursor-pointer"
       >
         <span className="relative flex h-5 w-5 items-center justify-center">
           <Sparkles className="w-4 h-4 text-[#F97316]" />
@@ -218,7 +218,7 @@ export default function FloatingAIAssistant() {
 
       {/* Interactive Chat Popover */}
       {isOpen && (
-        <div className="fixed bottom-[196px] right-3.5 md:bottom-[142px] md:right-6 z-50 w-[calc(100vw-28px)] max-w-[360px] rounded-2xl border border-slate-200 bg-white shadow-2xl overflow-hidden flex flex-col">
+        <div className="fixed bottom-[calc(76px+env(safe-area-inset-bottom))] left-3 right-3 md:left-auto md:right-6 md:bottom-[142px] z-50 md:w-[360px] max-h-[calc(100dvh-190px)] rounded-2xl border border-slate-200 bg-white shadow-2xl overflow-hidden flex flex-col">
           {/* Header */}
           <div className="bg-[#0F172A] px-4 py-3 text-white flex items-center justify-between">
             <div className="flex items-center gap-2.5">
@@ -243,7 +243,7 @@ export default function FloatingAIAssistant() {
           {/* Messages */}
           <div
             ref={scrollRef}
-            className="p-3.5 space-y-3 max-h-72 overflow-y-auto bg-slate-50/70"
+            className="p-3.5 space-y-3 flex-1 min-h-0 max-h-72 overflow-y-auto bg-slate-50/70"
           >
             {messages.map((msg) => (
               <div

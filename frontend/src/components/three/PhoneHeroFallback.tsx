@@ -31,7 +31,7 @@ export function PhoneHeroFallback({
       {/* Floating CSS-3D phone frame */}
       <div className="perspective-1000 relative z-10">
         <div
-          className="animate-float-slow relative w-[164px] sm:w-[186px] h-[320px] sm:h-[360px] rounded-[30px] p-[6px] bg-gradient-to-br from-slate-700 via-slate-900 to-slate-800 shadow-[0_24px_48px_-14px_rgba(15,23,42,0.45),0_0_0_1px_rgba(255,255,255,0.14)_inset] transition-transform duration-500"
+          className="animate-float-slow relative w-[144px] sm:w-[186px] h-[270px] sm:h-[360px] rounded-[30px] p-[6px] bg-gradient-to-br from-slate-700 via-slate-900 to-slate-800 shadow-[0_24px_48px_-14px_rgba(15,23,42,0.45),0_0_0_1px_rgba(255,255,255,0.14)_inset] transition-transform duration-500"
           style={{
             transform: isCracked
               ? "rotateY(-12deg) rotateX(6deg)"

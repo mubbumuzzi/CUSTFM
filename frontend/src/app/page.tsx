@@ -1,6 +1,6 @@
 "use client";
 
-import React, { lazy, useState } from "react";
+import React, { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { Star, CheckCircle2, MapPin, ChevronDown, Clock, ShieldCheck } from "lucide-react";
@@ -11,9 +11,7 @@ import { BUSINESS_INFO } from "@/lib/businessInfo";
 import { PhoneHeroShowcase } from "@/components/three/PhoneHeroShowcase";
 import { HowItWorks3D } from "@/components/three/HowItWorks3D";
 import { WhyChooseFamous3D } from "@/components/three/WhyChooseFamous3D";
-import { Lazy3DWrapper } from "@/components/three/Lazy3DWrapper";
-
-const ExplodedRepair3D = lazy(() => import("@/components/three/ExplodedRepair3D"));
+import ExplodedRepair3D from "@/components/three/ExplodedRepair3D";
 
 export default function HomePage() {
   const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(0);
@@ -78,14 +76,14 @@ export default function HomePage() {
         }}
       />
 
-      <div className="space-y-10 pb-20">
+      <div className="space-y-8 sm:space-y-10 pb-20">
         {/* ================================================================= */}
         {/* 1. 3D HERO SHOWCASE + SPLIT-PANE BOOKING BUILDER                  */}
         {/* ================================================================= */}
-        <section className="bg-white border-b border-[#EBEBEB] pt-5 pb-8 sm:py-8">
-          <div className="max-w-6xl mx-auto px-4 sm:px-6 space-y-6">
+        <section className="bg-white border-b border-[#EBEBEB] pt-4 pb-6 sm:py-8">
+          <div className="max-w-6xl mx-auto px-4 sm:px-6 space-y-4 sm:space-y-6">
             {/* Hero Header + Interactive 3D Phone */}
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-6 items-center">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-6 items-center">
               <div className="lg:col-span-7 space-y-3">
                 <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-[#F97316] bg-orange-50 border border-orange-200 px-3 py-1 rounded-full">
                   Doorstep Repair • 6 km Around Shaikpet Hub
@@ -149,9 +147,7 @@ export default function HomePage() {
         {/* ================================================================= */}
         {/* 2B. INTERACTIVE REPAIR EXPLODED VIEW                              */}
         {/* ================================================================= */}
-        <Lazy3DWrapper heightClass="min-h-[520px]" label="Loading Interactive Repair Explorer...">
-          <ExplodedRepair3D />
-        </Lazy3DWrapper>
+        <ExplodedRepair3D />
 
         {/* ================================================================= */}
         {/* 3. WHY CHOOSE FAMOUS MOBILES (3D TRUST BADGES)                    */}

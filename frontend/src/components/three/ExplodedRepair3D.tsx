@@ -73,7 +73,7 @@ export default function ExplodedRepair3D() {
 
         <div className="grid grid-cols-1 items-center gap-6 lg:grid-cols-12">
           {/* Left: Service Selector */}
-          <div className="space-y-3 lg:col-span-5">
+          <div className="grid grid-cols-2 gap-2.5 lg:grid-cols-1 lg:space-y-0 lg:gap-3 lg:col-span-5">
             {REPAIR_OPTIONS.map((item) => {
               const isSelected = activePart === item.id;
               return (
@@ -88,7 +88,9 @@ export default function ExplodedRepair3D() {
                       setActivePart(item.id);
                     }
                   }}
-                  className={`w-full rounded-xl border p-4 text-left transition cursor-pointer ${
+                  className={`w-full rounded-xl border p-3 sm:p-4 text-left transition cursor-pointer ${
+                    item.id === "all" ? "col-span-2 lg:col-span-1" : ""
+                  } ${
                     isSelected
                       ? "border-[#F97316] bg-[#0F172A] text-white shadow-lg"
                       : "border-slate-200 bg-slate-50 text-[#0F172A] hover:border-slate-300"
@@ -133,7 +135,7 @@ export default function ExplodedRepair3D() {
           <div
             onPointerMove={handlePointerMove}
             onPointerLeave={handlePointerLeave}
-            className="relative h-[380px] w-full overflow-hidden rounded-2xl border border-slate-200 bg-[#0F172A] shadow-xl lg:col-span-7 md:h-[460px]"
+            className="order-first lg:order-last relative h-[260px] sm:h-[340px] md:h-[460px] w-full overflow-hidden rounded-2xl border border-slate-200 bg-[#0F172A] shadow-xl lg:col-span-7"
             style={{ perspective: "1000px" }}
           >
             <div
@@ -146,6 +148,7 @@ export default function ExplodedRepair3D() {
                 src="/images/repair-exploded.jpg"
                 alt="Smartphone internal components exploded view"
                 fill
+                sizes="(max-width: 1024px) 100vw, 58vw"
                 className="object-cover"
                 priority={false}
               />
