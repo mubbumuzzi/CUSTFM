@@ -5,7 +5,7 @@ import NeighborhoodLandingTemplate, {
 } from "@/components/NeighborhoodLandingTemplate";
 
 export const metadata: Metadata = {
-  title: "Mobile Repair in Tolichowki | 60-Min Doorstep (Open Till 1 AM)",
+  title: { absolute: "Mobile Repair in Tolichowki | Famous Mobiles" },
   description:
     "Fast doorstep mobile repair in Tolichowki, Paramount Hills & Seven Tombs area within 6 km. Open 10 AM to 1 AM daily! Genuine screens & batteries. Call +91 9063786751.",
   keywords: [
@@ -20,10 +20,11 @@ export const metadata: Metadata = {
     canonical: "https://famousmobiles.com/mobile-repair-tolichowki",
   },
   openGraph: {
-    title: "Mobile Repair in Tolichowki | 60-Min Doorstep (Open Till 1 AM)",
+    title: { absolute: "Mobile Repair in Tolichowki | Famous Mobiles" },
     description:
       "Certified doorstep mobile repair across Tolichowki and Paramount Hills. Open daily until 1:00 AM past midnight.",
     url: "https://famousmobiles.com/mobile-repair-tolichowki",
+    images: [{ url: "/images/famoumobiles.webp", width: 1200, height: 900, alt: "Famous Mobiles Tolichowki Doorstep Repair" }],
   },
 };
 

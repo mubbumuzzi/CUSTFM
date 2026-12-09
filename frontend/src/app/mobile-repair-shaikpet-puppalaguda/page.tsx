@@ -5,7 +5,7 @@ import NeighborhoodLandingTemplate, {
 } from "@/components/NeighborhoodLandingTemplate";
 
 export const metadata: Metadata = {
-  title: "Mobile Repair in Shaikpet & Puppalaguda | Open Till 1 AM Hub",
+  title: { absolute: "Mobile Repair in Shaikpet & Puppalaguda | Famous Mobiles" },
   description:
     "Famous Mobiles flagship store at Opp Friends Colony Bus Stop, Shaikpet Main Road, Puppalaguda. 10–15 min doorstep & walk-in repair open 10 AM to 1 AM! Call +91 9063786751.",
   keywords: [
@@ -20,10 +20,11 @@ export const metadata: Metadata = {
     canonical: "https://famousmobiles.com/mobile-repair-shaikpet-puppalaguda",
   },
   openGraph: {
-    title: "Mobile Repair in Shaikpet & Puppalaguda | Open Till 1 AM Hub",
+    title: { absolute: "Mobile Repair in Shaikpet & Puppalaguda | Famous Mobiles" },
     description:
       "Physical repair hub & express doorstep dispatch across Shaikpet, Puppalaguda, and OU Colony. Open 10 AM to 1 AM daily.",
     url: "https://famousmobiles.com/mobile-repair-shaikpet-puppalaguda",
+    images: [{ url: "/images/famoumobiles.webp", width: 1200, height: 900, alt: "Famous Mobiles Shaikpet & Puppalaguda" }],
   },
 };
 

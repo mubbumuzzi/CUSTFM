@@ -5,7 +5,7 @@ import NeighborhoodLandingTemplate, {
 } from "@/components/NeighborhoodLandingTemplate";
 
 export const metadata: Metadata = {
-  title: "Mobile Repair in Narsingi & Kokapet | Doorstep Pickup (Till 1 AM)",
+  title: { absolute: "Mobile Repair in Narsingi & Kokapet | Famous Mobiles" },
   description:
     "Express doorstep phone repair in Narsingi, Kokapet & My Home Avatar. Open 10 AM to 1 AM daily! 60-min screen, battery & camera fix. Call +91 9063786751.",
   keywords: [
@@ -20,10 +20,11 @@ export const metadata: Metadata = {
     canonical: "https://famousmobiles.com/mobile-repair-narsingi-kokapet",
   },
   openGraph: {
-    title: "Mobile Repair in Narsingi & Kokapet | Doorstep Pickup (Till 1 AM)",
+    title: { absolute: "Mobile Repair in Narsingi & Kokapet | Famous Mobiles" },
     description:
       "Rapid doorstep smartphone repair across Narsingi, Kokapet, and high-rise communities like My Home Avatar. Open 10 AM to 1 AM.",
     url: "https://famousmobiles.com/mobile-repair-narsingi-kokapet",
+    images: [{ url: "/images/famoumobiles.webp", width: 1200, height: 900, alt: "Famous Mobiles Narsingi & Kokapet" }],
   },
 };
 

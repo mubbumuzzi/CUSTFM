@@ -5,7 +5,7 @@ import NeighborhoodLandingTemplate, {
 } from "@/components/NeighborhoodLandingTemplate";
 
 export const metadata: Metadata = {
-  title: "Mobile Repair in Manikonda | 60-Min Doorstep (Open Till 1 AM)",
+  title: { absolute: "Mobile Repair in Manikonda | Famous Mobiles" },
   description:
     "Fast 60-min doorstep mobile repair in Manikonda, Lanco Hills & Secretariat Colony. Open 10 AM to 1 AM daily! Screen, battery & charging fix. Call +91 9063786751.",
   keywords: [
@@ -20,10 +20,11 @@ export const metadata: Metadata = {
     canonical: "https://famousmobiles.com/mobile-repair-manikonda",
   },
   openGraph: {
-    title: "Mobile Repair in Manikonda | 60-Min Doorstep (Open Till 1 AM)",
+    title: { absolute: "Mobile Repair in Manikonda | Famous Mobiles" },
     description:
       "Doorstep mobile repair across Manikonda, Lanco Hills, and Secretariat Colony. 10 AM to 1 AM emergency service with up to 8 months warranty.",
     url: "https://famousmobiles.com/mobile-repair-manikonda",
+    images: [{ url: "/images/famoumobiles.webp", width: 1200, height: 900, alt: "Famous Mobiles Manikonda" }],
   },
 };
 

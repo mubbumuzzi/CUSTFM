@@ -5,7 +5,7 @@ import NeighborhoodLandingTemplate, {
 } from "@/components/NeighborhoodLandingTemplate";
 
 export const metadata: Metadata = {
-  title: "Doorstep Mobile Repair in Gachibowli | Open Till 1 AM Tech Care",
+  title: { absolute: "Doorstep Mobile Repair Gachibowli | Famous Mobiles" },
   description:
     "Fast doorstep mobile repair in Gachibowli, Telecom Nagar, DLF & Raidurg within 6 km. Open 10 AM to 1 AM! 60-min screen & battery replacement. Call +91 9063786751.",
   keywords: [
@@ -20,10 +20,11 @@ export const metadata: Metadata = {
     canonical: "https://famousmobiles.com/doorstep-mobile-repair-gachibowli",
   },
   openGraph: {
-    title: "Doorstep Mobile Repair in Gachibowli | Open Till 1 AM Tech Care",
+    title: { absolute: "Doorstep Mobile Repair Gachibowli | Famous Mobiles" },
     description:
       "On-demand doorstep smartphone repair for IT corridors across Gachibowli, Telecom Nagar, and DLF Cybercity. Open daily until 1:00 AM.",
     url: "https://famousmobiles.com/doorstep-mobile-repair-gachibowli",
+    images: [{ url: "/images/famoumobiles.webp", width: 1200, height: 900, alt: "Famous Mobiles Gachibowli Doorstep Repair" }],
   },
 };
 
