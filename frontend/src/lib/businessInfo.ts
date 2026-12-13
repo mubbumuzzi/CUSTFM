@@ -224,7 +224,7 @@ export function buildOrganizationJsonLd() {
     name: BUSINESS_INFO.name,
     alternateName: BUSINESS_INFO.alternateName,
     url: BUSINESS_INFO.url,
-    logo: `${BUSINESS_INFO.url}/images/famoumobiles.webp`,
+    logo: `${BUSINESS_INFO.url}/images/fm-logo-full.png`,
     sameAs: [BUSINESS_INFO.mapsUrl],
     contactPoint: {
       "@type": "ContactPoint",

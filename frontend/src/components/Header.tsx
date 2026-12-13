@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState, useEffect, useCallback } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import {
@@ -162,9 +163,14 @@ export default function Header({ onSearch }: HeaderProps) {
           {/* Logo & Location Pill */}
           <div className="flex items-center gap-6">
             <Link href="/" className="flex items-center gap-2.5 group">
-              <div className="w-8 h-8 rounded-[10px] bg-[#121212] text-white font-bold text-xs flex items-center justify-center shadow-xs group-hover:bg-[#F97316] transition">
-                FM
-              </div>
+              <Image
+                src="/images/fm-mark-dark.png"
+                alt="Famous Mobiles logo"
+                width={36}
+                height={36}
+                priority
+                className="w-9 h-9 rounded-[10px] object-cover shadow-xs ring-1 ring-black/10 group-hover:ring-[#F97316] transition"
+              />
               <div className="flex flex-col">
                 <span className="text-[15px] font-bold tracking-tight text-[#121212] leading-tight">
                   Famous Mobiles
@@ -401,7 +407,15 @@ export default function Header({ onSearch }: HeaderProps) {
           <div className="flex items-center justify-between gap-2">
             {/* Left: Brand Identity & Location */}
             <div className="flex items-center gap-2 min-w-0 flex-1">
-              <Link href="/" className="font-extrabold text-sm text-[#121212] tracking-tight shrink-0 flex items-center">
+              <Link href="/" className="font-extrabold text-sm text-[#121212] tracking-tight shrink-0 flex items-center gap-1.5">
+                <Image
+                  src="/images/fm-mark-dark.png"
+                  alt="Famous Mobiles logo"
+                  width={28}
+                  height={28}
+                  priority
+                  className="w-7 h-7 rounded-[7px] object-cover ring-1 ring-black/10"
+                />
                 <span>Famous Mobiles</span>
                 <span className="text-[#F97316] text-base leading-none">.</span>
               </Link>

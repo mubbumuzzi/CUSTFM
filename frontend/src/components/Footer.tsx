@@ -1,4 +1,5 @@
 import React from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { Phone, MessageSquare, MapPin, Clock, ShieldCheck, Heart, Mail } from "lucide-react";
 import { BUSINESS_INFO, NEIGHBORHOOD_LINKS, getIstYear } from "@/lib/businessInfo";
@@ -11,9 +12,13 @@ export default function Footer() {
           {/* Brand Info */}
           <div className="space-y-3.5">
             <div className="flex items-center gap-2.5">
-              <div className="w-8 h-8 rounded-[10px] bg-[#F97316] text-white font-bold text-xs flex items-center justify-center">
-                FM
-              </div>
+              <Image
+                src="/images/fm-mark-dark.png"
+                alt="Famous Mobiles logo"
+                width={36}
+                height={36}
+                className="w-9 h-9 rounded-[10px] object-cover ring-1 ring-[#262626]"
+              />
               <span className="text-[16px] font-bold tracking-tight text-white">{BUSINESS_INFO.name}</span>
             </div>
             <p className="text-xs text-[#9E9E9E] leading-relaxed">
