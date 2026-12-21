@@ -18,10 +18,7 @@ export default function AboutPage() {
     <div className="max-w-4xl mx-auto px-4 sm:px-6 py-8 sm:py-14 space-y-8">
       {/* Hero */}
       <div className="text-center space-y-2">
-        <span className="text-xs font-bold uppercase tracking-wider text-[#F97316] bg-[#FFF7ED] px-3 py-1 rounded-full border border-[#FFEDD5]">
-          Authentic Workshop Experience
-        </span>
-        <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-[#121212]">
+        <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-[#121212] text-balance">
           About Famous Mobiles
         </h1>
         <p className="text-xs sm:text-sm text-[#767676] max-w-lg mx-auto leading-relaxed">

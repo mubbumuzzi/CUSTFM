@@ -85,33 +85,29 @@ export default function HomePage() {
             {/* Hero Header + Interactive 3D Phone */}
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-6 items-center">
               <div className="lg:col-span-7 space-y-3">
-                <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-[#F97316] bg-orange-50 border border-orange-200 px-3 py-1 rounded-full">
-                  Doorstep Repair • 6 km Around Shaikpet Hub
-                </span>
+                <p className="text-xs font-semibold text-[#F97316]">
+                  Doorstep repair within 6 km of Shaikpet Hub
+                </p>
 
-                <h1 className="text-2xl sm:text-4xl leading-tight font-extrabold tracking-tight text-slate-950">
-                  Doorstep Mobile Repair{" "}
-                  <span className="text-[#F97316]">in Manikonda, Shaikpet &amp; Gachibowli</span>
+                <h1 className="text-2xl sm:text-4xl leading-tight font-extrabold tracking-tight text-[#121212] text-balance">
+                  Doorstep Mobile Repair in Manikonda, Shaikpet &amp; Gachibowli
                 </h1>
 
                 <p className="text-xs sm:text-sm text-slate-600 max-w-xl leading-relaxed">
                   Cracked OLED display, weak battery, or charging port issue? Pick your device below and our certified technician arrives in 15–45 mins — watch live at your doorstep with zero passcode sharing.
                 </p>
 
-                <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs sm:text-sm text-slate-500 font-medium pt-0.5">
+                <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs sm:text-sm text-slate-600 font-medium pt-0.5">
                   <button
                     type="button"
                     onClick={handleOpenReviews}
-                    className="inline-flex items-center gap-1 font-semibold text-slate-900 hover:text-[#F97316] cursor-pointer"
+                    className="inline-flex items-center gap-1 font-semibold text-[#121212] hover:text-[#F97316] cursor-pointer"
                   >
                     <Star className="w-3.5 h-3.5 fill-amber-400 text-amber-400" />
                     <span>4.9 (1k+ Reviews)</span>
                   </button>
-                  <span>•</span>
                   <StoreStatusText />
-                  <span>•</span>
                   <span>₹0 First Visit</span>
-                  <span className="hidden sm:inline">•</span>
                   <span className="hidden sm:inline">Zero Passcode</span>
                 </div>
               </div>
@@ -122,7 +118,7 @@ export default function HomePage() {
             </div>
 
             {/* Interactive Split-Pane Booking Builder */}
-            <div id="booking-builder">
+            <div id="booking-builder" className="scroll-mt-24">
               <SplitPaneBookingBuilder />
             </div>
           </div>
@@ -169,8 +165,8 @@ export default function HomePage() {
         {/* 3B. FLAGSHIP STOREFRONT & WALK-IN HUB                             */}
         {/* ================================================================= */}
         <section className="max-w-6xl mx-auto px-4 sm:px-6">
-          <div className="bg-white border border-slate-200/80 rounded-2xl p-4 sm:p-6 shadow-card grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
-            <div className="lg:col-span-6 relative aspect-[4/3] w-full overflow-hidden rounded-xl border border-slate-200 bg-[#0F172A]">
+          <div className="bg-white border border-slate-200/80 rounded-3xl p-3 sm:p-4 shadow-card grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6 items-center">
+            <div className="lg:col-span-6 relative aspect-[4/3] w-full overflow-hidden rounded-2xl outline outline-1 -outline-offset-1 outline-black/10 bg-[#0F172A]">
               <Image
                 src="/images/famoumobiles.webp"
                 alt="Famous Mobiles Service Centre and Accessories storefront at Shaikpet Main Road, Manikonda"
@@ -185,26 +181,26 @@ export default function HomePage() {
             </div>
 
             <div className="lg:col-span-6 space-y-4">
-              <span className="inline-block rounded-full border border-[#F97316]/30 bg-orange-50 px-3 py-1 text-[11px] font-bold tracking-wide text-[#F97316] uppercase">
-                Flagship Service Centre &amp; Accessories
-              </span>
-              <h2 className="text-xl sm:text-2xl font-extrabold tracking-tight text-[#0F172A]">
+              <p className="text-xs font-semibold text-[#F97316]">
+                Flagship service centre &amp; accessories
+              </p>
+              <h2 className="text-xl sm:text-2xl font-extrabold tracking-tight text-[#121212] text-balance">
                 Walk-In Express Store &amp; Doorstep Dispatch Hub
               </h2>
               <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
                 Visit our physical workshop at{" "}
-                <strong className="text-[#0F172A]">
+                <strong className="text-[#121212]">
                   Opp Friends Colony Bus Stop, Shaikpet Main Road, Puppalaguda
                 </strong>{" "}
                 for 30-minute walk-in repairs &amp; genuine accessories—or book our 6 km free doorstep pickup.
               </p>
 
               <div className="grid grid-cols-2 gap-2.5 text-xs">
-                <div className="flex items-center gap-2 rounded-xl bg-slate-50 border border-slate-200/70 px-3 py-2 font-semibold text-[#0F172A]">
+                <div className="flex items-center gap-2 rounded-xl bg-slate-50 border border-slate-200/70 px-3 py-2 font-semibold text-[#121212]">
                   <Clock className="w-4 h-4 text-[#F97316] shrink-0" />
                   <span>30-Min Walk-In Fix</span>
                 </div>
-                <div className="flex items-center gap-2 rounded-xl bg-slate-50 border border-slate-200/70 px-3 py-2 font-semibold text-[#0F172A]">
+                <div className="flex items-center gap-2 rounded-xl bg-slate-50 border border-slate-200/70 px-3 py-2 font-semibold text-[#121212]">
                   <ShieldCheck className="w-4 h-4 text-[#F97316] shrink-0" />
                   <span>Genuine Accessories</span>
                 </div>
@@ -216,15 +212,15 @@ export default function HomePage() {
                   onClick={() => openBookingDrawer("Express Doorstep Visit", "15–45 mins", "₹0 Inspection Fee")}
                   className="bg-[#F97316] hover:bg-orange-600 text-white font-bold text-xs px-4 py-2.5 rounded-xl transition cursor-pointer"
                 >
-                  Book ₹0 Doorstep Visit →
+                  Book ₹0 Doorstep Visit
                 </button>
                 <a
                   href={BUSINESS_INFO.mapsUrl}
                   target="_blank"
                   rel="noreferrer"
-                  className="bg-[#0F172A] hover:bg-slate-800 text-white font-semibold text-xs px-4 py-2.5 rounded-xl transition"
+                  className="bg-[#121212] hover:bg-slate-800 text-white font-semibold text-xs px-4 py-2.5 rounded-xl transition"
                 >
-                  Get Directions ↗
+                  Get Directions
                 </a>
               </div>
             </div>
@@ -240,38 +236,38 @@ export default function HomePage() {
               <MapPin className="w-3.5 h-3.5" />
               <span>Strict 6 km Radius from Shaikpet Main Road</span>
             </div>
-            <h2 className="text-lg sm:text-xl font-bold text-slate-950">
+            <h2 className="text-lg sm:text-xl font-bold text-[#121212]">
               Serving 13 Localities Across West Hyderabad
             </h2>
-            <p className="text-xs text-slate-500 leading-relaxed">
+            <p className="text-xs text-slate-600 leading-relaxed">
               <Link href="/mobile-repair-manikonda" className="font-semibold text-slate-800 hover:text-[#F97316] underline">
                 Manikonda
-              </Link>{" "}
-              •{" "}
+              </Link>
+              ,{" "}
               <Link href="/mobile-repair-shaikpet-puppalaguda" className="font-semibold text-slate-800 hover:text-[#F97316] underline">
                 Puppalaguda &amp; Shaikpet
-              </Link>{" "}
-              •{" "}
+              </Link>
+              ,{" "}
               <Link href="/mobile-repair-manikonda" className="hover:text-[#F97316] underline">
                 Alkapur Township &amp; Lanco Hills
-              </Link>{" "}
-              •{" "}
+              </Link>
+              ,{" "}
               <Link href="/mobile-repair-shaikpet-puppalaguda" className="hover:text-[#F97316] underline">
                 OU Colony
-              </Link>{" "}
-              •{" "}
+              </Link>
+              ,{" "}
               <Link href="/mobile-repair-tolichowki" className="font-semibold text-slate-800 hover:text-[#F97316] underline">
                 Tolichowki
-              </Link>{" "}
-              •{" "}
+              </Link>
+              ,{" "}
               <Link href="/mobile-repair-narsingi-kokapet" className="font-semibold text-slate-800 hover:text-[#F97316] underline">
                 Narsingi &amp; Kokapet
-              </Link>{" "}
-              •{" "}
+              </Link>
+              ,{" "}
               <Link href="/doorstep-mobile-repair-gachibowli" className="font-semibold text-slate-800 hover:text-[#F97316] underline">
                 Gachibowli &amp; Raidurg
-              </Link>{" "}
-              • Film Nagar • Jubilee Hills
+              </Link>
+              , Film Nagar, and Jubilee Hills.
             </p>
             <div className="flex flex-wrap gap-2.5 pt-1">
               <button
@@ -279,7 +275,7 @@ export default function HomePage() {
                 onClick={() => openBookingDrawer("Express Doorstep Visit", "15–45 mins", "₹0 Inspection Fee")}
                 className="bg-[#F97316] hover:bg-orange-600 text-white font-bold text-xs px-4 py-2.5 rounded-xl transition cursor-pointer"
               >
-                Book Doorstep Repair →
+                Book Doorstep Repair
               </button>
               <a
                 href={BUSINESS_INFO.mapsUrl}
@@ -287,7 +283,7 @@ export default function HomePage() {
                 rel="noreferrer"
                 className="bg-slate-50 hover:bg-slate-100 text-slate-800 font-semibold text-xs px-4 py-2.5 rounded-xl border border-slate-200 transition"
               >
-                Google Maps ↗
+                Open in Google Maps
               </a>
             </div>
           </div>
@@ -298,7 +294,7 @@ export default function HomePage() {
             </p>
             <div className="flex items-center justify-between gap-2 text-xs pt-2 border-t border-slate-200/70">
               <div>
-                <span className="font-bold text-slate-950 block">Rahul M., Lanco Hills</span>
+                <span className="font-bold text-[#121212] block">Rahul M., Lanco Hills</span>
                 <span className="text-[11px] text-emerald-700 font-semibold inline-flex items-center gap-1">
                   <CheckCircle2 className="w-3 h-3" /> Doorstep Screen Repair
                 </span>
@@ -307,7 +303,7 @@ export default function HomePage() {
                 href="/reviews"
                 className="text-xs font-bold bg-white border border-slate-200 text-slate-800 px-3 py-2 rounded-xl hover:bg-slate-100 transition shrink-0"
               >
-                All Stories →
+                Read All Stories
               </Link>
             </div>
           </div>

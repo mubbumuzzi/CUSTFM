@@ -94,12 +94,6 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link
-          href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap"
-          rel="stylesheet"
-        />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
@@ -115,11 +109,17 @@ export default function RootLayout({
       </head>
       <body
         suppressHydrationWarning
-        className="font-sans bg-[#F8FAFC] text-slate-900 antialiased min-h-screen flex flex-col selection:bg-orange-500 selection:text-white"
+        className="font-sans bg-[#F8F9FA] text-[#121212] antialiased min-h-screen flex flex-col selection:bg-orange-500 selection:text-white"
       >
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:px-4 focus:py-2 focus:rounded-lg focus:bg-[#121212] focus:text-white focus:text-xs focus:font-semibold focus:shadow-lg"
+        >
+          Skip to main content
+        </a>
         <ToastBanner />
         <Header />
-        <main className="flex-1">{children}</main>
+        <main id="main-content" tabIndex={-1} className="flex-1 outline-none">{children}</main>
         <Footer />
         <FloatingWhatsAppButton />
         <FloatingAIAssistant />

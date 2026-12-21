@@ -60,11 +60,8 @@ export default function ExplodedRepair3D() {
     <section id="exploded-view" className="max-w-6xl mx-auto px-4 sm:px-6 text-[#0F172A]">
       <div className="bg-white rounded-2xl border border-slate-200/80 shadow-card p-5 sm:p-8">
         <div className="mb-8 text-center">
-          <span className="inline-block rounded-full border border-[#F97316]/30 bg-orange-50 px-3.5 py-1 text-xs font-bold tracking-wide text-[#F97316] uppercase">
-            Precision Diagnostics
-          </span>
-          <h2 className="mt-3 text-xl font-extrabold tracking-tight sm:text-3xl">
-            Interactive Repair <span className="text-[#F97316]">Exploded View</span>
+          <h2 className="text-xl font-extrabold tracking-tight text-[#121212] sm:text-3xl text-balance">
+            Interactive Repair Exploded View
           </h2>
           <p className="mt-2 text-xs sm:text-sm text-slate-600">
             Select a component below to inspect how we service your device.
@@ -79,16 +76,7 @@ export default function ExplodedRepair3D() {
               return (
                 <div
                   key={item.id}
-                  onClick={() => setActivePart(item.id)}
-                  role="button"
-                  tabIndex={0}
-                  onKeyDown={(e) => {
-                    if (e.key === "Enter" || e.key === " ") {
-                      e.preventDefault();
-                      setActivePart(item.id);
-                    }
-                  }}
-                  className={`w-full rounded-xl border p-3 sm:p-4 text-left transition cursor-pointer ${
+                  className={`w-full rounded-xl border p-3 sm:p-4 text-left transition ${
                     item.id === "all" ? "col-span-2 lg:col-span-1" : ""
                   } ${
                     isSelected
@@ -96,24 +84,30 @@ export default function ExplodedRepair3D() {
                       : "border-slate-200 bg-slate-50 text-[#0F172A] hover:border-slate-300"
                   }`}
                 >
-                  <div className="flex items-center justify-between">
-                    <span className="font-semibold text-sm sm:text-base">{item.label}</span>
-                    {isSelected && (
-                      <span className="h-2.5 w-2.5 rounded-full bg-[#F97316]" />
-                    )}
-                  </div>
-                  <p
-                    className={`mt-1 text-xs ${
-                      isSelected ? "text-slate-300" : "text-slate-500"
-                    }`}
+                  <button
+                    type="button"
+                    aria-pressed={isSelected}
+                    onClick={() => setActivePart(item.id)}
+                    className="w-full text-left cursor-pointer"
                   >
-                    {item.desc}
-                  </p>
+                    <div className="flex items-center justify-between">
+                      <span className="font-semibold text-sm sm:text-base">{item.label}</span>
+                      {isSelected && (
+                        <span className="h-2.5 w-2.5 rounded-full bg-[#F97316]" />
+                      )}
+                    </div>
+                    <p
+                      className={`mt-1 text-xs ${
+                        isSelected ? "text-slate-300" : "text-slate-500"
+                      }`}
+                    >
+                      {item.desc}
+                    </p>
+                  </button>
                   {isSelected && item.serviceSlug && (
                     <button
                       type="button"
-                      onClick={(e) => {
-                        e.stopPropagation();
+                      onClick={() => {
                         window.dispatchEvent(
                           new CustomEvent("fm_select_category", { detail: item.serviceSlug })
                         );
@@ -123,7 +117,7 @@ export default function ExplodedRepair3D() {
                       }}
                       className="mt-3 inline-flex items-center gap-1.5 rounded-lg bg-[#F97316] hover:bg-orange-600 px-3 py-1.5 text-xs font-bold text-white transition cursor-pointer"
                     >
-                      <span>Select &amp; Book {item.label} →</span>
+                      <span>Select &amp; Book {item.label}</span>
                     </button>
                   )}
                 </div>

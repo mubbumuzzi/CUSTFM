@@ -130,16 +130,16 @@ export default function InteractiveBookingModal() {
         if (e.target === e.currentTarget) closeModal();
       }}
     >
-      <div className="w-full max-w-md bg-white rounded-t-3xl p-5 shadow-2xl animate-in slide-in-from-bottom duration-300 max-h-[90vh] overflow-y-auto">
+      <div className="w-full max-w-md bg-white rounded-t-3xl p-5 shadow-2xl animate-in slide-in-from-bottom duration-300 max-h-[90vh] overflow-y-auto overscroll-contain">
         {/* Grab Handle */}
         <div className="w-10 h-1 bg-slate-200 rounded-full mx-auto mb-4" />
 
         {/* Modal Header */}
         <div className="flex items-start justify-between mb-4">
           <div>
-            <span className="inline-block bg-orange-100 text-[#F97316] text-[10px] font-black uppercase tracking-wider px-2 py-0.5 rounded-full mb-1">
-              Doorstep Express • Manikonda Hub
-            </span>
+            <p className="text-xs font-semibold text-[#C2410C] mb-0.5">
+              Doorstep Express · Manikonda Hub
+            </p>
             <h3 className="text-lg font-black text-slate-900 tracking-tight">
               {serviceTitle}
             </h3>
@@ -169,7 +169,7 @@ export default function InteractiveBookingModal() {
                 value={deviceModel}
                 onChange={(e) => setDeviceModel(e.target.value)}
                 placeholder="e.g., iPhone 14 Pro, Samsung S23, OnePlus 11"
-                className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm font-medium text-slate-900 focus:outline-none focus:border-[#F97316] focus:bg-white transition"
+                className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-base sm:text-sm font-medium text-slate-900 focus:outline-none focus:border-[#F97316] focus:bg-white transition"
               />
             </div>
 
@@ -182,7 +182,7 @@ export default function InteractiveBookingModal() {
                 <select
                   value={arrivalSlot}
                   onChange={(e) => setArrivalSlot(e.target.value)}
-                  className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 text-xs font-bold text-slate-800 focus:outline-none focus:border-[#F97316] focus:bg-white transition"
+                  className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 text-base sm:text-xs font-bold text-slate-800 focus:outline-none focus:border-[#F97316] focus:bg-white transition"
                 >
                   {availableSlots.map((slot) => (
                     <option key={slot.value} value={slot.value}>
@@ -210,7 +210,7 @@ export default function InteractiveBookingModal() {
                       setErrorMsg("");
                     }}
                     placeholder="98480 12345"
-                    className="w-full px-2.5 py-2 text-xs font-bold text-slate-900 bg-transparent focus:outline-none tracking-wide"
+                    className="w-full px-2.5 py-2 text-base sm:text-xs font-bold text-slate-900 bg-transparent focus:outline-none tracking-wide"
                   />
                 </div>
               </div>

@@ -25,6 +25,29 @@ body {
   -webkit-tap-highlight-color: transparent;
 }
 
+html {
+  scroll-padding-top: 6rem;
+}
+
+@media (pointer: fine) {
+  html {
+    overscroll-behavior: none;
+  }
+}
+
+a,
+button,
+input,
+select,
+textarea {
+  touch-action: manipulation;
+}
+
+:where(a, button, input, select, textarea, [tabindex]):focus-visible {
+  outline: 2px solid #F97316;
+  outline-offset: 2px;
+}
+
 @layer utilities {
   .no-scrollbar::-webkit-scrollbar {
     display: none;

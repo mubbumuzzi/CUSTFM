@@ -67,10 +67,7 @@ export default function FaqPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
       />
       <div className="text-center space-y-1.5">
-        <span className="text-xs font-bold uppercase tracking-wider text-[#F97316] bg-[#FFF7ED] px-3 py-1 rounded-full border border-[#FFEDD5]">
-          Clear Answers
-        </span>
-        <h1 className="text-2xl sm:text-4xl font-bold tracking-tight text-[#121212]">
+        <h1 className="text-2xl sm:text-4xl font-bold tracking-tight text-[#121212] text-balance">
           Frequently Asked Questions
         </h1>
         <p className="text-xs sm:text-sm text-[#767676]">

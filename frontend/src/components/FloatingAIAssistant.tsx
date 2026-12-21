@@ -317,7 +317,7 @@ export default function FloatingAIAssistant() {
               value={inputVal}
               onChange={(e) => setInputVal(e.target.value)}
               placeholder="Ask about screen, battery, timings..."
-              className="flex-1 h-9 px-3 rounded-xl border border-slate-200 bg-slate-50 text-xs text-slate-900 placeholder:text-slate-400 focus:outline-none focus:bg-white focus:border-[#F97316]"
+              className="flex-1 h-9 px-3 rounded-xl border border-slate-200 bg-slate-50 text-base sm:text-xs text-slate-900 placeholder:text-slate-400 focus:outline-none focus:bg-white focus:border-[#F97316]"
             />
             <button
               type="submit"

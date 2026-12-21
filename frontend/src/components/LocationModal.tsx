@@ -242,8 +242,13 @@ export default function LocationModal({
   };
 
   return (
-    <div className="fixed inset-0 z-50 bg-navy-950/70 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4 animate-fade-in">
-      <div className="bg-white w-full max-w-lg rounded-t-3xl sm:rounded-2xl p-5 space-y-4 shadow-2xl max-h-[90vh] flex flex-col overflow-hidden">
+    <div
+      role="dialog"
+      aria-modal="true"
+      aria-label="Select service location"
+      className="fixed inset-0 z-50 bg-navy-950/70 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4 animate-fade-in"
+    >
+      <div className="bg-white w-full max-w-lg rounded-t-3xl sm:rounded-2xl p-5 space-y-4 shadow-2xl max-h-[90vh] flex flex-col overflow-hidden overscroll-contain">
         {/* Modal Top Header */}
         <div className="flex items-center justify-between border-b border-slate-100 pb-3 shrink-0">
           <div className="flex items-center gap-2">
@@ -270,8 +275,10 @@ export default function LocationModal({
             </div>
           </div>
           <button
+            type="button"
             onClick={onClose}
-            className="w-7 h-7 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center font-bold text-xs"
+            aria-label="Close location selector"
+            className="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center font-bold text-xs"
           >
             <X className="w-4 h-4" />
           </button>
@@ -288,8 +295,8 @@ export default function LocationModal({
                 type="text"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder='Search for area, apartment, street (e.g. "Lanco Hills")...'
-                className="w-full pl-9 pr-9 py-2.5 rounded-xl border border-slate-200 bg-slate-50 focus:bg-white text-xs font-semibold text-navy-950 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-accent-500/20 focus:border-accent-500 transition shadow-2xs"
+                placeholder='Search for area, apartment, street (e.g. "Lanco Hills")…'
+                className="w-full pl-9 pr-9 py-2.5 rounded-xl border border-slate-200 bg-slate-50 focus:bg-white text-base sm:text-xs font-semibold text-navy-950 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-accent-500/20 focus:border-accent-500 transition shadow-2xs"
               />
               {searchQuery && (
                 <button
@@ -308,7 +315,7 @@ export default function LocationModal({
                 {isSearching ? (
                   <div className="p-4 text-center text-xs text-slate-500 flex items-center justify-center gap-2">
                     <RefreshCw className="w-3.5 h-3.5 animate-spin text-accent-500" />
-                    <span>Searching Hyderabad localities...</span>
+                    <span>Searching Hyderabad localities…</span>
                   </div>
                 ) : searchResults.length === 0 ? (
                   <div className="p-4 text-center text-xs text-slate-500">
@@ -376,16 +383,16 @@ export default function LocationModal({
                   </div>
                   <div className="text-left">
                     <div className="text-xs font-black flex items-center gap-1.5">
-                      <span>{isDetectingGps ? "Acquiring Device GPS..." : "Use Current Location"}</span>
+                      <span>{isDetectingGps ? "Acquiring Device GPS…" : "Use Current Location"}</span>
                       <span className="text-[9px] font-bold bg-white/20 px-1 rounded uppercase">GPS</span>
                     </div>
                     <div className="text-[10px] text-white/90 font-medium">
-                      {isDetectingGps ? "Resolving precise street address..." : "Using device GPS • High accuracy"}
+                      {isDetectingGps ? "Resolving precise street address…" : "Using device GPS • High accuracy"}
                     </div>
                   </div>
                 </div>
                 <span className="text-[11px] font-extrabold bg-white text-navy-950 px-2.5 py-1 rounded-lg shrink-0 shadow-2xs">
-                  {isDetectingGps ? "..." : "Detect"}
+                  {isDetectingGps ? "…" : "Detect"}
                 </span>
               </button>
 

@@ -150,6 +150,7 @@ export default function GpsPromptBanner() {
                 <button
                   type="button"
                   onClick={handleDismiss}
+                  aria-label="Dismiss location prompt"
                   className="text-white/70 hover:text-white p-1.5 rounded-lg hover:bg-white/10 transition"
                   title="Dismiss notification"
                 >

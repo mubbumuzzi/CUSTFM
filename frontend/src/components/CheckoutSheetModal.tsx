@@ -39,7 +39,7 @@ export default function CheckoutSheetModal({
   const [address, setAddress] = useState("");
   const [gpsCoords, setGpsCoords] = useState<{ latitude?: number; longitude?: number }>({});
   const [detectingGps, setDetectingGps] = useState(false);
-  const [mygateRequested, setMygateRequested] = useState(true);
+  const [mygateRequested, setMygateRequested] = useState(false);
 
   const [slots, setSlots] = useState<ArrivalSlotOption[]>([]);
   const [selectedSlot, setSelectedSlot] = useState("Express (15–45 Mins)");
@@ -165,16 +165,16 @@ export default function CheckoutSheetModal({
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className="w-full max-w-lg bg-white rounded-t-3xl sm:rounded-2xl border border-[#EBEBEB] shadow-2xl overflow-hidden flex flex-col max-h-[92dvh]"
+        className="w-full max-w-lg bg-white rounded-t-3xl sm:rounded-2xl border border-[#EBEBEB] shadow-2xl overflow-hidden overscroll-contain flex flex-col max-h-[92dvh]"
       >
         {/* Header */}
         <div className="px-5 py-4 border-b border-[#EBEBEB] flex items-center justify-between shrink-0">
           <div>
-            <span className="text-[11px] font-bold uppercase tracking-wider text-[#F97316]">
+            <p className="text-xs font-semibold text-[#C2410C]">
               {step === 1
                 ? "Step 1 of 2 · Address & Gate Pass"
                 : "Step 2 of 2 · Arrival Window"}
-            </span>
+            </p>
             <h3 className="font-bold text-lg text-[#121212] mt-0.5">
               {step === 1 ? "Doorstep Visit Details" : "Select Arrival Slot"}
             </h3>

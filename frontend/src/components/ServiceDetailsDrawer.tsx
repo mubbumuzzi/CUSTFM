@@ -55,14 +55,14 @@ export default function ServiceDetailsDrawer({
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className="w-full max-w-md bg-white h-full border-l border-[#EBEBEB] shadow-2xl flex flex-col animate-in slide-in-from-right duration-200"
+        className="w-full max-w-md bg-white h-full border-l border-[#EBEBEB] shadow-2xl flex flex-col overscroll-contain animate-in slide-in-from-right duration-200"
       >
         {/* Header */}
         <div className="px-5 py-4 border-b border-[#EBEBEB] flex items-center justify-between shrink-0">
           <div>
-            <span className="text-[11px] font-bold uppercase tracking-wider text-[#F97316]">
+            <p className="text-xs font-semibold text-[#C2410C]">
               {service.tag}
-            </span>
+            </p>
             <h3 className="font-bold text-lg text-[#121212] mt-0.5">
               {service.title}
             </h3>

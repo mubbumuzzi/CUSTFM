@@ -40,8 +40,8 @@ export default function Header({ onSearch }: HeaderProps) {
   const router = useRouter();
   const [isLocationModalOpen, setIsLocationModalOpen] = useState(false);
   const [isSearchOpen, setIsSearchOpen] = useState(false);
-  const [locality, setLocality] = useState<string>("Locating via GPS...");
-  const [distance, setDistance] = useState<number | null>(null);
+  const [locality, setLocality] = useState<string>("Manikonda Hub");
+  const [distance, setDistance] = useState<number | null>(0.0);
   const [isGps, setIsGps] = useState(false);
   const [isDetecting, setIsDetecting] = useState(false);
   const [searchVal, setSearchVal] = useState("");
@@ -81,9 +81,15 @@ export default function Header({ onSearch }: HeaderProps) {
       setLocality(stored.locality);
       setDistance(stored.distanceKm ?? 0);
       setIsGps(isSavedGps);
-    } else {
-      triggerGpsDetection();
     }
+
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setIsSearchOpen(false);
+        setIsAccountMenuOpen(false);
+      }
+    };
+    window.addEventListener("keydown", handleKeyDown);
 
     const handleLocationChange = (e: Event) => {
       const detail = (e as CustomEvent<GpsLocationData>).detail;
@@ -93,8 +99,11 @@ export default function Header({ onSearch }: HeaderProps) {
     };
 
     window.addEventListener("fm_location_updated", handleLocationChange);
-    return () => window.removeEventListener("fm_location_updated", handleLocationChange);
-  }, [triggerGpsDetection, applyGpsData]);
+    return () => {
+      window.removeEventListener("fm_location_updated", handleLocationChange);
+      window.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [applyGpsData]);
 
   useEffect(() => {
     setLoggedInMobile(getStoredUserMobile());
@@ -198,7 +207,7 @@ export default function Header({ onSearch }: HeaderProps) {
                 )}
                 <div className="text-xs">
                   <span className="font-semibold text-[#121212] block leading-tight flex items-center gap-1">
-                    <span className="max-w-[130px] truncate">{isDetecting ? "Detecting GPS..." : locality.split(",")[0]}</span>
+                    <span className="max-w-[130px] truncate">{isDetecting ? "Detecting GPS…" : locality.split(",")[0]}</span>
                     {isGps && (
                       <span className="text-[9px] bg-emerald-50 text-emerald-800 font-bold px-1 py-0.2 rounded border border-emerald-200">
                         GPS
@@ -207,7 +216,7 @@ export default function Header({ onSearch }: HeaderProps) {
                   </span>
                   <span className="text-[10px] text-[#767676] block leading-none mt-0.5">
                     {isDetecting ? (
-                      "Acquiring position..."
+                      "Acquiring position…"
                     ) : distance !== null ? (
                       `${distance} km • ${distance > 6.0 ? "Shop Visit Only" : `${getEtaForDistance(distance)} doorstep`}`
                     ) : (
@@ -222,8 +231,9 @@ export default function Header({ onSearch }: HeaderProps) {
                 type="button"
                 onClick={triggerGpsDetection}
                 disabled={isDetecting}
+                aria-label="Detect current location via GPS"
                 title="Detect Current Location via Device GPS"
-                className="p-2 rounded-[10px] bg-[#F7F7F8] hover:bg-[#EFEFEF] border border-[#EBEBEB] text-[#767676] hover:text-[#121212] transition cursor-pointer"
+                className="p-2 rounded-[10px] bg-[#F7F7F8] hover:bg-[#EFEFEF] border border-[#EBEBEB] text-[#595959] hover:text-[#121212] transition cursor-pointer"
               >
                 <Navigation
                   className={`w-3.5 h-3.5 ${
@@ -272,7 +282,7 @@ export default function Header({ onSearch }: HeaderProps) {
                     window.dispatchEvent(new CustomEvent("fm_search_query", { detail: val }));
                   }
                 }}
-                placeholder='Search "screen", "iPhone"...'
+                placeholder='Search "screen", "iPhone"…'
                 aria-label="Search repair services or phone models"
                 className="w-full bg-transparent text-xs text-[#121212] placeholder-[#767676] focus:outline-none"
               />
@@ -294,42 +304,80 @@ export default function Header({ onSearch }: HeaderProps) {
                 </button>
               )}
             </div>
-            {isSearchOpen && (
-              <div className="absolute left-0 right-0 mt-1.5 bg-white border border-[#EBEBEB] rounded-xl shadow-xl z-50 max-h-64 overflow-y-auto divide-y divide-slate-100">
-                <div className="p-2 space-y-1">
-                  <p className="px-2 text-[10px] font-bold uppercase tracking-wider text-slate-400">
-                    {searchVal.trim() ? "Matching Repairs" : "Popular Repairs"}
-                  </p>
-                  {(searchVal.trim()
-                    ? SERVICES_DATA.filter(
-                        (s) =>
-                          s.title.toLowerCase().includes(searchVal.trim().toLowerCase()) ||
-                          s.shortDesc.toLowerCase().includes(searchVal.trim().toLowerCase())
-                      ).slice(0, 4)
-                    : SERVICES_DATA.slice(0, 4)
-                  ).map((srv) => (
-                    <button
-                      key={srv.slug}
-                      type="button"
-                      onClick={() => {
-                        setIsSearchOpen(false);
-                        setSearchVal("");
-                        if (pathname === "/") {
-                          window.dispatchEvent(new CustomEvent("fm_select_category", { detail: srv.slug }));
-                          document.getElementById("services-section")?.scrollIntoView({ behavior: "smooth" });
-                        } else {
-                          router.push(`/services/${srv.slug}`);
-                        }
-                      }}
-                      className="w-full px-2 py-1.5 rounded-lg hover:bg-orange-50 flex items-center justify-between text-left text-xs font-semibold text-slate-900 cursor-pointer"
-                    >
-                      <span className="truncate">{srv.title}</span>
-                      <span className="text-[10px] text-[#F97316] shrink-0 ml-2">Select</span>
-                    </button>
-                  ))}
+            {isSearchOpen && (() => {
+              const q = searchVal.trim().toLowerCase();
+              const modelHits = q.length > 0 ? searchDeviceModels(q, 4) : [];
+              const serviceHits = q.length > 0
+                ? SERVICES_DATA.filter(
+                    (s) =>
+                      s.title.toLowerCase().includes(q) ||
+                      s.shortDesc.toLowerCase().includes(q) ||
+                      s.symptoms.some((sym) => sym.toLowerCase().includes(q))
+                  ).slice(0, 4)
+                : SERVICES_DATA.slice(0, 4);
+
+              return (
+                <div className="absolute left-0 right-0 mt-1.5 bg-white border border-[#EBEBEB] rounded-xl shadow-xl z-50 max-h-72 overflow-y-auto overscroll-contain divide-y divide-slate-100">
+                  {modelHits.length > 0 && (
+                    <div className="p-2 space-y-1">
+                      <p className="px-2 text-[10px] font-bold text-slate-500">
+                        Phone models
+                      </p>
+                      {modelHits.map((m) => (
+                        <button
+                          key={`${m.brandKey}-${m.model}`}
+                          type="button"
+                          onClick={() => {
+                            setIsSearchOpen(false);
+                            setSearchVal("");
+                            if (typeof window !== "undefined") {
+                              sessionStorage.setItem("fm_pending_device", JSON.stringify({ brandKey: m.brandKey, model: m.model }));
+                              window.dispatchEvent(new CustomEvent("fm_select_device", { detail: { brandKey: m.brandKey, model: m.model } }));
+                              window.dispatchEvent(new CustomEvent("fm_search_query", { detail: "" }));
+                            }
+                            showFmToast(`Selected ${formatDeviceLabel(m.brandKey, m.model, false)}`);
+                            if (pathname === "/") {
+                              document.getElementById("services-section")?.scrollIntoView({ behavior: "smooth" });
+                            } else {
+                              router.push("/#services-section");
+                            }
+                          }}
+                          className="w-full px-2 py-1.5 rounded-lg hover:bg-orange-50 flex items-center justify-between text-left text-xs font-semibold text-slate-900 cursor-pointer"
+                        >
+                          <span className="truncate">{formatDeviceLabel(m.brandKey, m.model, false)}</span>
+                          <span className="text-[10px] text-[#C2410C] shrink-0 ml-2">Select</span>
+                        </button>
+                      ))}
+                    </div>
+                  )}
+                  <div className="p-2 space-y-1">
+                    <p className="px-2 text-[10px] font-bold text-slate-500">
+                      {q ? "Matching repairs" : "Popular repairs"}
+                    </p>
+                    {serviceHits.map((srv) => (
+                      <button
+                        key={srv.slug}
+                        type="button"
+                        onClick={() => {
+                          setIsSearchOpen(false);
+                          setSearchVal("");
+                          if (pathname === "/") {
+                            window.dispatchEvent(new CustomEvent("fm_select_category", { detail: srv.slug }));
+                            document.getElementById("services-section")?.scrollIntoView({ behavior: "smooth" });
+                          } else {
+                            router.push(`/services/${srv.slug}`);
+                          }
+                        }}
+                        className="w-full px-2 py-1.5 rounded-lg hover:bg-orange-50 flex items-center justify-between text-left text-xs font-semibold text-slate-900 cursor-pointer"
+                      >
+                        <span className="truncate">{srv.title}</span>
+                        <span className="text-[10px] text-[#C2410C] shrink-0 ml-2">Select</span>
+                      </button>
+                    ))}
+                  </div>
                 </div>
-              </div>
-            )}
+              );
+            })()}
           </div>
 
           {/* Right Action CTAs */}
@@ -423,11 +471,8 @@ export default function Header({ onSearch }: HeaderProps) {
               {/* Location Pill Button */}
               <button
                 type="button"
-                onClick={() => {
-                  setIsLocationModalOpen(true);
-                  showFmToast("Serving 6 km radius around Manikonda Hub, Hyderabad");
-                }}
-                className="flex items-center gap-1 text-left min-w-0 bg-[#F7F7F8] hover:bg-[#EFEFEF] border border-[#EBEBEB] px-2.5 py-1 rounded-full text-[11px] transition cursor-pointer"
+                onClick={() => setIsLocationModalOpen(true)}
+                className="flex items-center gap-1 text-left min-w-0 bg-[#F7F7F8] hover:bg-[#EFEFEF] border border-[#EBEBEB] px-2.5 py-1.5 rounded-full text-[11px] transition cursor-pointer"
               >
                 <div
                   className={`w-3.5 h-3.5 rounded-full flex items-center justify-center shrink-0 ${
@@ -447,7 +492,7 @@ export default function Header({ onSearch }: HeaderProps) {
                   )}
                 </div>
                 <span className="truncate max-w-[100px] font-semibold text-[#121212]">
-                  {isDetecting ? "Locating..." : locality.split(",")[0]}
+                  {isDetecting ? "Locating…" : locality.split(",")[0]}
                 </span>
                 <ChevronDown className="w-3 h-3 text-[#767676] shrink-0" />
               </button>
@@ -458,7 +503,7 @@ export default function Header({ onSearch }: HeaderProps) {
               <button
                 type="button"
                 onClick={openTrackModal}
-                className="w-8 h-8 rounded-full bg-[#F7F7F8] hover:bg-slate-200 border border-[#EBEBEB] flex items-center justify-center text-[#121212] text-xs transition active:scale-95 cursor-pointer"
+                className="w-11 h-11 rounded-full bg-[#F7F7F8] hover:bg-slate-200 border border-[#EBEBEB] flex items-center justify-center text-[#121212] text-xs transition active:scale-95 cursor-pointer"
                 title="Track Repair"
                 aria-label="Track Repair"
               >
@@ -466,12 +511,12 @@ export default function Header({ onSearch }: HeaderProps) {
               </button>
               <a
                 href="tel:+919063786751"
-                onClick={() => showFmToast("Calling Famous Mobiles Manikonda Dispatch (+91 90637 86751)...")}
-                className="w-8 h-8 rounded-full bg-slate-950 hover:bg-slate-800 text-white flex items-center justify-center text-xs transition active:scale-95 shadow-sm"
+                onClick={() => showFmToast("Calling Famous Mobiles Manikonda Dispatch (+91 90637 86751)…")}
+                className="w-11 h-11 rounded-full bg-slate-950 hover:bg-slate-800 text-white flex items-center justify-center text-xs transition active:scale-95 shadow-sm"
                 title="Call Manikonda Dispatch (+91 90637 86751)"
                 aria-label="Call Now"
               >
-                <PhoneCall className="w-3.5 h-3.5 text-white" />
+                <PhoneCall className="w-4 h-4 text-white" />
               </a>
             </div>
           </div>
@@ -494,7 +539,7 @@ export default function Header({ onSearch }: HeaderProps) {
                     window.dispatchEvent(new CustomEvent("fm_search_query", { detail: val }));
                   }
                 }}
-                placeholder='Search "iPhone 15", "battery", "screen"...'
+                placeholder='Search "iPhone 15", "battery", "screen"…'
                 className="w-full bg-transparent text-base md:text-xs font-normal text-[#121212] placeholder-[#767676] focus:outline-none pr-5"
               />
               {searchVal && (

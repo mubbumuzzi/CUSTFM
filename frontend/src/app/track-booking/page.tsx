@@ -359,8 +359,10 @@ function TrackBookingContent() {
 
                 <div className="flex items-center gap-2">
                   <button
+                    type="button"
                     onClick={handleRefresh}
                     disabled={isLoading}
+                    aria-label="Refresh live booking status"
                     className="p-2 rounded-[8px] bg-white/10 hover:bg-white/20 text-white text-xs transition cursor-pointer"
                     title="Refresh Live Status"
                   >
@@ -424,10 +426,10 @@ function TrackBookingContent() {
                 <div className="bg-[#FFFBEB] border border-[#FDE68A] rounded-2xl p-5 space-y-3">
                   <div className="flex justify-between items-center">
                     <div>
-                      <span className="text-[11px] font-bold text-[#92400E] uppercase tracking-wider block">
-                        Diagnosis Complete • Quotation
-                      </span>
-                      <h4 className="text-base font-bold text-[#121212]">
+                      <p className="text-xs font-semibold text-[#92400E]">
+                        Diagnosis Complete · Quotation
+                      </p>
+                      <h4 className="text-base font-bold text-[#121212] tabular-nums">
                         {statusData.repairCategory}
                       </h4>
                     </div>

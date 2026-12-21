@@ -73,14 +73,14 @@ export default function ModelPickerModal({
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className="w-full max-w-xl bg-white rounded-t-3xl sm:rounded-2xl border border-[#EBEBEB] shadow-2xl overflow-hidden flex flex-col max-h-[90dvh]"
+        className="w-full max-w-xl bg-white rounded-t-3xl sm:rounded-2xl border border-[#EBEBEB] shadow-2xl overflow-hidden overscroll-contain flex flex-col max-h-[90dvh]"
       >
         {/* Header */}
         <div className="px-5 py-4 border-b border-[#EBEBEB] flex items-center justify-between shrink-0">
           <div>
-            <span className="text-[11px] font-bold uppercase tracking-wider text-[#F97316]">
+            <p className="text-xs font-semibold text-[#C2410C] tabular-nums">
               {brandObj.label} · {modelCount} Models
-            </span>
+            </p>
             <h3 className="font-bold text-lg text-[#121212] mt-0.5">
               Select Your Phone Model
             </h3>

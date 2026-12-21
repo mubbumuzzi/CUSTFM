@@ -120,11 +120,11 @@ export default function SpecializedLandingTemplate({
 
       {/* Hero Card */}
       <section className="bg-white rounded-2xl border border-[#EBEBEB] p-6 sm:p-8 space-y-5 shadow-card">
-        <span className="inline-block text-[11px] font-bold uppercase tracking-wider text-[#F97316] bg-[#FFF7ED] px-3 py-1 rounded-full border border-[#FFEDD5]">
+        <p className="text-xs font-semibold text-[#C2410C]">
           {config.badge}
-        </span>
+        </p>
 
-        <h1 className="text-2xl sm:text-4xl font-extrabold tracking-tight text-[#121212]">
+        <h1 className="text-2xl sm:text-4xl font-extrabold tracking-tight text-[#121212] text-balance">
           {config.h1}
         </h1>
 

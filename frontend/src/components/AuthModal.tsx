@@ -173,7 +173,7 @@ export default function AuthModal() {
                       setErrorMsg("");
                     }}
                     placeholder="98480 12345"
-                    className="w-full px-3 py-2.5 text-sm font-bold text-slate-900 bg-transparent focus:outline-none tracking-wider placeholder:font-normal placeholder:tracking-normal placeholder:text-slate-400"
+                    className="w-full px-3 py-2.5 text-base sm:text-sm font-bold text-slate-900 bg-transparent focus:outline-none tracking-wider placeholder:font-normal placeholder:tracking-normal placeholder:text-slate-400"
                   />
                   {mobileNumber && (
                     <button
@@ -196,7 +196,7 @@ export default function AuthModal() {
                 {isSending ? (
                   <>
                     <RefreshCw className="w-4 h-4 animate-spin" />
-                    <span>Sending OTP via SMS...</span>
+                    <span>Sending OTP via SMS…</span>
                   </>
                 ) : (
                   <>
@@ -307,7 +307,7 @@ export default function AuthModal() {
               {isVerifying ? (
                 <>
                   <RefreshCw className="w-4 h-4 animate-spin" />
-                  <span>Verifying Code...</span>
+                  <span>Verifying Code…</span>
                 </>
               ) : (
                 <>

@@ -32,9 +32,9 @@ export default function Footer() {
 
           {/* Quick Services Links */}
           <div className="space-y-3.5">
-            <h4 className="text-xs font-bold uppercase tracking-wider text-[#9E9E9E]">
+            <h2 className="text-xs font-semibold text-[#9E9E9E]">
               Doorstep Repair Services
-            </h4>
+            </h2>
             <ul className="space-y-2 text-xs text-[#CCCCCC]">
               <li>
                 <Link href="/services/display-replacement" className="hover:text-[#F97316] transition">
@@ -86,9 +86,9 @@ export default function Footer() {
 
           {/* Location & Hours */}
           <div className="space-y-3.5">
-            <h4 className="text-xs font-bold uppercase tracking-wider text-[#9E9E9E]">
+            <h2 className="text-xs font-semibold text-[#9E9E9E]">
               Physical Store & Hours
-            </h4>
+            </h2>
             <div className="space-y-2.5 text-xs text-[#CCCCCC]">
               <div className="flex items-start gap-2">
                 <MapPin className="w-4 h-4 text-[#F97316] shrink-0 mt-0.5" />
@@ -100,7 +100,7 @@ export default function Footer() {
                     rel="noreferrer"
                     className="text-[11px] font-semibold text-[#F97316] hover:underline block mt-0.5"
                   >
-                    View Store on Google Maps →
+                    View Store on Google Maps
                   </a>
                 </div>
               </div>
@@ -116,9 +116,9 @@ export default function Footer() {
 
           {/* Quick Contact & Legal */}
           <div className="space-y-3.5">
-            <h4 className="text-xs font-bold uppercase tracking-wider text-[#9E9E9E]">
+            <h2 className="text-xs font-semibold text-[#9E9E9E]">
               Customer Support
-            </h4>
+            </h2>
             <div className="space-y-2">
               <a
                 href={`tel:${BUSINESS_INFO.phoneE164}`}
@@ -145,11 +145,9 @@ export default function Footer() {
               </a>
             </div>
 
-            <div className="pt-2 text-[11px] text-[#888888] space-x-3">
+            <div className="pt-2 text-[11px] text-[#888888] flex flex-wrap gap-x-4 gap-y-1">
               <Link href="/warranty" className="hover:underline">Warranty Terms</Link>
-              <span>•</span>
               <Link href="/privacy" className="hover:underline">Privacy Policy</Link>
-              <span>•</span>
               <Link href="/terms" className="hover:underline">Terms of Service</Link>
             </div>
           </div>
@@ -157,23 +155,20 @@ export default function Footer() {
 
         {/* Hyperlocal Neighborhood Landing Pages for SEO */}
         <div className="pt-6 border-t border-[#262626] text-xs text-[#888888] space-y-2">
-          <div className="font-bold text-[#CCCCCC] uppercase tracking-wider text-[11px]">
-            Hyperlocal Doorstep Service Areas:
+          <div className="font-semibold text-[#CCCCCC] text-xs">
+            Hyperlocal Doorstep Service Areas
           </div>
-          <div className="flex flex-wrap gap-x-4 gap-y-2 text-xs">
-            {NEIGHBORHOOD_LINKS.map((nh, idx) => (
-              <React.Fragment key={nh.href}>
-                {idx > 0 && <span className="text-[#444444]">•</span>}
-                <Link href={nh.href} className="hover:text-[#F97316] transition">
-                  📍 {nh.name}
-                </Link>
-              </React.Fragment>
+          <div className="flex flex-wrap gap-x-5 gap-y-2 text-xs">
+            {NEIGHBORHOOD_LINKS.map((nh) => (
+              <Link key={nh.href} href={nh.href} className="hover:text-[#F97316] transition">
+                {nh.name}
+              </Link>
             ))}
           </div>
         </div>
 
         {/* Bottom Credits */}
-        <div className="pt-6 flex flex-col sm:flex-row items-center justify-between text-xs text-[#767676] gap-2 text-center sm:text-left">
+        <div className="pt-6 flex flex-col sm:flex-row items-center justify-between text-xs text-[#A3A3A3] gap-2 text-center sm:text-left">
           <p>© {getIstYear()} {BUSINESS_INFO.name}. Verified smartphone service center in Manikonda, Hyderabad.</p>
           <p className="flex items-center gap-1 justify-center">
             <span>Precision repair at your doorstep</span>

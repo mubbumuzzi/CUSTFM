@@ -43,7 +43,7 @@ export default function TrackOrderModal() {
     if (!query) return;
 
     closeModal();
-    showFmToast(`Locating live technician for "${query}"...`);
+    showFmToast(`Locating live technician for "${query}"…`);
     
     // Check if it's 10-digit mobile or booking ID
     if (/^\d{10}$/.test(query)) {
@@ -94,7 +94,7 @@ export default function TrackOrderModal() {
               value={trackQuery}
               onChange={(e) => setTrackQuery(e.target.value)}
               placeholder="e.g., FM-8492 or 98480 XXXXX"
-              className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-[#F97316] focus:bg-white text-slate-900 transition"
+              className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-base sm:text-sm focus:outline-none focus:border-[#F97316] focus:bg-white text-slate-900 transition"
             />
           </div>
 

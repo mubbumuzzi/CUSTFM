@@ -187,7 +187,7 @@ export default function GoogleReviewsModal({
       aria-labelledby="google-modal-title"
     >
       <div
-        className="bg-white w-full max-w-2xl rounded-t-3xl sm:rounded-2xl shadow-2xl max-h-[92vh] flex flex-col overflow-hidden animate-scale-up"
+        className="bg-white w-full max-w-2xl rounded-t-3xl sm:rounded-2xl shadow-2xl max-h-[92vh] flex flex-col overflow-hidden overscroll-contain animate-scale-up"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Modal Top Header */}
@@ -213,7 +213,9 @@ export default function GoogleReviewsModal({
           </div>
 
           <button
+            type="button"
             onClick={handleClose}
+            aria-label="Close reviews modal"
             className="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center font-bold text-xs transition"
             title="Close modal"
           >

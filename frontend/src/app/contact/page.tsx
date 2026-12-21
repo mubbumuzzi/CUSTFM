@@ -17,10 +17,7 @@ export default function ContactPage() {
     <div className="max-w-4xl mx-auto px-4 sm:px-6 py-8 sm:py-14 space-y-8">
       {/* Header */}
       <div className="text-center space-y-1.5">
-        <span className="text-xs font-bold uppercase tracking-wider text-[#F97316] bg-[#FFF7ED] px-3 py-1 rounded-full border border-[#FFEDD5]">
-          Direct Support Desk
-        </span>
-        <h1 className="text-2xl sm:text-4xl font-bold tracking-tight text-[#121212]">
+        <h1 className="text-2xl sm:text-4xl font-bold tracking-tight text-[#121212] text-balance">
           Contact Famous Mobiles
         </h1>
         <p className="text-xs sm:text-sm text-[#767676] max-w-md mx-auto">

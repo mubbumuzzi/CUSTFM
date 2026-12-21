@@ -48,10 +48,12 @@ export default function SplitPaneBookingBuilder() {
 
   const [category, setCategory] = useState<string>("all");
   const [searchQuery, setSearchQuery] = useState<string>("");
-  const [cartSlugs, setCartSlugs] = useState<string[]>(["display-replacement"]);
+  const [cartSlugs, setCartSlugs] = useState<string[]>([]);
 
   const [activeDetailsService, setActiveDetailsService] = useState<ServiceItem | null>(null);
   const [isCheckoutOpen, setIsCheckoutOpen] = useState(false);
+  const [isModelPickerOpen, setIsModelPickerOpen] = useState(false);
+  const [activeBrand, setActiveBrand] = useState<BrandKey>("apple");
   const express = useExpressBooking();
 
   useEffect(() => {
@@ -208,18 +210,40 @@ export default function SplitPaneBookingBuilder() {
               </span>
             </div>
 
+            {filteredServices.length === 0 ? (
+              <div className="rounded-2xl border border-slate-200 bg-slate-50 p-6 text-center space-y-2">
+                <p className="text-xs font-semibold text-slate-700">
+                  No repair services match &ldquo;{searchQuery}&rdquo;.
+                </p>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setSearchQuery("");
+                    setCategory("all");
+                  }}
+                  className="text-xs font-bold text-[#C2410C] hover:underline cursor-pointer"
+                >
+                  Show all 6 repair services
+                </button>
+              </div>
+            ) : (
             <div className="grid grid-cols-3 gap-2.5 sm:gap-3">
-              {SERVICES_DATA.map((service) => {
+              {filteredServices.map((service) => {
                 const isAdded = cartSlugs.includes(service.slug);
-                const shortLabel = service.title
-                  .replace(" Replacement", "")
-                  .replace(" Repair", "")
-                  .replace(" & Unlocking", "")
-                  .replace(" Diagnosis", "");
+                const shortLabelMap: Record<string, string> = {
+                  "display-replacement": "Screen",
+                  "battery-replacement": "Battery",
+                  "charging-port-repair": "Charging",
+                  "software-repair": "Software",
+                  "hardware-repair": "Mic & Cam",
+                  "water-damage-diagnosis": "Water (Lab)",
+                };
+                const shortLabel = shortLabelMap[service.slug] ?? service.title;
                 return (
                   <button
                     key={service.slug}
                     type="button"
+                    aria-pressed={isAdded}
                     onClick={() => handleToggleService(service.slug)}
                     className={`relative flex flex-col items-center justify-center text-center p-3 sm:p-4 rounded-2xl border transition cursor-pointer ${
                       isAdded
@@ -230,6 +254,11 @@ export default function SplitPaneBookingBuilder() {
                     {isAdded && (
                       <span className="absolute top-2 right-2 w-4 h-4 rounded-full bg-[#F97316] text-white flex items-center justify-center">
                         <Check className="w-2.5 h-2.5" />
+                      </span>
+                    )}
+                    {!service.doorstepFeasible && !isAdded && (
+                      <span className="absolute top-1.5 right-1.5 text-[9px] font-bold text-amber-800 bg-amber-100 px-1.5 py-0.5 rounded-full">
+                        Lab Pickup
                       </span>
                     )}
                     <div className="w-12 h-12 rounded-xl bg-white border border-slate-100 shadow-sm flex items-center justify-center mb-2">
@@ -245,6 +274,7 @@ export default function SplitPaneBookingBuilder() {
                 );
               })}
             </div>
+            )}
 
             {/* Compact 1-line details strip for selected service */}
             {selectedServices.length > 0 && (
@@ -339,33 +369,41 @@ export default function SplitPaneBookingBuilder() {
               )}
 
               {/* Subtle inline Part Grade selector */}
-              <div className="flex items-center justify-between gap-2 rounded-lg bg-slate-50 border border-slate-200/70 px-2.5 py-1.5 text-[11px]">
-                <span className="font-semibold text-slate-600">Part quality:</span>
-                <div className="inline-flex items-center gap-1">
-                  {PART_GRADES.map((grade) => {
-                    const active = partGrade === grade;
-                    const label = grade === "OEM Service Pack" ? "OEM Pack" : "Premium Grade";
-                    return (
-                      <button
-                        key={grade}
-                        type="button"
-                        onClick={() => setPartGrade(grade)}
-                        className={`px-2 py-0.5 rounded font-bold transition cursor-pointer ${
-                          active
-                            ? "bg-slate-950 text-white"
-                            : "text-slate-600 hover:text-slate-950"
-                        }`}
-                      >
-                        {label}
-                      </button>
-                    );
-                  })}
+              <div className="space-y-1">
+                <div className="flex items-center justify-between gap-2 rounded-lg bg-slate-50 border border-slate-200/70 px-2.5 py-1.5 text-[11px]">
+                  <span className="font-semibold text-slate-600">Part quality:</span>
+                  <div className="inline-flex items-center gap-1">
+                    {PART_GRADES.map((grade) => {
+                      const active = partGrade === grade;
+                      const label = grade === "OEM Service Pack" ? "OEM Pack" : "Premium Grade";
+                      return (
+                        <button
+                          key={grade}
+                          type="button"
+                          aria-pressed={active}
+                          onClick={() => setPartGrade(grade)}
+                          className={`px-2 py-0.5 rounded font-bold transition cursor-pointer ${
+                            active
+                              ? "bg-slate-950 text-white"
+                              : "text-slate-600 hover:text-slate-950"
+                          }`}
+                        >
+                          {label}
+                        </button>
+                      );
+                    })}
+                  </div>
                 </div>
+                <p className="text-[11px] text-slate-500 px-0.5">
+                  {partGrade === "OEM Service Pack"
+                    ? "Original factory-spec part · upfront quote before repair."
+                    : "Tested budget-friendly grade · pay only after testing."}
+                </p>
               </div>
             </div>
 
             {/* Inline Optional Phone Model Input */}
-            <div className="relative">
+            <div className="relative flex items-center">
               <Smartphone className="w-3.5 h-3.5 text-[#F97316] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
               <input
                 type="text"
@@ -373,8 +411,15 @@ export default function SplitPaneBookingBuilder() {
                 onChange={(e) => setModelInput(e.target.value)}
                 placeholder="Phone model (optional, e.g. iPhone 15)"
                 aria-label="Phone model (optional)"
-                className="w-full h-10 pl-8 pr-3 rounded-xl border border-slate-200 bg-slate-50/70 text-xs text-slate-900 placeholder:text-slate-400 focus:outline-none focus:bg-white focus:border-[#F97316] transition"
+                className="w-full h-10 pl-8 pr-20 rounded-xl border border-slate-200 bg-slate-50/70 text-base sm:text-xs text-slate-900 placeholder:text-slate-400 focus:outline-none focus:bg-white focus:border-[#F97316] transition"
               />
+              <button
+                type="button"
+                onClick={() => setIsModelPickerOpen(true)}
+                className="absolute right-1.5 top-1/2 -translate-y-1/2 px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-[11px] font-bold text-slate-700 hover:border-[#F97316] hover:text-[#C2410C] transition cursor-pointer"
+              >
+                Browse
+              </button>
             </div>
 
             {/* Inline Mobile-First Express Checkout (Zero Checkout Modals!) */}
@@ -399,7 +444,11 @@ export default function SplitPaneBookingBuilder() {
               submitLabel="Book ₹0 Doorstep Visit"
             />
 
-            <div className="pt-2 border-t border-slate-100 flex items-center justify-between gap-2 text-[11px] text-slate-500">
+            <p className="text-[11px] text-slate-600 bg-emerald-50/70 border border-emerald-200/70 rounded-lg px-2.5 py-1.5">
+              <strong className="text-emerald-800">₹0 First Visit</strong> · Pay via UPI or cash only after testing.
+            </p>
+
+            <div className="pt-2 border-t border-slate-100 flex items-center justify-between gap-2 text-[11px] text-slate-600">
               <button
                 type="button"
                 onClick={handleOpenWhatsApp}
@@ -408,15 +457,23 @@ export default function SplitPaneBookingBuilder() {
                 <MessageSquare className="w-3.5 h-3.5" />
                 <span>WhatsApp Quote</span>
               </button>
-              <a
-                href={BUSINESS_INFO.mapsUrl}
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex items-center gap-1 font-semibold text-slate-600 hover:text-[#F97316]"
-              >
-                <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" />
-                <span>Zero Passcode · Shaikpet Hub</span>
-              </a>
+              <div className="inline-flex items-center gap-2">
+                <span
+                  title="Repairs done live in front of you without unlocking your phone"
+                  className="inline-flex items-center gap-1 font-semibold text-slate-600"
+                >
+                  <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" />
+                  <span>Zero Passcode</span>
+                </span>
+                <a
+                  href={BUSINESS_INFO.mapsUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="font-semibold text-slate-600 hover:text-[#C2410C] underline"
+                >
+                  Shaikpet Hub
+                </a>
+              </div>
             </div>
           </div>
         </aside>
@@ -442,6 +499,19 @@ export default function SplitPaneBookingBuilder() {
         deviceLabel={deviceLabel}
         partGrade={partGrade}
         selectedServiceTitles={selectedServices.map((s) => s.title)}
+      />
+
+      <ModelPickerModal
+        isOpen={isModelPickerOpen}
+        onClose={() => setIsModelPickerOpen(false)}
+        activeBrand={activeBrand}
+        selectedModel={modelInput}
+        isCustomModel={false}
+        onSelectModel={(model, brand) => {
+          setActiveBrand(brand);
+          setModelInput(model);
+          setIsModelPickerOpen(false);
+        }}
       />
     </>
   );

@@ -15,10 +15,7 @@ export default function WarrantyPage() {
   return (
     <div className="max-w-3xl mx-auto px-4 sm:px-6 py-8 sm:py-14 space-y-8">
       <div className="space-y-1.5 text-center sm:text-left">
-        <span className="text-xs font-bold uppercase tracking-wider text-emerald-800 bg-emerald-50 px-3 py-1 rounded-full border border-emerald-200">
-          Store-Backed Guarantee
-        </span>
-        <h1 className="text-2xl sm:text-4xl font-bold tracking-tight text-[#121212]">
+        <h1 className="text-2xl sm:text-4xl font-bold tracking-tight text-[#121212] text-balance">
           Repair Warranty Policy
         </h1>
         <p className="text-xs sm:text-sm text-[#767676]">
