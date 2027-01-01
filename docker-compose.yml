@@ -3,6 +3,10 @@ services:
     build:
       context: ./backend
     restart: unless-stopped
+    environment:
+      POS_API_KEY: ${POS_API_KEY:-}
+      FAMOUS_APP_WEBHOOK_URL: ${FAMOUS_APP_WEBHOOK_URL:-}
+      FAMOUS_APP_WEBHOOK_SECRET: ${FAMOUS_APP_WEBHOOK_SECRET:-}
     volumes:
       - custfm_data:/app/data
 
