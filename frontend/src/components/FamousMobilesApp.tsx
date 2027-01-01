@@ -454,11 +454,11 @@ export default function FamousMobilesApp() {
   // CUSTOMER VIEW (Single page matching the 3 screenshots + shop pic/location)
   // =========================================================================
   return (
-    <div className="min-h-screen fm-bg pb-[84px] md:pb-0">
+    <div className="min-h-[100dvh] fm-bg pb-[calc(88px+env(safe-area-inset-bottom))] md:pb-0">
       {/* 1. STICKY HEADER */}
       <header className="sticky top-0 z-40 border-b fm-border bg-[var(--fm-surface)]/95 backdrop-blur-md">
         <div className="max-w-[1120px] mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
-          <a href="#top" className="flex items-center gap-3 min-w-0">
+          <a href="#top" className="flex items-center gap-2.5 sm:gap-3 min-w-0">
             <div className="w-10 h-10 rounded-xl bg-[#0b1220] border border-[#243349] flex items-center justify-center shrink-0">
               <span className="font-extrabold text-sm tracking-tight text-[#f59e0b]">
                 FM
@@ -468,22 +468,22 @@ export default function FamousMobilesApp() {
               <p className="text-sm sm:text-base font-extrabold leading-tight truncate">
                 Famous Mobiles
               </p>
-              <p className="text-xs fm-muted leading-tight truncate">
+              <p className="hidden sm:block text-xs fm-muted leading-tight truncate">
                 Doorstep repair · Manikonda
               </p>
             </div>
           </a>
 
-          <div className="flex items-center gap-2.5 sm:gap-3 shrink-0">
+          <div className="flex items-center gap-3 shrink-0">
             <span
-              className={`hidden sm:inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-bold border ${
+              className={`hidden sm:inline-flex h-[44px] items-center gap-2 px-4 rounded-[14px] text-xs font-bold border whitespace-nowrap ${
                 openStatus.isOpen
                   ? "bg-[#15803d]/15 text-[#1faa55] border-[#15803d]/35"
                   : "bg-[#f59e0b]/15 text-[#d97706] border-[#f59e0b]/35"
               }`}
             >
               <span
-                className={`w-2 h-2 rounded-full ${
+                className={`w-2 h-2 rounded-full shrink-0 ${
                   openStatus.isOpen ? "bg-[#1faa55]" : "bg-[#f59e0b]"
                 }`}
               />
@@ -492,7 +492,7 @@ export default function FamousMobilesApp() {
 
             <a
               href={PHONE_TEL}
-              className="min-h-[44px] px-4 rounded-[14px] bg-[#0b1220] hover:bg-[#1e293b] text-white border border-[#243349] text-sm font-bold inline-flex items-center justify-center gap-2 transition"
+              className="h-[44px] px-3 sm:px-4 rounded-[14px] bg-[#0b1220] hover:bg-[#1e293b] text-white border border-[#243349] text-sm font-bold inline-flex items-center justify-center gap-1.5 sm:gap-2 transition whitespace-nowrap"
             >
               <Phone className="w-4 h-4 sm:hidden" aria-hidden="true" />
               <span>Call us</span>
@@ -501,41 +501,43 @@ export default function FamousMobilesApp() {
         </div>
       </header>
 
-      <div id="top" className="max-w-[1120px] mx-auto px-4 sm:px-6">
+      <div id="top" className="max-w-[1120px] mx-auto px-4 sm:px-6 scroll-mt-[84px]">
         {/* 2. HERO + BOOKING WIZARD */}
-        <section className="pt-8 pb-12 sm:pt-12 sm:pb-16">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+        <section className="pt-8 pb-12 sm:pt-12 lg:pt-16 lg:pb-[72px]">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-10 items-start lg:items-center">
             {/* Hero copy + Mobile wizard ordering */}
-            <div className="lg:col-span-6 space-y-5 order-1">
+            <div className="lg:col-span-6 space-y-4 sm:space-y-5 order-1">
               <p className="text-xs sm:text-sm font-extrabold tracking-wide uppercase text-[#f97316]">
                 Manikonda · Repair at your home
               </p>
 
-              <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight leading-[1.08] text-balance">
+              <h1 className="text-[30px] min-[361px]:text-[34px] sm:text-5xl font-extrabold tracking-tight leading-[1.08] text-balance">
                 Phone broken? We fix it at your door in{" "}
                 <span className="text-[#f97316]">30 minutes.</span>
               </h1>
 
-              <p className="text-base fm-muted leading-relaxed max-w-[540px]">
+              <p className="text-[15px] sm:text-base fm-muted leading-relaxed max-w-[540px]">
                 Answer 2 questions and book a{" "}
                 <strong className="fm-ink font-bold">free visit</strong>. We tell
                 you the exact price before starting — no advance, no passcode, pay
                 only after you test the phone.
               </p>
 
-              <p className="text-sm font-semibold flex flex-wrap items-center gap-1.5">
-                <span className="text-[#f59e0b] tracking-tight" aria-hidden="true">
-                  ★★★★★
+              <p className="text-sm font-semibold flex flex-wrap items-center gap-x-1.5 gap-y-1">
+                <span className="inline-flex items-center gap-1 whitespace-nowrap">
+                  <span className="text-[#f59e0b] tracking-tight" aria-hidden="true">
+                    ★★★★★
+                  </span>
+                  <strong className="fm-ink">4.9</strong>
                 </span>
-                <strong className="fm-ink">4.9</strong>
                 <span className="fm-muted">
                   · 1,000+ Google reviews · 10,000+ phones repaired
                 </span>
               </p>
 
-              {/* Desktop-only trust ticks + illustration */}
-              <div className="hidden lg:block space-y-6 pt-2">
-                <div className="grid grid-cols-2 gap-x-6 gap-y-4">
+              {/* Desktop-only trust ticks + balanced illustration */}
+              <div className="hidden lg:block space-y-5 pt-1">
+                <div className="grid grid-cols-2 gap-x-6 gap-y-3.5">
                   {[
                     {
                       title: "Free first visit",
@@ -566,7 +568,7 @@ export default function FamousMobilesApp() {
                   ))}
                 </div>
 
-                <div className="relative aspect-[16/9] w-full overflow-hidden rounded-[20px] border fm-border bg-[var(--fm-surface)]">
+                <div className="relative h-[220px] xl:h-[240px] w-full overflow-hidden rounded-[20px] border fm-border bg-[var(--fm-surface)]">
                   <Image
                     src="/images/hero-doorstep-illustration.jpg"
                     alt="Famous Mobiles technician repairing a phone at a sunlit apartment doorstep in Manikonda"
@@ -579,9 +581,9 @@ export default function FamousMobilesApp() {
               </div>
             </div>
 
-            {/* Sticky Booking Wizard Card */}
-            <div className="lg:col-span-6 lg:sticky lg:top-24 order-2">
-              <div className="rounded-[20px] border fm-surface p-5 sm:p-7">
+            {/* Booking Wizard Card (vertically aligned with hero on desktop) */}
+            <div className="lg:col-span-6 order-2 w-full min-w-0">
+              <div className="rounded-[20px] border fm-surface px-[18px] py-5 sm:p-7">
                 {confirmedJob ? (
                   /* CONFIRMATION VIEW */
                   <div className="space-y-5">
@@ -695,9 +697,9 @@ export default function FamousMobilesApp() {
                 ) : (
                   /* 3-STEP WIZARD */
                   <div className="space-y-5">
-                    {/* Progress Row */}
+                    {/* Progress Row (equal-width connectors) */}
                     <div
-                      className="flex items-center gap-2 sm:gap-3"
+                      className="flex items-center w-full gap-1.5 sm:gap-2.5"
                       role="tablist"
                       aria-label="Booking steps"
                     >
@@ -717,10 +719,10 @@ export default function FamousMobilesApp() {
                               role="tab"
                               aria-selected={isActive}
                               onClick={() => handleStepClick(s.num)}
-                              className="min-h-[44px] inline-flex items-center gap-2 text-xs sm:text-sm font-bold cursor-pointer shrink-0"
+                              className="min-h-[44px] shrink-0 inline-flex items-center justify-center gap-1.5 sm:gap-2 text-xs sm:text-sm font-bold cursor-pointer whitespace-nowrap"
                             >
                               <span
-                                className={`w-7 h-7 rounded-full flex items-center justify-center text-xs font-extrabold transition ${
+                                className={`w-7 h-7 rounded-full flex items-center justify-center text-xs font-extrabold transition shrink-0 ${
                                   isActive
                                     ? "bg-[#f97316] text-white"
                                     : isDone
@@ -739,7 +741,10 @@ export default function FamousMobilesApp() {
                               </span>
                             </button>
                             {idx < 2 && (
-                              <span className="flex-1 h-px bg-[var(--fm-border)]" />
+                              <span
+                                aria-hidden="true"
+                                className="flex-1 min-w-[12px] h-px bg-[var(--fm-border)]"
+                              />
                             )}
                           </React.Fragment>
                         );
@@ -788,7 +793,7 @@ export default function FamousMobilesApp() {
                           </p>
                         </div>
 
-                        <div className="flex flex-wrap gap-2.5">
+                        <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3">
                           {BRANDS.map((brand) => {
                             const active = selectedBrand === brand;
                             return (
@@ -796,7 +801,7 @@ export default function FamousMobilesApp() {
                                 key={brand}
                                 type="button"
                                 onClick={() => handleBrandTap(brand)}
-                                className={`min-h-[48px] px-4 sm:px-5 rounded-full border text-sm font-bold transition cursor-pointer ${
+                                className={`min-h-[48px] w-full px-2.5 sm:px-3 rounded-full border text-[13px] min-[361px]:text-sm font-bold transition cursor-pointer flex items-center justify-center text-center leading-tight ${
                                   active
                                     ? "bg-[#f97316] border-[#f97316] text-white"
                                     : "fm-border fm-surface-2 hover:border-[#f97316] hover:text-[#f97316]"
@@ -837,7 +842,7 @@ export default function FamousMobilesApp() {
                           </p>
                         </div>
 
-                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div className="grid grid-cols-2 gap-2.5 sm:gap-3">
                           {ISSUES.map((issue) => {
                             const active = selectedIssueId === issue.id;
                             return (
@@ -845,22 +850,22 @@ export default function FamousMobilesApp() {
                                 key={issue.id}
                                 type="button"
                                 onClick={() => handleIssueTap(issue.id)}
-                                className={`min-h-[88px] rounded-[16px] border p-4 text-left flex flex-col gap-1.5 transition cursor-pointer ${
+                                className={`min-h-[88px] rounded-[16px] border p-3 sm:p-4 text-left flex flex-col gap-1.5 transition cursor-pointer min-w-0 ${
                                   active
                                     ? "border-[#f97316] bg-[#f97316]/10"
                                     : "fm-border fm-surface-2 hover:border-[#f97316]"
                                 }`}
                               >
-                                <div className="flex items-center gap-2">
+                                <div className="flex flex-col sm:flex-row sm:items-center gap-1.5 sm:gap-2 min-w-0">
                                   <IssueIcon id={issue.id} />
-                                  <span className="text-sm font-extrabold">
+                                  <span className="text-[13px] sm:text-sm font-extrabold leading-tight">
                                     {issue.title}
                                   </span>
                                 </div>
                                 <p className="text-xs fm-muted leading-snug">
                                   {issue.symptom}
                                 </p>
-                                <p className="text-xs font-bold text-[#1faa55] pt-0.5">
+                                <p className="text-xs font-bold text-[#1faa55] mt-auto pt-1 leading-snug">
                                   {issue.timeWarranty}
                                 </p>
                               </button>
@@ -1107,7 +1112,7 @@ export default function FamousMobilesApp() {
             </div>
 
             {/* Mobile-only trust list (after wizard card!) */}
-            <div className="lg:hidden order-3 grid grid-cols-1 sm:grid-cols-2 gap-3.5 pt-1">
+            <div className="lg:hidden order-3 grid grid-cols-1 min-[361px]:grid-cols-2 gap-3.5 pt-1">
               {[
                 {
                   title: "Free first visit",
@@ -1141,7 +1146,7 @@ export default function FamousMobilesApp() {
         </section>
 
         {/* 3. HOW IT WORKS */}
-        <section className="py-12 sm:py-16 border-t fm-border space-y-6">
+        <section className="py-12 lg:py-[72px] border-t fm-border space-y-6 scroll-mt-[84px]">
           <div className="space-y-1.5">
             <h2 className="text-2xl sm:text-4xl font-extrabold tracking-tight">
               How it works
@@ -1152,7 +1157,7 @@ export default function FamousMobilesApp() {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5 items-stretch">
             {[
               {
                 num: "1",
@@ -1172,13 +1177,13 @@ export default function FamousMobilesApp() {
             ].map((item) => (
               <div
                 key={item.num}
-                className="rounded-[20px] border fm-surface p-6 space-y-3"
+                className="rounded-[20px] border fm-surface p-[28px] flex flex-col h-full gap-3"
               >
-                <span className="w-10 h-10 rounded-full bg-[#f97316] text-white text-base font-extrabold flex items-center justify-center">
+                <span className="w-10 h-10 rounded-full bg-[#f97316] text-white text-base font-extrabold flex items-center justify-center shrink-0">
                   {item.num}
                 </span>
                 <h3 className="text-lg font-extrabold">{item.title}</h3>
-                <p className="text-sm fm-muted leading-relaxed">{item.desc}</p>
+                <p className="text-sm fm-muted leading-relaxed mt-auto">{item.desc}</p>
               </div>
             ))}
           </div>
@@ -1187,7 +1192,7 @@ export default function FamousMobilesApp() {
         {/* 4. TRACK MY REPAIR */}
         <section
           id="track-section"
-          className="py-12 sm:py-16 border-t fm-border space-y-6 scroll-mt-20"
+          className="py-12 lg:py-[72px] border-t fm-border space-y-6 scroll-mt-[84px]"
         >
           <div className="space-y-1.5">
             <h2 className="text-2xl sm:text-4xl font-extrabold tracking-tight">
@@ -1204,20 +1209,20 @@ export default function FamousMobilesApp() {
                 e.preventDefault();
                 handleTrackSearch();
               }}
-              className="flex flex-col sm:flex-row gap-3"
+              className="flex flex-col sm:flex-row gap-3 items-stretch"
             >
               <input
                 type="text"
                 value={trackInput}
                 onChange={(e) => setTrackInput(e.target.value)}
-                placeholder="BOOKING ID OR 10-DIGIT MOBILE NUMBER"
+                placeholder="Booking ID or 10-digit mobile"
                 aria-label="Booking ID or 10-digit mobile number"
-                className="flex-1 min-h-[52px] rounded-[14px] border fm-border fm-surface-2 px-4 text-[16px] font-semibold tracking-wide"
+                className="flex-1 min-w-0 h-[52px] rounded-[14px] border fm-border fm-surface-2 px-4 text-[16px] font-semibold tracking-wide placeholder:tracking-normal"
               />
               <button
                 type="submit"
                 disabled={isTracking}
-                className="min-h-[52px] px-7 rounded-[14px] bg-[#f97316] hover:bg-[#ea580c] text-white text-sm sm:text-base font-extrabold transition cursor-pointer shrink-0 disabled:opacity-60"
+                className="h-[52px] px-7 rounded-[14px] bg-[#f97316] hover:bg-[#ea580c] text-white text-sm sm:text-base font-extrabold transition cursor-pointer shrink-0 disabled:opacity-60"
               >
                 {isTracking ? "Checking…" : "Track"}
               </button>
@@ -1397,8 +1402,11 @@ export default function FamousMobilesApp() {
           </div>
         </section>
 
-        {/* 5. AREAS + STORE (WITH REAL SHOP PIC & LOCATION) + REVIEW */}
-        <section className="py-12 sm:py-16 border-t fm-border space-y-6">
+        {/* 5. AREAS + STORE (two-column row ends cleanly here) */}
+        <section
+          id="areas-section"
+          className="py-12 lg:py-[72px] border-t fm-border space-y-6 scroll-mt-[84px]"
+        >
           <div className="space-y-1.5">
             <h2 className="text-2xl sm:text-4xl font-extrabold tracking-tight">
               Areas we cover
@@ -1409,14 +1417,14 @@ export default function FamousMobilesApp() {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
             {/* Areas list */}
-            <div className="lg:col-span-6 rounded-[20px] border fm-surface overflow-hidden">
-              <ul className="divide-y divide-[var(--fm-border)]">
+            <div className="lg:col-span-6 rounded-[20px] border fm-surface overflow-hidden flex flex-col">
+              <ul className="divide-y divide-[var(--fm-border)] flex-1 flex flex-col justify-between">
                 {AREAS.map((area) => (
                   <li
                     key={area.name}
-                    className="px-5 py-4 flex items-center justify-between gap-3 text-sm"
+                    className="px-5 py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-0.5 sm:gap-3 text-sm"
                   >
                     <span className="font-bold">{area.name}</span>
                     <span className="fm-muted font-semibold tabular-nums shrink-0 text-xs sm:text-sm">
@@ -1427,83 +1435,85 @@ export default function FamousMobilesApp() {
               </ul>
             </div>
 
-            {/* Right column: Store card (keeping real shop photo + Google Maps location) + Review card */}
-            <div className="lg:col-span-6 space-y-5">
-              <div className="rounded-[20px] border fm-surface overflow-hidden">
-                {/* Real Famous Mobiles shop photo preserved — full signboard visible */}
-                <div className="relative aspect-[4/3] w-full bg-[#0b1220]">
-                  <Image
-                    src="/images/famoumobiles.webp"
-                    alt="Famous Mobiles shop at Opp. Friends Colony Bus Stop, Shaikpet Main Road, Manikonda"
-                    fill
-                    sizes="(max-width: 1024px) 100vw, 540px"
-                    className="object-cover object-top"
-                  />
-                </div>
-                <div className="p-6 space-y-3">
-                  <h3 className="text-lg font-extrabold">Prefer to walk in?</h3>
-                  <p className="text-sm font-bold leading-snug">
-                    Opp. Friends Colony Bus Stop, Shaikpet Main Road, Puppalaguda,
-                    Manikonda, Hyderabad 500089
-                  </p>
-                  <p className="text-sm fm-muted leading-relaxed">
-                    Open daily <strong className="fm-ink">10 AM – 1 AM</strong>.
-                    Most walk-in repairs done in 30 minutes. Free pickup within 6
-                    km for motherboard &amp; water-damage lab work.
-                  </p>
-
-                  <div className="flex flex-wrap gap-2.5 pt-1">
-                    <a
-                      href={PHONE_TEL}
-                      className="min-h-[48px] px-4 rounded-[14px] bg-[#0b1220] hover:bg-[#1e293b] text-white border border-[#243349] text-sm font-bold inline-flex items-center justify-center gap-2 transition"
-                    >
-                      <span>Call 90637 86751</span>
-                    </a>
-                    <a
-                      href={`${WA_BASE}?text=${encodeURIComponent(
-                        "Hi Famous Mobiles, I want to visit your Manikonda store / book a doorstep repair."
-                      )}`}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="min-h-[48px] px-4 rounded-[14px] bg-[#15803d] hover:bg-[#1faa55] text-white text-sm font-bold inline-flex items-center justify-center gap-2 transition"
-                    >
-                      <span>WhatsApp us</span>
-                    </a>
-                    <a
-                      href={BUSINESS_INFO.mapsUrl}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="min-h-[48px] px-4 rounded-[14px] border fm-border fm-surface-2 hover:border-[#f97316] text-sm font-bold inline-flex items-center justify-center gap-1.5 transition"
-                    >
-                      <MapPin className="w-4 h-4 text-[#f97316]" aria-hidden="true" />
-                      <span>Location</span>
-                    </a>
-                  </div>
-                </div>
+            {/* Right column: Store card (real shop photo flush to card + Google Maps location) */}
+            <div className="lg:col-span-6 rounded-[20px] border fm-surface overflow-hidden flex flex-col">
+              <div className="relative aspect-[4/3] w-full bg-[#0b1220] shrink-0">
+                <Image
+                  src="/images/famoumobiles.webp"
+                  alt="Famous Mobiles shop at Opp. Friends Colony Bus Stop, Shaikpet Main Road, Manikonda"
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 540px"
+                  className="object-cover object-top"
+                />
               </div>
+              <div className="p-5 sm:p-6 flex flex-col flex-1 gap-3">
+                <h3 className="text-lg font-extrabold">Prefer to walk in?</h3>
+                <p className="text-sm font-bold leading-snug">
+                  Opp. Friends Colony Bus Stop, Shaikpet Main Road, Puppalaguda,
+                  Manikonda, Hyderabad 500089
+                </p>
+                <p className="text-sm fm-muted leading-relaxed">
+                  Open daily <strong className="fm-ink">10 AM – 1 AM</strong>.
+                  Most walk-in repairs done in 30 minutes. Free pickup within 6
+                  km for motherboard &amp; water-damage lab work.
+                </p>
 
-              {/* Review Card */}
-              <div className="rounded-[20px] border fm-surface p-6 space-y-3">
-                <div className="flex items-center gap-0.5 text-[#f59e0b]" aria-label="5 out of 5 stars">
-                  {[0, 1, 2, 3, 4].map((i) => (
-                    <Star key={i} className="w-4 h-4 fill-[#f59e0b]" aria-hidden="true" />
-                  ))}
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-2 mt-auto">
+                  <a
+                    href={PHONE_TEL}
+                    className="h-[48px] px-3 rounded-[14px] bg-[#0b1220] hover:bg-[#1e293b] text-white border border-[#243349] text-sm font-bold inline-flex items-center justify-center gap-1.5 transition whitespace-nowrap"
+                  >
+                    <span>Call 90637 86751</span>
+                  </a>
+                  <a
+                    href={`${WA_BASE}?text=${encodeURIComponent(
+                      "Hi Famous Mobiles, I want to visit your Manikonda store / book a doorstep repair."
+                    )}`}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="h-[48px] px-3 rounded-[14px] bg-[#15803d] hover:bg-[#1faa55] text-white text-sm font-bold inline-flex items-center justify-center gap-1.5 transition whitespace-nowrap"
+                  >
+                    <span>WhatsApp us</span>
+                  </a>
+                  <a
+                    href={BUSINESS_INFO.mapsUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="h-[48px] px-3 rounded-[14px] border fm-border fm-surface-2 hover:border-[#f97316] text-sm font-bold inline-flex items-center justify-center gap-1.5 transition whitespace-nowrap"
+                  >
+                    <MapPin className="w-4 h-4 text-[#f97316] shrink-0" aria-hidden="true" />
+                    <span>Location</span>
+                  </a>
                 </div>
-                <p className="text-base font-bold leading-relaxed">
-                  &ldquo;Fixed my iPhone screen in 20 minutes right at my office
-                  desk in Manikonda. Super transparent process and genuine
-                  quality!&rdquo;
-                </p>
-                <p className="text-xs sm:text-sm fm-muted font-medium">
-                  Rahul M., Lanco Hills · Doorstep screen repair
-                </p>
               </div>
             </div>
           </div>
         </section>
 
-        {/* 6. FAQ (5 ACCORDIONS) */}
-        <section className="py-12 sm:py-16 border-t fm-border space-y-6">
+        {/* FULL-WIDTH TESTIMONIAL (aligned to container left edge) */}
+        <section className="py-10 lg:py-[56px] border-t fm-border">
+          <div className="rounded-[20px] border fm-surface p-6 sm:p-8 space-y-3">
+            <div className="flex items-center gap-0.5 text-[#f59e0b]" aria-label="5 out of 5 stars">
+              {[0, 1, 2, 3, 4].map((i) => (
+                <Star key={i} className="w-4 h-4 fill-[#f59e0b]" aria-hidden="true" />
+              ))}
+            </div>
+            <p className="text-base sm:text-lg font-bold leading-relaxed max-w-3xl">
+              &ldquo;Fixed my iPhone screen in 20 minutes right at my office
+              desk in Manikonda. Super transparent process and genuine
+              quality!&rdquo;
+            </p>
+            <p className="text-xs sm:text-sm fm-muted font-medium">
+              Rahul M., Lanco Hills · Doorstep screen repair
+            </p>
+          </div>
+        </section>
+
+        {/* 6. FAQ (FULL WIDTH, 5 ACCORDIONS) */}
+        <section
+          id="faq-section"
+          className="py-12 lg:py-[72px] border-t fm-border space-y-6 scroll-mt-[84px]"
+        >
           <h2 className="text-2xl sm:text-4xl font-extrabold tracking-tight">
             Common questions
           </h2>
@@ -1544,32 +1554,32 @@ export default function FamousMobilesApp() {
       {/* 7. DARK FOOTER */}
       <footer className="bg-[#05080f] text-[#eef3f9] border-t border-[#1e293b]">
         <div className="max-w-[1120px] mx-auto px-4 sm:px-6 py-10 space-y-5">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <div className="space-y-1">
+          <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
+            <div className="space-y-1.5 min-w-0">
               <p className="text-base font-extrabold">
                 Famous Mobiles — Service Centre &amp; Accessories
               </p>
-              <p className="text-xs sm:text-sm text-[#9db0c4]">
+              <p className="text-xs sm:text-sm text-[#9db0c4] leading-relaxed">
                 Opp. Friends Colony Bus Stop, Shaikpet Main Road, Puppalaguda,
                 Manikonda, Hyderabad 500089
               </p>
-              <p className="text-xs sm:text-sm text-[#9db0c4]">
-                Open daily 10 AM – 1 AM · +91 90637 86751 ·
-                support@famousmobiles.com
+              <p className="text-xs sm:text-sm text-[#9db0c4] leading-relaxed break-words">
+                Open daily 10 AM – 1 AM · +91 90637 86751 ·{" "}
+                <span className="whitespace-nowrap">support@famousmobiles.com</span>
               </p>
             </div>
 
             <Link
               href="/owner"
-              className="min-h-[44px] px-4 rounded-[12px] border border-[#243349] text-xs font-bold text-[#9db0c4] hover:text-white hover:border-[#f97316] transition inline-flex items-center justify-center shrink-0 self-start sm:self-center"
+              className="min-h-[44px] px-4 rounded-[12px] border border-[#243349] text-xs font-bold text-[#9db0c4] hover:text-white hover:border-[#f97316] transition inline-flex items-center justify-center shrink-0 self-start"
             >
               Owner dashboard
             </Link>
           </div>
 
-          <div className="pt-4 border-t border-[#1e293b] flex flex-wrap items-center justify-between gap-3 text-xs text-[#9db0c4]">
-            <p>{BRANDS.join(" · ")}</p>
-            <p>
+          <div className="pt-4 border-t border-[#1e293b] flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-[#9db0c4]">
+            <p className="leading-relaxed">{BRANDS.join(" · ")}</p>
+            <p className="shrink-0">
               © {new Date().getFullYear()} Famous Mobiles ·{" "}
               <a
                 href={BUSINESS_INFO.mapsUrl}
@@ -1584,8 +1594,8 @@ export default function FamousMobilesApp() {
         </div>
       </footer>
 
-      {/* 8. MOBILE BOTTOM BAR (mobile only, fixed) */}
-      <div className="md:hidden fixed bottom-0 inset-x-0 z-40 border-t fm-border bg-[var(--fm-surface)]/95 backdrop-blur-md p-2.5 grid grid-cols-2 gap-2.5">
+      {/* 8. MOBILE BOTTOM BAR (mobile only, fixed with safe-area padding) */}
+      <div className="md:hidden fixed bottom-0 inset-x-0 z-40 border-t fm-border bg-[var(--fm-surface)]/95 backdrop-blur-md px-2.5 pt-2.5 pb-[max(0.625rem,env(safe-area-inset-bottom))] grid grid-cols-2 gap-2.5">
         <a
           href={PHONE_TEL}
           className="min-h-[52px] rounded-[14px] bg-[#0b1220] text-white border border-[#243349] text-sm font-extrabold inline-flex items-center justify-center gap-2"
@@ -1611,7 +1621,7 @@ export default function FamousMobilesApp() {
         <div
           role="status"
           aria-live="polite"
-          className="fixed bottom-20 md:bottom-6 left-1/2 -translate-x-1/2 z-50 bg-[#0b1220] text-white border border-[#243349] px-5 py-3 rounded-full text-sm font-bold shadow-lg whitespace-nowrap"
+          className="fixed bottom-20 md:bottom-6 left-1/2 -translate-x-1/2 z-50 bg-[#0b1220] text-white border border-[#243349] px-5 py-3 rounded-full text-sm font-bold shadow-lg max-w-[calc(100vw-2rem)] text-center leading-snug"
         >
           {toastMsg}
         </div>
