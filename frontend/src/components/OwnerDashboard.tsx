@@ -18,6 +18,7 @@ import {
   deletePosBooking,
   fetchPosBookings,
   updatePosBooking,
+  verifyHandshakePin,
   type PosBookingRecord,
 } from "@/lib/api";
 import {
@@ -66,6 +67,7 @@ export default function OwnerDashboard() {
   const [lastSyncedAt, setLastSyncedAt] = useState<string | null>(null);
 
   const [quoteDrafts, setQuoteDrafts] = useState<Record<string, string>>({});
+  const [pinDrafts, setPinDrafts] = useState<Record<string, string>>({});
   const [alertsEnabled, setAlertsEnabled] = useState(false);
   const [newAlertCount, setNewAlertCount] = useState(0);
   const [toastMsg, setToastMsg] = useState<string | null>(null);
@@ -273,6 +275,28 @@ export default function OwnerDashboard() {
       showToast(`Quote saved for ${job.bookingId}`);
     } catch {
       showToast("Failed to save quote amount.");
+    }
+  };
+
+  const handleVerifyPin = async (job: PosBookingRecord) => {
+    const pin = (pinDrafts[job.bookingId] ?? "").replace(/\D/g, "").slice(0, 4);
+    if (pin.length !== 4) {
+      showToast("Enter the customer's 4-digit completion PIN.");
+      return;
+    }
+    const res = await verifyHandshakePin(job.bookingId, pin);
+    if (res.ok) {
+      setBookings((prev) =>
+        prev.map((b) =>
+          b.bookingId === job.bookingId
+            ? { ...b, status: "COMPLETED_AND_CLOSED" }
+            : b
+        )
+      );
+      setPinDrafts((prev) => ({ ...prev, [job.bookingId]: "" }));
+      showToast(`${job.bookingId} verified & marked Completed!`);
+    } else {
+      showToast(res.message || "Invalid 4-digit PIN.");
     }
   };
 
@@ -577,14 +601,24 @@ export default function OwnerDashboard() {
 
                         <a
                           href={`https://wa.me/91${job.mobileNumber.replace(/\D/g, "").slice(-10)}?text=${encodeURIComponent(
-                            `Hi ${job.customerName || "there"}, this is Famous Mobiles regarding your booking ${job.bookingId} (${job.brandModel || "Phone"} · ${job.repairCategory || "Repair"}).`
+                            [
+                              `Hi ${job.customerName || "there"}, update on your Famous Mobiles booking ${job.bookingId}:`,
+                              `Status: ${stageLabel}`,
+                              job.technicianName ? `Technician: ${job.technicianName}` : null,
+                              typeof job.quoteAmount === "number"
+                                ? `Confirmed Quote: ₹${job.quoteAmount.toLocaleString("en-IN")}`
+                                : null,
+                              `Track live: https://famousmobiles.com/#track-section`,
+                            ]
+                              .filter(Boolean)
+                              .join("\n")
                           )}`}
                           target="_blank"
                           rel="noreferrer"
                           className="min-h-[40px] px-3 rounded-[10px] bg-[#15803d] hover:bg-[#1faa55] text-white text-xs font-bold inline-flex items-center gap-1.5"
                         >
                           <MessageCircle className="w-3.5 h-3.5" />
-                          WhatsApp
+                          Send update
                         </a>
 
                         <button
@@ -665,6 +699,33 @@ export default function OwnerDashboard() {
                           Save
                         </button>
                       </div>
+
+                      {!isDone && (
+                        <div className="inline-flex items-center gap-1.5">
+                          <span className="fm-muted font-semibold">Close PIN:</span>
+                          <input
+                            type="text"
+                            inputMode="numeric"
+                            maxLength={4}
+                            placeholder="4-digit"
+                            value={pinDrafts[job.bookingId] ?? ""}
+                            onChange={(e) =>
+                              setPinDrafts((prev) => ({
+                                ...prev,
+                                [job.bookingId]: e.target.value.replace(/\D/g, "").slice(0, 4),
+                              }))
+                            }
+                            className="w-20 min-h-[38px] rounded-[10px] border fm-border fm-surface-2 px-2.5 font-semibold tracking-widest"
+                          />
+                          <button
+                            type="button"
+                            onClick={() => handleVerifyPin(job)}
+                            className="min-h-[38px] px-3 rounded-[10px] bg-[#15803d] hover:bg-[#1faa55] text-white font-bold cursor-pointer"
+                          >
+                            Verify &amp; Close
+                          </button>
+                        </div>
+                      )}
                     </div>
                   </div>
                 );

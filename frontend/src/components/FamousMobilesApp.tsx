@@ -24,6 +24,7 @@ import {
 } from "lucide-react";
 import { BUSINESS_INFO } from "@/lib/businessInfo";
 import {
+  approveBookingQuote,
   fetchBookingStatus,
   lookupBookingsByMobile,
   submitBookingEnquiry,
@@ -218,6 +219,7 @@ export default function FamousMobilesApp() {
 
     let bookingId = "";
     let backendStage = 0;
+    let handshakeOtp: string | null = null;
 
     try {
       const apiRes = await submitBookingEnquiry({
@@ -234,6 +236,7 @@ export default function FamousMobilesApp() {
       });
       bookingId = apiRes.bookingId;
       backendStage = mapBackendStatusToStage(apiRes.status);
+      handshakeOtp = apiRes.handshakeOtp || null;
     } catch {
       bookingId = `FM-${Date.now().toString().slice(-4)}`;
     } finally {
@@ -262,6 +265,7 @@ export default function FamousMobilesApp() {
       addressNote: flatInput.trim() || undefined,
       stage: backendStage,
       technicianId: assignedTech,
+      handshakeOtp,
       ownerModel: brandModelValue,
       ownerPrice: null,
     };
@@ -316,6 +320,9 @@ export default function FamousMobilesApp() {
     address?: string;
     statusCode?: string;
     technicianName?: string | null;
+    handshakeOtp?: string | null;
+    quoteAmount?: number | null;
+    quoteApproved?: boolean;
   }): JobRecord => {
     const matchedIssue =
       ISSUES.find(
@@ -350,6 +357,9 @@ export default function FamousMobilesApp() {
       slot: "Doorstep visit",
       stage: mapBackendStatusToStage(item.statusCode),
       technicianId: matchedTech.id,
+      handshakeOtp: item.handshakeOtp || null,
+      quoteAmount: item.quoteAmount ?? null,
+      quoteApproved: Boolean(item.quoteApproved),
     };
   };
 
@@ -601,6 +611,17 @@ export default function FamousMobilesApp() {
                       <p className="text-[#1faa55] font-semibold">
                         Exact price confirmed before we start.
                       </p>
+                      {confirmedJob.handshakeOtp && (
+                        <p className="text-xs sm:text-sm font-bold pt-2 border-t fm-border mt-2">
+                          Completion PIN:{" "}
+                          <span className="text-[#f97316] tracking-widest font-extrabold">
+                            {confirmedJob.handshakeOtp}
+                          </span>{" "}
+                          <span className="fm-muted font-normal">
+                            (share only after testing your phone)
+                          </span>
+                        </p>
+                      )}
                     </div>
 
                     <ol className="space-y-3 text-sm">
@@ -1297,6 +1318,60 @@ export default function FamousMobilesApp() {
                       <span>Call technician</span>
                     </a>
                   </div>
+
+                  {/* Completion PIN (when available and not yet closed) */}
+                  {trackedJob.stage < 4 && trackedJob.handshakeOtp && (
+                    <div className="rounded-[16px] border border-[#f97316]/35 bg-[#f97316]/10 p-4 flex flex-wrap items-center justify-between gap-2">
+                      <div>
+                        <p className="text-sm font-extrabold">
+                          4-Digit Completion PIN:{" "}
+                          <span className="text-[#f97316] tracking-widest">
+                            {trackedJob.handshakeOtp}
+                          </span>
+                        </p>
+                        <p className="text-xs fm-muted mt-0.5">
+                          Share this PIN with our technician only after testing your repaired phone.
+                        </p>
+                      </div>
+                    </div>
+                  )}
+
+                  {/* Post-Diagnosis Quote Approval (only shown after owner enters a quote) */}
+                  {typeof trackedJob.quoteAmount === "number" && trackedJob.quoteAmount > 0 && (
+                    <div className="rounded-[16px] border fm-border fm-surface-2 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                      <div>
+                        <p className="text-xs font-bold fm-muted uppercase tracking-wide">
+                          Confirmed Quote After Check
+                        </p>
+                        <p className="text-lg font-extrabold tabular-nums">
+                          ₹{trackedJob.quoteAmount.toLocaleString("en-IN")}
+                        </p>
+                      </div>
+                      {trackedJob.quoteApproved ? (
+                        <span className="text-xs font-bold text-[#1faa55] inline-flex items-center gap-1">
+                          <Check className="w-4 h-4" /> Quote approved
+                        </span>
+                      ) : (
+                        <button
+                          type="button"
+                          onClick={async () => {
+                            await approveBookingQuote(trackedJob.id);
+                            setJobs((prev) =>
+                              prev.map((j) =>
+                                j.id === trackedJob.id
+                                  ? { ...j, quoteApproved: true }
+                                  : j
+                              )
+                            );
+                            showToast("Quote approved — repair can begin!");
+                          }}
+                          className="min-h-[44px] px-5 rounded-[12px] bg-[#15803d] hover:bg-[#1faa55] text-white text-sm font-bold cursor-pointer"
+                        >
+                          Approve quote
+                        </button>
+                      )}
+                    </div>
+                  )}
 
                   {/* Warranty Card if Done */}
                   {trackedJob.stage >= 4 && (

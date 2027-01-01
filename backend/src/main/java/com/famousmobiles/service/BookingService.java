@@ -12,6 +12,7 @@ import com.famousmobiles.repository.CustomerRepository;
 import com.famousmobiles.service.sms.SmsDispatcherService;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -30,6 +31,12 @@ public class BookingService {
     private final BookingRepository bookingRepository;
     private final CustomerRepository customerRepository;
     private final SmsDispatcherService smsDispatcherService;
+    private FamousAppWebhookService webhookService;
+
+    @Autowired(required = false)
+    public void setWebhookService(FamousAppWebhookService webhookService) {
+        this.webhookService = webhookService;
+    }
 
     @Value("${famousmobiles.service.subsequent-visit-fee:69.00}")
     private BigDecimal subsequentVisitFee = new BigDecimal("69.00");
@@ -126,6 +133,11 @@ public class BookingService {
         booking.setEtaMinutes(etaMinutes);
 
         bookingRepository.save(booking);
+
+        // Push async non-blocking notification to the Famous Mobiles owner/POS app
+        if (webhookService != null) {
+            webhookService.notifyBookingCreated(booking);
+        }
 
         // Update Customer Record
         Customer customer = existingCustomer.orElseGet(() -> new Customer(cleanMobile));

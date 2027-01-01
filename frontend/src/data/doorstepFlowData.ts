@@ -184,6 +184,9 @@ export interface JobRecord {
   addressNote?: string;
   stage: number; // 0..4
   technicianId: string;
+  handshakeOtp?: string | null;
+  quoteAmount?: number | null;
+  quoteApproved?: boolean;
   // Owner-side only — NEVER render these on the customer view!
   ownerModel?: string;
   ownerPrice?: number | null;

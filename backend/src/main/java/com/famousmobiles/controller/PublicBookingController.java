@@ -20,7 +20,7 @@ public class PublicBookingController {
 
     private final BookingService bookingService;
 
-    @Value("${famousmobiles.pos.api-key:famous-pos-sec-2026}")
+    @Value("${famousmobiles.pos.api-key:}")
     private String posApiKey;
 
     public PublicBookingController(BookingService bookingService) {
@@ -29,7 +29,7 @@ public class PublicBookingController {
 
     private boolean isPosAuthorized(String headerKey, String queryKey) {
         if (posApiKey == null || posApiKey.isBlank()) {
-            return true;
+            return false; // Fail closed when POS_API_KEY is not configured
         }
         return posApiKey.equals(headerKey) || posApiKey.equals(queryKey);
     }

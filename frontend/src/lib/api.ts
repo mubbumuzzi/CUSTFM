@@ -480,3 +480,33 @@ export async function lookupBookingsByMobile(mobile: string): Promise<BookingSta
   }
   return await res.json();
 }
+
+export async function verifyHandshakePin(
+  bookingId: string,
+  otp: string
+): Promise<{ ok: boolean; data?: BookingStatusData; message?: string }> {
+  const cleanId = bookingId.trim().toUpperCase();
+  try {
+    const res = await fetch(
+      `${getBaseUrl()}/public/bookings/${encodeURIComponent(cleanId)}/verify-handshake`,
+      {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ otp: otp.trim() }),
+      }
+    );
+    const json = await res.json();
+    if (res.ok) {
+      return { ok: true, data: json };
+    }
+    return {
+      ok: false,
+      message: json?.message || "Invalid 4-digit completion PIN.",
+    };
+  } catch {
+    return {
+      ok: false,
+      message: "Unable to reach backend to verify PIN.",
+    };
+  }
+}

@@ -13,6 +13,7 @@ import org.springframework.boot.test.autoconfigure.web.servlet.WebMvcTest;
 import org.springframework.boot.test.mock.mockito.MockBean;
 import org.springframework.context.annotation.Import;
 import org.springframework.http.MediaType;
+import org.springframework.test.context.TestPropertySource;
 import org.springframework.test.web.servlet.MockMvc;
 
 import java.math.BigDecimal;
@@ -32,6 +33,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 
 @WebMvcTest(PublicBookingController.class)
 @Import(CorsConfig.class)
+@TestPropertySource(properties = "famousmobiles.pos.api-key=test-pos-key")
 class PublicBookingControllerTest {
 
     @Autowired
@@ -154,7 +156,7 @@ class PublicBookingControllerTest {
         when(bookingService.deleteBooking("FM-2026-9812")).thenReturn(true);
 
         mockMvc.perform(delete("/api/public/bookings/FM-2026-9812")
-                        .header("X-POS-API-KEY", "famous-pos-sec-2026"))
+                        .header("X-POS-API-KEY", "test-pos-key"))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.success").value(true))
                 .andExpect(jsonPath("$.message").value("Booking FM-2026-9812 deleted successfully."));
@@ -166,7 +168,7 @@ class PublicBookingControllerTest {
         when(bookingService.deleteBooking("FM-UNKNOWN")).thenReturn(false);
 
         mockMvc.perform(delete("/api/public/bookings/FM-UNKNOWN")
-                        .header("X-POS-API-KEY", "famous-pos-sec-2026"))
+                        .header("X-POS-API-KEY", "test-pos-key"))
                 .andExpect(status().isNotFound())
                 .andExpect(jsonPath("$.error").value("Not Found"));
     }
@@ -176,7 +178,7 @@ class PublicBookingControllerTest {
     void testDeleteBookingPostFallbackWithQueryParam() throws Exception {
         when(bookingService.deleteBooking("FM-2026-9812")).thenReturn(true);
 
-        mockMvc.perform(post("/api/public/bookings/FM-2026-9812/delete?apiKey=famous-pos-sec-2026"))
+        mockMvc.perform(post("/api/public/bookings/FM-2026-9812/delete?apiKey=test-pos-key"))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.success").value(true));
     }
