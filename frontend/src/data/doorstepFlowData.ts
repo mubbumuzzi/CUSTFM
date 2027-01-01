@@ -189,110 +189,42 @@ export interface JobRecord {
   ownerPrice?: number | null;
 }
 
-export const INITIAL_JOBS: JobRecord[] = [
-  {
-    id: "FM-1042",
-    customerName: "Ananya R.",
-    phoneMasked: "98•••••412",
-    phoneFull: "9848000412",
-    brand: "Apple",
-    issueId: "screen",
-    issueTitle: "Screen broken",
-    partType: "Original part",
-    warranty: "6 months warranty",
-    area: "Manikonda · Lanco Hills",
-    slot: "As soon as possible (15–45 mins)",
-    stage: 2,
-    technicianId: "arif",
-    ownerModel: "iPhone 14",
-    ownerPrice: 8900,
-  },
-  {
-    id: "FM-1041",
-    customerName: "Karthik V.",
-    phoneMasked: "90•••••821",
-    phoneFull: "9000000821",
-    brand: "Samsung",
-    issueId: "battery",
-    issueTitle: "Battery problem",
-    partType: "Original part",
-    warranty: "8 months warranty",
-    area: "Gachibowli · DLF",
-    slot: "Today 2–4 PM",
-    stage: 3,
-    technicianId: "imran",
-    ownerModel: "Galaxy S23",
-    ownerPrice: 2800,
-  },
-  {
-    id: "FM-1040",
-    customerName: "Meera N.",
-    phoneMasked: "97•••••109",
-    phoneFull: "9700000109",
-    brand: "OnePlus",
-    issueId: "charging",
-    issueTitle: "Not charging",
-    partType: "Original part",
-    warranty: "3 months warranty",
-    area: "Alkapur Township",
-    slot: "Today 4–6 PM",
-    stage: 1,
-    technicianId: "imran",
-    ownerModel: "OnePlus 11R",
-    ownerPrice: 1450,
-  },
-  {
-    id: "FM-1039",
-    customerName: "Rohan S.",
-    phoneMasked: "99•••••634",
-    phoneFull: "9900000634",
-    brand: "Google Pixel",
-    issueId: "camera-audio",
-    issueTitle: "Camera / mic / speaker",
-    partType: "Original part",
-    warranty: "3 months warranty",
-    area: "Tolichowki",
-    slot: "Today 6–8 PM",
-    stage: 0,
-    technicianId: "sandeep",
-    ownerModel: "Pixel 7a",
-    ownerPrice: 2400,
-  },
-  {
-    id: "FM-1038",
-    customerName: "Rahul M.",
-    phoneMasked: "96•••••778",
-    phoneFull: "9640000778",
-    brand: "Apple",
-    issueId: "screen",
-    issueTitle: "Screen broken",
-    partType: "Original part",
-    warranty: "6 months warranty",
-    area: "Manikonda · Lanco Hills",
-    slot: "Today 12–2 PM",
-    stage: 4,
-    technicianId: "arif",
-    ownerModel: "iPhone 13 Pro",
-    ownerPrice: 11200,
-  },
-  {
-    id: "FM-1037",
-    customerName: "Zoya F.",
-    phoneMasked: "91•••••255",
-    phoneFull: "9100000255",
-    brand: "Xiaomi / Redmi",
-    issueId: "software",
-    issueTitle: "Software / hanging",
-    partType: "Original part",
-    warranty: "Service support",
-    area: "Shaikpet · Puppalaguda",
-    slot: "Today 12–2 PM",
-    stage: 4,
-    technicianId: "sandeep",
-    ownerModel: "Redmi Note 12 Pro",
-    ownerPrice: 900,
-  },
-];
+export function mapBackendStatusToStage(statusCode?: string): number {
+  switch (statusCode) {
+    case "NEW_ENQUIRY":
+    case "CUSTOMER_CONTACTED":
+      return 0; // Booked
+    case "APPOINTMENT_CONFIRMED":
+    case "TECHNICIAN_ASSIGNED":
+    case "PART_COLLECTED":
+      return 1; // Technician assigned
+    case "TECHNICIAN_ON_THE_WAY":
+    case "TECHNICIAN_ARRIVED":
+      return 2; // On the way
+    case "DIAGNOSIS_COMPLETED":
+    case "AWAITING_CUSTOMER_APPROVAL":
+    case "REPAIR_IN_PROGRESS":
+      return 3; // Repairing
+    case "COMPLETED_AND_CLOSED":
+      return 4; // Done · Warranty active
+    default:
+      return 0;
+  }
+}
+
+export function nextBackendStatusFromStage(currentStage: number): string {
+  switch (currentStage) {
+    case 0:
+      return "TECHNICIAN_ASSIGNED";
+    case 1:
+      return "TECHNICIAN_ON_THE_WAY";
+    case 2:
+      return "REPAIR_IN_PROGRESS";
+    case 3:
+    default:
+      return "COMPLETED_AND_CLOSED";
+  }
+}
 
 export const FAQ_ITEMS = [
   {

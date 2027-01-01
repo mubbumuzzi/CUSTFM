@@ -2,6 +2,7 @@
 
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import {
   Smartphone,
   BatteryCharging,
@@ -23,15 +24,20 @@ import {
 } from "lucide-react";
 import { BUSINESS_INFO } from "@/lib/businessInfo";
 import {
+  fetchBookingStatus,
+  lookupBookingsByMobile,
+  submitBookingEnquiry,
+} from "@/lib/api";
+import {
   AREAS,
   BRANDS,
   FAQ_ITEMS,
-  INITIAL_JOBS,
   ISSUES,
   STAGES,
   TECHNICIANS,
   TIME_SLOTS,
   getShopOpenStatus,
+  mapBackendStatusToStage,
   maskPhoneNumber,
   type BrandName,
   type IssueId,
@@ -60,9 +66,6 @@ function IssueIcon({ id }: { id: IssueId }) {
 }
 
 export default function FamousMobilesApp() {
-  // View toggle: customer vs hidden owner dashboard
-  const [ownerView, setOwnerView] = useState(false);
-
   // Live IST open/closed status
   const [openStatus, setOpenStatus] = useState<{ isOpen: boolean; label: string }>({
     isOpen: true,
@@ -75,9 +78,10 @@ export default function FamousMobilesApp() {
     return () => window.clearInterval(id);
   }, []);
 
-  // Jobs state (seeded FM-1037..FM-1042, new bookings increment from FM-1043)
-  const [jobs, setJobs] = useState<JobRecord[]>(INITIAL_JOBS);
-  const nextIdNumRef = useRef(1043);
+  // Live jobs loaded from customer bookings & backend lookups (no sample data)
+  const [jobs, setJobs] = useState<JobRecord[]>([]);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [isTracking, setIsTracking] = useState(false);
 
   // Wizard state
   const [step, setStep] = useState<1 | 2 | 3>(1);
@@ -184,7 +188,7 @@ export default function FamousMobilesApp() {
     setStep(3);
   };
 
-  const handleBookingSubmit = (e: React.FormEvent) => {
+  const handleBookingSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!selectedBrand) {
       showToast("First tap your phone brand");
@@ -202,6 +206,39 @@ export default function FamousMobilesApp() {
       return;
     }
     setPhoneError("");
+    setIsSubmitting(true);
+
+    const brandModelValue = modelInput.trim()
+      ? `${selectedBrand} ${modelInput.trim()}`
+      : selectedBrand;
+
+    const fullAddress = flatInput.trim()
+      ? `${flatInput.trim()}, ${selectedArea}`
+      : selectedArea;
+
+    let bookingId = "";
+    let backendStage = 0;
+
+    try {
+      const apiRes = await submitBookingEnquiry({
+        mobileNumber: digits,
+        customerName: nameInput.trim() || "Customer",
+        brandModel: brandModelValue,
+        repairCategory: selectedIssue.title,
+        issueDescription: `Part preference: ${partChoice}${
+          modelInput.trim() ? ` | Model: ${modelInput.trim()}` : ""
+        }`,
+        address: fullAddress,
+        landmark: selectedArea,
+        preferredTime: selectedTime,
+      });
+      bookingId = apiRes.bookingId;
+      backendStage = mapBackendStatusToStage(apiRes.status);
+    } catch {
+      bookingId = `FM-${Date.now().toString().slice(-4)}`;
+    } finally {
+      setIsSubmitting(false);
+    }
 
     const assignedTech =
       selectedIssue.id === "battery" || selectedIssue.id === "charging"
@@ -210,9 +247,8 @@ export default function FamousMobilesApp() {
         ? "sandeep"
         : "arif";
 
-    const newJobId = `FM-${nextIdNumRef.current++}`;
     const newJob: JobRecord = {
-      id: newJobId,
+      id: bookingId,
       customerName: nameInput.trim() || "Customer",
       phoneMasked: maskPhoneNumber(digits),
       phoneFull: digits,
@@ -224,19 +260,17 @@ export default function FamousMobilesApp() {
       area: selectedArea,
       slot: selectedTime,
       addressNote: flatInput.trim() || undefined,
-      stage: 1, // Appears in owner dashboard as Technician assigned
+      stage: backendStage,
       technicianId: assignedTech,
-      ownerModel: modelInput.trim()
-        ? `${selectedBrand} ${modelInput.trim()}`
-        : `${selectedBrand} (to check)`,
+      ownerModel: brandModelValue,
       ownerPrice: null,
     };
 
     const bundledLines = [
-      `New Doorstep Repair Booking — ${newJobId}`,
+      `New Doorstep Repair Booking — ${bookingId}`,
       `Name: ${nameInput.trim() || "Not provided"}`,
       `Mobile: ${digits}`,
-      `Phone: ${selectedBrand}${modelInput.trim() ? ` (${modelInput.trim()})` : ""}`,
+      `Phone: ${brandModelValue}`,
       `Problem: ${selectedIssue.title}`,
       `Part: ${partChoice}`,
       `Area: ${selectedArea} (ETA: ${areaObj.eta})`,
@@ -248,7 +282,7 @@ export default function FamousMobilesApp() {
 
     const waUrl = `${WA_BASE}?text=${encodeURIComponent(bundledLines.join("\n"))}`;
 
-    setJobs((prev) => [newJob, ...prev]);
+    setJobs((prev) => [newJob, ...prev.filter((j) => j.id !== bookingId)]);
     setConfirmedWaUrl(waUrl);
     setConfirmedJob(newJob);
 
@@ -256,7 +290,7 @@ export default function FamousMobilesApp() {
     if (typeof window !== "undefined") {
       window.open(waUrl, "_blank", "noopener,noreferrer");
     }
-    showToast("Booking saved — opening WhatsApp to 90637 86751");
+    showToast("Booking saved & sent to owner — opening WhatsApp");
   };
 
   const handleBookAnother = () => {
@@ -273,7 +307,53 @@ export default function FamousMobilesApp() {
     setStep(1);
   };
 
-  const handleTrackSearch = (rawId?: string) => {
+  const mapApiToJobRecord = (item: {
+    bookingId: string;
+    customerName?: string;
+    mobileNumber: string;
+    brandModel?: string;
+    repairCategory?: string;
+    address?: string;
+    statusCode?: string;
+    technicianName?: string | null;
+  }): JobRecord => {
+    const matchedIssue =
+      ISSUES.find(
+        (i) =>
+          item.repairCategory &&
+          item.repairCategory.toLowerCase().includes(i.title.split(" ")[0].toLowerCase())
+      ) ?? ISSUES[0];
+    const matchedTech =
+      TECHNICIANS.find(
+        (t) =>
+          item.technicianName &&
+          item.technicianName.toLowerCase().includes(t.name.split(" ")[0].toLowerCase())
+      ) ?? TECHNICIANS[0];
+    const matchedBrand =
+      BRANDS.find(
+        (b) =>
+          item.brandModel &&
+          item.brandModel.toLowerCase().includes(b.split(" ")[0].toLowerCase())
+      ) ?? "Apple";
+
+    return {
+      id: item.bookingId,
+      customerName: item.customerName || "Customer",
+      phoneMasked: maskPhoneNumber(item.mobileNumber || ""),
+      phoneFull: (item.mobileNumber || "").replace(/\D/g, "").slice(-10),
+      brand: matchedBrand,
+      issueId: matchedIssue.id,
+      issueTitle: item.repairCategory || matchedIssue.title,
+      partType: "Original part",
+      warranty: matchedIssue.warranty,
+      area: item.address || "Manikonda",
+      slot: "Doorstep visit",
+      stage: mapBackendStatusToStage(item.statusCode),
+      technicianId: matchedTech.id,
+    };
+  };
+
+  const handleTrackSearch = async (rawId?: string) => {
     const raw = (rawId ?? trackInput).trim();
     if (!raw) return;
     const upper = raw.toUpperCase();
@@ -284,13 +364,40 @@ export default function FamousMobilesApp() {
         : digitsOnly;
 
     setTrackInput(raw);
-    const found =
+    setIsTracking(true);
+    setTrackNotFound(null);
+
+    try {
+      if (normalizedPhone.length === 10) {
+        const list = await lookupBookingsByMobile(normalizedPhone);
+        if (list.length > 0) {
+          const latest = mapApiToJobRecord(list[0]);
+          setJobs((prev) => [latest, ...prev.filter((j) => j.id !== latest.id)]);
+          setTrackedId(latest.id);
+          return;
+        }
+      } else {
+        const status = await fetchBookingStatus(upper);
+        if (status) {
+          const mapped = mapApiToJobRecord(status);
+          setJobs((prev) => [mapped, ...prev.filter((j) => j.id !== mapped.id)]);
+          setTrackedId(mapped.id);
+          return;
+        }
+      }
+    } catch {
+      // Fall through to local check
+    } finally {
+      setIsTracking(false);
+    }
+
+    const localFound =
       normalizedPhone.length === 10
         ? jobs.find((j) => j.phoneFull === normalizedPhone)
         : jobs.find((j) => j.id.toUpperCase() === upper);
 
-    if (found) {
-      setTrackedId(found.id);
+    if (localFound) {
+      setTrackedId(localFound.id);
       setTrackNotFound(null);
     } else {
       setTrackedId(null);
@@ -332,251 +439,6 @@ export default function FamousMobilesApp() {
     }${modelLine}\nProblem: ${selectedIssue?.title ?? ""}\nPart: ${partChoice}\nArea: ${selectedArea}\nTime: ${selectedTime}\nPlease confirm the price before starting.`;
     return `${WA_BASE}?text=${encodeURIComponent(text)}`;
   }, [selectedBrand, modelInput, selectedIssue, partChoice, selectedArea, selectedTime]);
-
-  const ownerStats = useMemo(() => {
-    const priced = jobs.filter((j) => typeof j.ownerPrice === "number" && j.ownerPrice > 0);
-    const revenue = priced.reduce((sum, j) => sum + (j.ownerPrice ?? 0), 0);
-    const avg = priced.length > 0 ? Math.round(revenue / priced.length) : 0;
-    return { count: jobs.length, revenue, avg };
-  }, [jobs]);
-
-  const areaDemand = useMemo(() => {
-    const counts = new Map<string, number>();
-    jobs.forEach((j) => counts.set(j.area, (counts.get(j.area) ?? 0) + 1));
-    return Array.from(counts.entries()).sort((a, b) => b[1] - a[1]);
-  }, [jobs]);
-
-  const maxAreaCount = Math.max(1, ...areaDemand.map(([, c]) => c));
-
-  // =========================================================================
-  // OWNER DASHBOARD VIEW (hidden, toggled from footer)
-  // =========================================================================
-  if (ownerView) {
-    return (
-      <div className="min-h-screen fm-bg pb-16">
-        <header className="sticky top-0 z-40 border-b fm-border bg-[var(--fm-surface)]/95 backdrop-blur-md">
-          <div className="max-w-[1120px] mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
-            <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl bg-[#0b1220] border border-[#243349] flex items-center justify-center shrink-0">
-                <span className="font-extrabold text-sm tracking-tight text-[#f59e0b]">
-                  FM
-                </span>
-              </div>
-              <div>
-                <p className="text-sm font-extrabold leading-tight">
-                  Owner dashboard · Prototype
-                </p>
-                <p className="text-xs fm-muted leading-tight">
-                  Famous Mobiles · Manikonda
-                </p>
-              </div>
-            </div>
-            <button
-              type="button"
-              onClick={() => setOwnerView(false)}
-              className="min-h-[44px] px-4 rounded-[14px] border fm-border fm-surface-flat text-sm font-bold inline-flex items-center gap-2 hover:border-[#f97316] transition cursor-pointer"
-            >
-              <ArrowLeft className="w-4 h-4" />
-              <span>Back to customer site</span>
-            </button>
-          </div>
-        </header>
-
-        <div className="max-w-[1120px] mx-auto px-4 sm:px-6 py-8 space-y-6">
-          <div className="space-y-1">
-            <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight">
-              Today at Famous Mobiles
-            </h1>
-            <p className="text-sm fm-muted">
-              Sample data — bookings made on the customer page appear here.
-            </p>
-          </div>
-
-          {/* 4 KPI Cards */}
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-            <div className="rounded-[20px] border fm-surface p-5">
-              <p className="text-xs font-semibold fm-muted">Bookings today</p>
-              <p className="text-2xl sm:text-3xl font-extrabold mt-1 tabular-nums">
-                {ownerStats.count}
-              </p>
-            </div>
-            <div className="rounded-[20px] border fm-surface p-5">
-              <p className="text-xs font-semibold fm-muted">Revenue (sample)</p>
-              <p className="text-2xl sm:text-3xl font-extrabold mt-1 tabular-nums">
-                ₹{ownerStats.revenue.toLocaleString("en-IN")}
-              </p>
-            </div>
-            <div className="rounded-[20px] border fm-surface p-5">
-              <p className="text-xs font-semibold fm-muted">Average bill</p>
-              <p className="text-2xl sm:text-3xl font-extrabold mt-1 tabular-nums">
-                ₹{ownerStats.avg.toLocaleString("en-IN")}
-              </p>
-            </div>
-            <div className="rounded-[20px] border fm-surface p-5">
-              <p className="text-xs font-semibold fm-muted">Google rating</p>
-              <p className="text-2xl sm:text-3xl font-extrabold mt-1 tabular-nums">
-                4.9 <span className="text-[#f59e0b]">★</span>
-              </p>
-            </div>
-          </div>
-
-          {/* Live Jobs List */}
-          <section className="rounded-[20px] border fm-surface p-5 sm:p-6 space-y-4">
-            <h2 className="text-lg font-extrabold">Live jobs</h2>
-            <div className="divide-y divide-[var(--fm-border)]">
-              {jobs.map((job) => {
-                const tech =
-                  TECHNICIANS.find((t) => t.id === job.technicianId) ?? TECHNICIANS[0];
-                const stageObj = STAGES[job.stage] ?? STAGES[0];
-                const isDone = job.stage >= 4;
-                return (
-                  <div
-                    key={job.id}
-                    className="py-4 first:pt-0 last:pb-0 flex flex-col lg:flex-row lg:items-center justify-between gap-3"
-                  >
-                    <div className="space-y-1 min-w-0">
-                      <p className="text-sm sm:text-base font-extrabold">
-                        {job.id} · {job.customerName} — {job.ownerModel || job.brand} ·{" "}
-                        {job.issueTitle}
-                      </p>
-                      <p className="text-xs sm:text-sm fm-muted">
-                        {job.area} · {job.slot} · {job.phoneMasked} · {tech.name}
-                      </p>
-                    </div>
-
-                    <div className="flex flex-wrap items-center gap-2.5 shrink-0">
-                      <span className="text-sm font-bold tabular-nums">
-                        {typeof job.ownerPrice === "number"
-                          ? `₹${job.ownerPrice.toLocaleString("en-IN")}`
-                          : "To confirm"}
-                      </span>
-                      <span
-                        className={`text-xs font-bold px-3 py-1.5 rounded-full border ${
-                          isDone
-                            ? "bg-[#15803d]/15 text-[#1faa55] border-[#15803d]/40"
-                            : "bg-[#f97316]/10 text-[#f97316] border-[#f97316]/30"
-                        }`}
-                      >
-                        {stageObj.shortLabel}
-                      </span>
-                      <button
-                        type="button"
-                        disabled={isDone}
-                        onClick={() => handleAdvanceJob(job.id)}
-                        className={`min-h-[44px] px-4 rounded-[12px] text-sm font-bold transition ${
-                          isDone
-                            ? "opacity-40 cursor-not-allowed bg-[var(--fm-border)] fm-muted"
-                            : "bg-[#f97316] hover:bg-[#ea580c] text-white cursor-pointer"
-                        }`}
-                      >
-                        {isDone ? "Completed" : "Advance →"}
-                      </button>
-                    </div>
-                  </div>
-                );
-              })}
-            </div>
-          </section>
-
-          {/* Demand by Area + Technician Load */}
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-            <section className="rounded-[20px] border fm-surface p-5 sm:p-6 space-y-4">
-              <h2 className="text-lg font-extrabold">Demand by area (today)</h2>
-              <div className="space-y-3">
-                {areaDemand.map(([area, count]) => (
-                  <div key={area} className="space-y-1.5">
-                    <div className="flex items-center justify-between text-xs sm:text-sm">
-                      <span className="font-semibold">{area}</span>
-                      <span className="fm-muted tabular-nums">
-                        {count} {count === 1 ? "job" : "jobs"}
-                      </span>
-                    </div>
-                    <div className="h-2.5 w-full rounded-full bg-[var(--fm-border)] overflow-hidden">
-                      <div
-                        className="h-full rounded-full bg-[#f97316]"
-                        style={{ width: `${Math.round((count / maxAreaCount) * 100)}%` }}
-                      />
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </section>
-
-            <section className="rounded-[20px] border fm-surface p-5 sm:p-6 space-y-4">
-              <h2 className="text-lg font-extrabold">Technician load</h2>
-              <div className="space-y-3">
-                {TECHNICIANS.map((tech) => {
-                  const techCount = jobs.filter((j) => j.technicianId === tech.id).length;
-                  const pct = Math.min(100, Math.round((techCount / Math.max(1, jobs.length)) * 100 * 2.2));
-                  return (
-                    <div key={tech.id} className="space-y-1.5">
-                      <div className="flex items-center justify-between text-xs sm:text-sm">
-                        <span className="font-semibold">
-                          {tech.name}{" "}
-                          <span className="fm-muted font-normal">({tech.role})</span>
-                        </span>
-                        <span className="fm-muted tabular-nums">{techCount} assigned</span>
-                      </div>
-                      <div className="h-2.5 w-full rounded-full bg-[var(--fm-border)] overflow-hidden">
-                        <div
-                          className="h-full rounded-full bg-[#1faa55]"
-                          style={{ width: `${pct}%` }}
-                        />
-                      </div>
-                    </div>
-                  );
-                })}
-              </div>
-            </section>
-          </div>
-
-          {/* Shop Controls */}
-          <section className="rounded-[20px] border fm-surface p-5 sm:p-6 space-y-4">
-            <h2 className="text-lg font-extrabold">Shop controls</h2>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              {[
-                { key: "acceptingBookings" as const, label: "Accepting doorstep bookings" },
-                { key: "freeFirstVisit" as const, label: "Free first visit offer" },
-                { key: "lateNightSlots" as const, label: "Late-night slots till 1 AM" },
-                { key: "whatsappAlerts" as const, label: "WhatsApp booking alerts" },
-              ].map((item) => {
-                const enabled = controls[item.key];
-                return (
-                  <button
-                    key={item.key}
-                    type="button"
-                    role="switch"
-                    aria-checked={enabled}
-                    onClick={() => handleToggleControl(item.key, item.label)}
-                    className="min-h-[52px] rounded-[14px] border fm-border fm-surface-2 px-4 flex items-center justify-between gap-3 text-left cursor-pointer hover:border-[#f97316] transition"
-                  >
-                    <span className="text-sm font-bold">{item.label}</span>
-                    <span
-                      className={`w-11 h-6 rounded-full p-0.5 transition flex items-center shrink-0 ${
-                        enabled ? "bg-[#15803d] justify-end" : "bg-[#64748b] justify-start"
-                      }`}
-                    >
-                      <span className="w-5 h-5 rounded-full bg-white shadow-sm block" />
-                    </span>
-                  </button>
-                );
-              })}
-            </div>
-          </section>
-        </div>
-
-        {toastMsg && (
-          <div
-            role="status"
-            aria-live="polite"
-            className="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 bg-[#0b1220] text-white border border-[#243349] px-5 py-3 rounded-full text-sm font-bold shadow-lg"
-          >
-            {toastMsg}
-          </div>
-        )}
-      </div>
-    );
-  }
 
   // =========================================================================
   // CUSTOMER VIEW (Single page matching the 3 screenshots + shop pic/location)
@@ -1195,9 +1057,10 @@ export default function FamousMobilesApp() {
 
                         <button
                           type="submit"
-                          className="w-full min-h-[52px] rounded-[14px] bg-[#f97316] hover:bg-[#ea580c] text-white text-base font-extrabold transition cursor-pointer"
+                          disabled={isSubmitting}
+                          className="w-full min-h-[52px] rounded-[14px] bg-[#f97316] hover:bg-[#ea580c] text-white text-base font-extrabold transition cursor-pointer disabled:opacity-60"
                         >
-                          Book my free visit →
+                          {isSubmitting ? "Booking…" : "Book my free visit →"}
                         </button>
 
                         <a
@@ -1310,7 +1173,7 @@ export default function FamousMobilesApp() {
               Already booked? Track it here
             </h2>
             <p className="text-sm sm:text-base fm-muted">
-              Enter the booking ID we gave you (like FM-1042) or your 10-digit mobile number.
+              Enter your booking ID or 10-digit mobile number to check live repair status.
             </p>
           </div>
 
@@ -1326,35 +1189,18 @@ export default function FamousMobilesApp() {
                 type="text"
                 value={trackInput}
                 onChange={(e) => setTrackInput(e.target.value)}
-                placeholder="BOOKING ID (FM-1042) OR 10-DIGIT MOBILE"
+                placeholder="BOOKING ID OR 10-DIGIT MOBILE NUMBER"
                 aria-label="Booking ID or 10-digit mobile number"
                 className="flex-1 min-h-[52px] rounded-[14px] border fm-border fm-surface-2 px-4 text-[16px] font-semibold tracking-wide"
               />
               <button
                 type="submit"
-                className="min-h-[52px] px-7 rounded-[14px] bg-[#f97316] hover:bg-[#ea580c] text-white text-sm sm:text-base font-extrabold transition cursor-pointer shrink-0"
+                disabled={isTracking}
+                className="min-h-[52px] px-7 rounded-[14px] bg-[#f97316] hover:bg-[#ea580c] text-white text-sm sm:text-base font-extrabold transition cursor-pointer shrink-0 disabled:opacity-60"
               >
-                Track
+                {isTracking ? "Checking…" : "Track"}
               </button>
             </form>
-
-            <div className="flex flex-wrap items-center gap-2.5 text-xs sm:text-sm">
-              <span className="fm-muted font-medium">Try a demo:</span>
-              <button
-                type="button"
-                onClick={() => handleTrackSearch("FM-1042")}
-                className="min-h-[44px] px-4 rounded-full border fm-border fm-surface-2 font-bold hover:border-[#f97316] transition cursor-pointer"
-              >
-                FM-1042 · On the way
-              </button>
-              <button
-                type="button"
-                onClick={() => handleTrackSearch("FM-1038")}
-                className="min-h-[44px] px-4 rounded-full border fm-border fm-surface-2 font-bold hover:border-[#f97316] transition cursor-pointer"
-              >
-                FM-1038 · Done + warranty
-              </button>
-            </div>
 
             {trackNotFound && (
               <div className="rounded-[14px] border border-[#f59e0b]/50 bg-[#f59e0b]/10 p-4 flex items-start gap-3 text-sm">
@@ -1638,16 +1484,12 @@ export default function FamousMobilesApp() {
               </p>
             </div>
 
-            <button
-              type="button"
-              onClick={() => {
-                setOwnerView(true);
-                window.scrollTo({ top: 0, behavior: "smooth" });
-              }}
-              className="min-h-[44px] px-4 rounded-[12px] border border-[#243349] text-xs font-bold text-[#9db0c4] hover:text-white hover:border-[#f97316] transition cursor-pointer shrink-0 self-start sm:self-center"
+            <Link
+              href="/owner"
+              className="min-h-[44px] px-4 rounded-[12px] border border-[#243349] text-xs font-bold text-[#9db0c4] hover:text-white hover:border-[#f97316] transition inline-flex items-center justify-center shrink-0 self-start sm:self-center"
             >
               Owner dashboard
-            </button>
+            </Link>
           </div>
 
           <div className="pt-4 border-t border-[#1e293b] flex flex-wrap items-center justify-between gap-3 text-xs text-[#9db0c4]">

@@ -18,9 +18,9 @@ import FloatingAIAssistant from "@/components/FloatingAIAssistant";
  */
 export default function AppShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
-  const isHome = pathname === "/";
+  const isStandalone = pathname === "/" || pathname === "/owner";
 
-  if (isHome) {
+  if (isStandalone) {
     return (
       <main id="main-content" tabIndex={-1} className="flex-1 outline-none">
         {children}

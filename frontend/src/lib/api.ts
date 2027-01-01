@@ -389,3 +389,94 @@ export async function saveCustomerLocationApi(
   }
   return { success: true };
 }
+
+export interface PosBookingRecord {
+  id?: number;
+  bookingId: string;
+  mobileNumber: string;
+  customerName?: string;
+  brandModel?: string;
+  repairCategory?: string;
+  issueDescription?: string;
+  address?: string;
+  landmark?: string;
+  preferredTime?: string;
+  status: string;
+  visitCharge?: number;
+  firstVisitFree?: boolean;
+  quoteAmount?: number | null;
+  quoteApproved?: boolean;
+  technicianName?: string | null;
+  technicianPhone?: string | null;
+  etaMinutes?: string | null;
+  handshakeOtp?: string | null;
+  createdAt?: string;
+  updatedAt?: string;
+}
+
+export async function fetchPosBookings(apiKey: string): Promise<PosBookingRecord[]> {
+  const res = await fetch(`${getBaseUrl()}/public/bookings`, {
+    method: "GET",
+    headers: {
+      "X-POS-API-KEY": apiKey,
+    },
+    cache: "no-store",
+  });
+  if (res.status === 401) {
+    throw new Error("UNAUTHORIZED");
+  }
+  if (!res.ok) {
+    throw new Error(`HTTP_${res.status}`);
+  }
+  return await res.json();
+}
+
+export async function updatePosBooking(
+  apiKey: string,
+  bookingId: string,
+  updates: Record<string, unknown>
+): Promise<PosBookingRecord> {
+  const res = await fetch(`${getBaseUrl()}/public/bookings/${encodeURIComponent(bookingId)}/pos-update`, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      "X-POS-API-KEY": apiKey,
+    },
+    body: JSON.stringify(updates),
+  });
+  if (res.status === 401) {
+    throw new Error("UNAUTHORIZED");
+  }
+  if (!res.ok) {
+    throw new Error(`HTTP_${res.status}`);
+  }
+  return await res.json();
+}
+
+export async function deletePosBooking(apiKey: string, bookingId: string): Promise<void> {
+  const res = await fetch(`${getBaseUrl()}/public/bookings/${encodeURIComponent(bookingId)}`, {
+    method: "DELETE",
+    headers: {
+      "X-POS-API-KEY": apiKey,
+    },
+  });
+  if (res.status === 401) {
+    throw new Error("UNAUTHORIZED");
+  }
+  if (!res.ok) {
+    throw new Error(`HTTP_${res.status}`);
+  }
+}
+
+export async function lookupBookingsByMobile(mobile: string): Promise<BookingStatusData[]> {
+  const digits = mobile.replace(/\D/g, "");
+  const clean = digits.length === 12 && digits.startsWith("91") ? digits.slice(2) : digits;
+  const res = await fetch(
+    `${getBaseUrl()}/public/bookings/my-bookings?mobile=${encodeURIComponent(clean)}`,
+    { cache: "no-store" }
+  );
+  if (!res.ok) {
+    return [];
+  }
+  return await res.json();
+}
