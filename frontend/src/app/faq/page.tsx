@@ -22,7 +22,7 @@ const FAQS = [
   },
   {
     q: "How does the 'First Home Visit is FREE' offer work?",
-    a: "For all eligible new customers located within our 6 km service perimeter, our technician visits your doorstep for ₹0. If you decline the repair after diagnosis, you pay ₹0. Subsequent visits cost ₹69, which is 100% adjusted against your final repair bill if the repair proceeds.",
+    a: "For all eligible new customers located within our 6 km service perimeter, our technician visits your doorstep for free. If you decline the repair after diagnosis, you pay nothing. Any subsequent visit fee is 100% adjusted against your final repair bill if the repair proceeds.",
   },
   {
     q: "How fast can my phone be repaired?",

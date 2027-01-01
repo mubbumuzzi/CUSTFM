@@ -34,11 +34,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const extraLandingRoutes = ["/doorstep-mobile-repair-hyderabad"];
 
-  const lastModified = new Date("2026-12-10T00:00:00.000Z");
+  const lastModified = new Date();
 
   const routes: MetadataRoute.Sitemap = [...staticRoutes, ...extraLandingRoutes].map((route) => {
     let priority = 0.8;
     if (route === "") priority = 1.0;
+    else if (route === "/privacy" || route === "/terms") priority = 0.2;
     else if (route.startsWith("/mobile-repair") || route.startsWith("/doorstep") || route === "/book-repair") priority = 0.9;
 
     return {

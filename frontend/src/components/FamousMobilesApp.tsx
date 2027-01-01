@@ -1577,6 +1577,42 @@ export default function FamousMobilesApp() {
             </Link>
           </div>
 
+          <div className="pt-4 border-t border-[#1e293b] grid grid-cols-1 sm:grid-cols-3 gap-5 text-xs text-[#9db0c4]">
+            <div className="space-y-2">
+              <p className="font-bold text-[#eef3f9]">Services</p>
+              <ul className="space-y-1.5">
+                <li><Link href="/services" className="hover:text-white underline-offset-2 hover:underline">All repair services</Link></li>
+                <li><Link href="/services/display-replacement" className="hover:text-white underline-offset-2 hover:underline">Screen replacement</Link></li>
+                <li><Link href="/services/battery-replacement" className="hover:text-white underline-offset-2 hover:underline">Battery replacement</Link></li>
+                <li><Link href="/services/charging-port-repair" className="hover:text-white underline-offset-2 hover:underline">Charging port repair</Link></li>
+                <li><Link href="/services/iphone-repair-hyderabad" className="hover:text-white underline-offset-2 hover:underline">iPhone repair Hyderabad</Link></li>
+                <li><Link href="/services/samsung-repair-hyderabad" className="hover:text-white underline-offset-2 hover:underline">Samsung repair Hyderabad</Link></li>
+              </ul>
+            </div>
+            <div className="space-y-2">
+              <p className="font-bold text-[#eef3f9]">Areas served</p>
+              <ul className="space-y-1.5">
+                <li><Link href="/doorstep-mobile-repair-hyderabad" className="hover:text-white underline-offset-2 hover:underline">Doorstep repair Hyderabad</Link></li>
+                <li><Link href="/mobile-repair-manikonda" className="hover:text-white underline-offset-2 hover:underline">Mobile repair Manikonda</Link></li>
+                <li><Link href="/mobile-repair-shaikpet-puppalaguda" className="hover:text-white underline-offset-2 hover:underline">Shaikpet &amp; Puppalaguda</Link></li>
+                <li><Link href="/doorstep-mobile-repair-gachibowli" className="hover:text-white underline-offset-2 hover:underline">Mobile repair Gachibowli</Link></li>
+                <li><Link href="/mobile-repair-tolichowki" className="hover:text-white underline-offset-2 hover:underline">Mobile repair Tolichowki</Link></li>
+                <li><Link href="/mobile-repair-narsingi-kokapet" className="hover:text-white underline-offset-2 hover:underline">Narsingi &amp; Kokapet</Link></li>
+              </ul>
+            </div>
+            <div className="space-y-2">
+              <p className="font-bold text-[#eef3f9]">Information</p>
+              <ul className="space-y-1.5">
+                <li><Link href="/book-repair" className="hover:text-white underline-offset-2 hover:underline">Book doorstep repair</Link></li>
+                <li><Link href="/faq" className="hover:text-white underline-offset-2 hover:underline">FAQs</Link></li>
+                <li><Link href="/reviews" className="hover:text-white underline-offset-2 hover:underline">Customer reviews</Link></li>
+                <li><Link href="/warranty" className="hover:text-white underline-offset-2 hover:underline">Warranty policy</Link></li>
+                <li><Link href="/about" className="hover:text-white underline-offset-2 hover:underline">About Famous Mobiles</Link></li>
+                <li><Link href="/contact" className="hover:text-white underline-offset-2 hover:underline">Contact &amp; directions</Link></li>
+              </ul>
+            </div>
+          </div>
+
           <div className="pt-4 border-t border-[#1e293b] flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-[#9db0c4]">
             <p className="leading-relaxed">{BRANDS.join(" · ")}</p>
             <p className="shrink-0">
