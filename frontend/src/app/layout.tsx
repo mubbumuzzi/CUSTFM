@@ -1,14 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
-import Header from "@/components/Header";
-import Footer from "@/components/Footer";
-import MobileBottomNav from "@/components/MobileBottomNav";
-import GoogleReviewsModal from "@/components/GoogleReviewsModal";
-import ToastBanner from "@/components/ToastBanner";
-import InteractiveBookingModal from "@/components/InteractiveBookingModal";
-import TrackOrderModal from "@/components/TrackOrderModal";
-import FloatingWhatsAppButton from "@/components/FloatingWhatsAppButton";
-import FloatingAIAssistant from "@/components/FloatingAIAssistant";
+import AppShell from "@/components/AppShell";
 import Script from "next/script";
 import {
   BUSINESS_INFO,
@@ -109,24 +101,15 @@ export default function RootLayout({
       </head>
       <body
         suppressHydrationWarning
-        className="font-sans bg-[#F8F9FA] text-[#121212] antialiased min-h-screen flex flex-col selection:bg-orange-500 selection:text-white"
+        className="font-sans antialiased min-h-screen flex flex-col selection:bg-orange-500 selection:text-white fm-bg"
       >
         <a
           href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:px-4 focus:py-2 focus:rounded-lg focus:bg-[#121212] focus:text-white focus:text-xs focus:font-semibold focus:shadow-lg"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:px-4 focus:py-2 focus:rounded-lg focus:bg-[#0b1220] focus:text-white focus:text-xs focus:font-semibold focus:shadow-lg"
         >
           Skip to main content
         </a>
-        <ToastBanner />
-        <Header />
-        <main id="main-content" tabIndex={-1} className="flex-1 outline-none">{children}</main>
-        <Footer />
-        <FloatingWhatsAppButton />
-        <FloatingAIAssistant />
-        <MobileBottomNav />
-        <GoogleReviewsModal />
-        <InteractiveBookingModal />
-        <TrackOrderModal />
+        <AppShell>{children}</AppShell>
         {gaId && (
           <>
             <Script
